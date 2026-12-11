@@ -311,7 +311,7 @@ export default function HeroSection() {
               </h1>
               <p className="hero-subtitle">
                 Proudly sourced from pristine Indian waters.<br />
-                Expertly capsulated with MAAC enteric coating for maximum bio-absorption and daily vitality.
+                Expertly capsulated for maximum bio-absorption and daily vitality.
               </p>
 
               {/* CTAs */}
@@ -328,9 +328,9 @@ export default function HeroSection() {
               {/* Feature Icons */}
               <div className="hero-features-row">
                 {[
-                  { label: 'Responsibly\nSourced', icon1: <path d="M2 12c4-4 8 0 12-4 3-2 6-1 8 1-3 4-7 5-11 3-3 2-6 1-9 0"/>, icon2: <path d="M7 16c2 1 5 1 8-1"/> },
-                  { label: 'Carefully\nProcessed', icon1: <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>, icon2: <path d="M12 8a4 4 0 0 0-4 4"/> },
-                  { label: 'Expertly\nCapsuled', icon1: <rect x="5" y="4" width="14" height="16" rx="7" transform="rotate(-30 12 12)"/>, icon2: <line x1="8" y1="8" x2="16" y2="16"/> },
+                  { label: 'Responsibly\nSourced', icon1: <path d="M6.5 12c.94-3.46 4.94-6 8.5-6 3.56 0 6.06 2.54 7 6-.94 3.46-3.44 6-7 6-3.56 0-7.56-2.54-8.5-6Z"/>, icon2: <path d="M2 16l4.5-4L2 8"/> },
+                  { label: 'Carefully\nProcessed', icon1: <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>, icon2: <path d="M12 10a4 4 0 0 0-4 4"/> },
+                  { label: 'Expertly\nCapsuled', icon1: <path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/>, icon2: <path d="m8.5 8.5 7 7"/> },
                 ].map((item, i) => (
                   <div key={`feature-${i}`} className="hero-feature-item">
                     <div className="feature-icon-box">
