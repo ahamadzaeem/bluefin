@@ -45,7 +45,7 @@ export default function CapsuleSection() {
           <circle cx="715" cy="700" r="3.5" fill="#ffffff" />
           <circle cx="715" cy="700" r="7.5" stroke="#d4af50" strokeWidth="1" fill="none" opacity="0.8" />
 
-          {/* 3. TOP-RIGHT LINE (180mg EPA) - Points directly to right upper apex of capsule */}
+          {/* 3. TOP-RIGHT LINE (180 mg EPA) - Points directly to right upper apex of capsule */}
           <line 
             x1="1418" y1="299" x2="992" y2="640" 
             stroke="#d4af50" 
@@ -56,38 +56,27 @@ export default function CapsuleSection() {
           <circle cx="992" cy="640" r="3.5" fill="#ffffff" />
           <circle cx="992" cy="640" r="7.5" stroke="#d4af50" strokeWidth="1" fill="none" opacity="0.8" />
 
-          {/* 4. BOTTOM-RIGHT LINE (Daily WELLNESS) - Points directly to right body of capsule */}
-          <line 
-            x1="1418" y1="593" x2="957" y2="700" 
-            stroke="#d4af50" 
-            strokeWidth="1.5" 
-            filter="url(#goldGlow)"
-          />
-          {/* Glowing precision dot at capsule surface */}
-          <circle cx="957" cy="700" r="3.5" fill="#ffffff" />
-          <circle cx="957" cy="700" r="7.5" stroke="#d4af50" strokeWidth="1" fill="none" opacity="0.8" />
-
           {/* ICON CIRCLES */}
 
           {/* TL Circle (Fish) */}
           <circle cx="211" cy="308" r="28" stroke="#d4af50" strokeWidth="1.5" fill="rgba(4, 15, 28, 0.4)" />
           <g transform="translate(196, 293)">
-            {/* Fish Icon */}
+            {/* Redesigned Pelagic Fish Vector */}
             <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#d4af50" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M2 12c4-4 8 0 12-4 3-2 6-1 8 1-3 4-7 5-11 3-3 2-6 1-9 0"/>
-              <circle cx="17" cy="11" r="1" fill="#d4af50"/>
+              <path d="M6.5 12c.94-3.46 4.94-6 8.5-6 3.56 0 6.06 2.54 7 6-.94 3.46-3.44 6-7 6-3.56 0-7.56-2.54-8.5-6Z" />
+              <path d="M2 16l4.5-4L2 8" />
+              <circle cx="17.5" cy="11.5" r="1" fill="#d4af50" />
             </svg>
           </g>
 
-          {/* BL Circle (Brain with Synaptic Lobes) */}
+          {/* BL Circle (Brain) */}
           <circle cx="211" cy="572" r="28" stroke="#d4af50" strokeWidth="1.5" fill="rgba(4, 15, 28, 0.4)" />
           <g transform="translate(196, 557)">
-            {/* Redesigned Clinical Brain Vector */}
+            {/* Redesigned Anatomical Brain Vector */}
             <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#d4af50" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 4.44-2.04" />
-              <path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-4.44-2.04" />
-              <circle cx="8" cy="12" r="1" fill="#d4af50" />
-              <circle cx="16" cy="12" r="1" fill="#d4af50" />
+              <path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z" />
+              <path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z" />
+              <path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4" />
             </svg>
           </g>
 
@@ -98,21 +87,6 @@ export default function CapsuleSection() {
             <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#d4af50" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
               <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
               <path d="M3.2 12h3.5l1.8-3 2.5 6 1.8-3h4.5" />
-            </svg>
-          </g>
-
-          {/* BR Circle (Human Figure with Coiled Vitality Ribbon) */}
-          <circle cx="1446" cy="593" r="28" stroke="#d4af50" strokeWidth="1.5" fill="rgba(4, 15, 28, 0.4)" />
-          <g transform="translate(1431, 578)">
-            {/* Coiled Vitality Ribbon around Human Figure */}
-            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#d4af50" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-              <circle cx="12" cy="4.5" r="2" />
-              <path d="M12 7v10" />
-              <path d="M9 10.5h6" />
-              <path d="M10 21l2-4 2 4" />
-              {/* Coiled helical ribbon surrounding body */}
-              <path d="M5 11c1.5-2 4.5-2 7 0s5.5 2 7 0" opacity="0.85" strokeDasharray="1 1" />
-              <path d="M5 15c1.5-2 4.5-2 7 0s5.5 2 7 0" opacity="0.85" />
             </svg>
           </g>
         </svg>
@@ -129,30 +103,23 @@ export default function CapsuleSection() {
 
           {/* Top Left Text */}
           <div className="capsule-card-text tl-card">
-            <div className="card-val">1000mg</div>
+            <div className="card-val">1000 mg</div>
             <div className="card-ttl">PURE FISH OIL</div>
             <p className="card-desc">Sustainably sourced from Indian pelagic catch (18/12 gold ratio).</p>
           </div>
 
           {/* Bottom Left Text */}
           <div className="capsule-card-text bl-card">
-            <div className="card-val">120mg</div>
+            <div className="card-val">120 mg</div>
             <div className="card-ttl">DHA</div>
             <p className="card-desc">Supports brain neuroplasticity, memory recall and cognitive sharpness.</p>
           </div>
 
           {/* Top Right Text */}
           <div className="capsule-card-text tr-card">
-            <div className="card-val">180mg</div>
+            <div className="card-val">180 mg</div>
             <div className="card-ttl">EPA</div>
             <p className="card-desc">Supports cardiovascular arterial elasticity and healthy cellular response.</p>
-          </div>
-
-          {/* Bottom Right Text */}
-          <div className="capsule-card-text br-card">
-            <div className="card-val">Daily</div>
-            <div className="card-ttl">WELLNESS</div>
-            <p className="card-desc">Advanced enteric-coated softgel for full-body vitality with zero fishy burps.</p>
           </div>
         </div>
       </div>
