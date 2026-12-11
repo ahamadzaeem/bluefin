@@ -314,15 +314,21 @@ ul { list-style: none; }
 }
 
 .capsule-eyebrow-text {
-  display: block;
+  display: inline-block;
   font-family: var(--font-hero), sans-serif;
-  font-size: clamp(0.7rem, 0.9vw, 1rem);
-  color: #38bdf8;
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8), 0 0 20px rgba(56, 189, 248, 0.4);
+  font-size: clamp(0.7rem, 0.9vw, 0.95rem);
+  color: #ffffff;
+  background: rgba(4, 18, 34, 0.68);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  padding: 0.4rem 1.35rem;
+  border-radius: 999px;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
   letter-spacing: 0.35em;
   font-weight: 700;
   text-transform: uppercase;
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.85rem;
 }
 
 .capsule-title-text {
