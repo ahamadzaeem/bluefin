@@ -107,6 +107,7 @@ ul { list-style: none; }
 .site-header {
   position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
   padding: 1.75rem 2rem; transition: var(--trans-smooth);
+  background: linear-gradient(180deg, rgba(4, 18, 32, 0.72) 0%, rgba(4, 18, 32, 0.28) 65%, transparent 100%);
 }
 .site-header.scrolled,
 .site-header.subpage-header {
@@ -123,7 +124,7 @@ ul { list-style: none; }
 .brand-name { font-family: var(--font-serif); font-size: 1.55rem; font-weight: 600; letter-spacing: -0.02em; color: var(--color-white) !important; transition: var(--trans-smooth); }
 .site-header.scrolled .brand-name { color: var(--color-white) !important; }
 .nav-menu { display: flex; align-items: center; gap: 2.2rem; }
-.nav-link { font-size: 0.88rem; font-weight: 500; color: rgba(255,255,255,0.85) !important; letter-spacing: 0.02em; position: relative; padding: 0.25rem 0; text-decoration: none; }
+.nav-link { font-size: 0.88rem; font-weight: 500; color: rgba(255,255,255,0.92) !important; letter-spacing: 0.02em; position: relative; padding: 0.25rem 0; text-decoration: none; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65); }
 .nav-link::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 1.5px; background-color: var(--color-cyan-glow); transition: var(--trans-smooth); }
 .nav-link:hover { color: var(--color-white) !important; }
 .nav-link:hover::after { width: 100%; }

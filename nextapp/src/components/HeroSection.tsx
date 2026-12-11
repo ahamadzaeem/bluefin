@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
 
 const FRAME_COUNT = 120;
 const getFrameSrc = (i: number) =>
@@ -256,7 +257,7 @@ export default function HeroSection() {
                 <span className="cyan-line">Naturally rich in Omega-3.</span>
               </h2>
               <p className="hero-subtitle">
-                Sustainably harvested from Indian coastal waters — featuring tropical pelagic Indian oil sardines and mackerel, naturally rich in potent essential fatty acids and free from heavy metal bio-accumulation.
+                Sustainably harvested from Indian coastal waters — featuring tropical pelagic Indian oil sardines and mackerel, naturally rich in potent Omega-3 fatty acids and free from heavy metal bio-accumulation.
               </p>
               <div className="hero-step-tags">
                 <span className="step-tag">
@@ -288,10 +289,14 @@ export default function HeroSection() {
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
                   Zero Fishy Burps
                 </span>
-                <span className="step-tag">
+                <Link
+                  href="/why-bluefin"
+                  className="step-tag"
+                  style={{ textDecoration: 'none', cursor: 'pointer', pointerEvents: 'auto' }}
+                >
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-                  Heavy Metals Tested
-                </span>
+                  Heavy Metals Tested &rarr;
+                </Link>
               </div>
             </div>
 
