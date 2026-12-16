@@ -23,56 +23,37 @@ export default function CapsuleSection() {
             </filter>
           </defs>
 
-          {/* 1. TOP-LEFT MAIN LINE (1000 mg PURE FISH OIL) - Points directly to capsule */}
+          {/* 1. MAIN CAPSULE LINE: Capsule -> 1000 mg PURE FISH OIL */}
           <line 
             x1="239" y1="308" x2="680" y2="640" 
             stroke="#d4af50" 
             strokeWidth="2" 
             filter="url(#goldGlow)"
           />
-          {/* Glowing precision dot at capsule surface */}
+          {/* Single glowing precision dot on capsule surface */}
           <circle cx="680" cy="640" r="4" fill="#ffffff" />
           <circle cx="680" cy="640" r="8.5" stroke="#d4af50" strokeWidth="1.2" fill="none" opacity="0.9" />
 
-          {/* BRANCH 1: 1000 mg -> 120 mg DHA (vertical branch on left) */}
+          {/* BRANCH 1: From 1000 mg PURE FISH OIL -> 120 mg DHA */}
           <line 
             x1="211" y1="336" x2="211" y2="544" 
             stroke="#d4af50" 
             strokeWidth="1.5" 
             strokeDasharray="4 4"
-            opacity="0.75"
+            filter="url(#goldGlow)"
           />
+          <circle cx="211" cy="544" r="2.5" fill="#d4af50" />
 
-          {/* BRANCH 2: 1000 mg -> 180 mg EPA (internal capsule branch) */}
-          <line 
-            x1="680" y1="640" x2="992" y2="640" 
+          {/* BRANCH 2: From 1000 mg PURE FISH OIL -> 180 mg EPA */}
+          <polyline 
+            points="239,308 430,355 1230,355 1418,299" 
             stroke="#d4af50" 
             strokeWidth="1.5" 
             strokeDasharray="4 4"
-            opacity="0.7"
-          />
-
-          {/* 2. BOTTOM-LEFT LINE (120 mg DHA) */}
-          <line 
-            x1="239" y1="572" x2="715" y2="700" 
-            stroke="#d4af50" 
-            strokeWidth="1.5" 
+            fill="none"
             filter="url(#goldGlow)"
           />
-          {/* Glowing precision dot at capsule surface */}
-          <circle cx="715" cy="700" r="3.5" fill="#ffffff" />
-          <circle cx="715" cy="700" r="7.5" stroke="#d4af50" strokeWidth="1" fill="none" opacity="0.8" />
-
-          {/* 3. TOP-RIGHT LINE (180 mg EPA) - Points directly to right upper apex of capsule */}
-          <line 
-            x1="1418" y1="299" x2="992" y2="640" 
-            stroke="#d4af50" 
-            strokeWidth="1.5" 
-            filter="url(#goldGlow)"
-          />
-          {/* Glowing precision dot at capsule surface */}
-          <circle cx="992" cy="640" r="3.5" fill="#ffffff" />
-          <circle cx="992" cy="640" r="7.5" stroke="#d4af50" strokeWidth="1" fill="none" opacity="0.8" />
+          <circle cx="1418" cy="299" r="2.5" fill="#d4af50" />
 
           {/* ICON CIRCLES */}
 
