@@ -104,35 +104,41 @@ export default function ProductDetailPage() {
     variantId?: string;
     price?: number;
     title?: string;
+    description?: string;
+    descriptionHtml?: string;
   } | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
-  // Fetch product and all media images from Shopify
+  // Fetch all product details & media from Shopify (match by title first, then handle)
   useEffect(() => {
     async function loadShopifyMedia() {
       try {
         setIsLoading(true);
-        // Try fetching by exact handle first, or find by handle pattern
-        const handle = is500 ? 'bluefin-omega-3-500-mg' : 'bluefin-omega-3-1000-mg';
-        const single = await getShopifyProductByHandle(handle);
+        const all = await getShopifyProducts();
+        const match =
+          all.find(p => p.title.includes(productKey)) ||
+          all.find(p => p.handle.includes(productKey));
 
-        if (single && single.images.length > 0) {
+        if (match) {
           setShopifyData({
-            images: single.images,
-            variantId: single.variantId,
-            price: single.price,
-            title: single.title
+            images: match.images || [],
+            variantId: match.variantId,
+            price: match.price,
+            title: match.title,
+            description: match.description,
+            descriptionHtml: match.descriptionHtml
           });
         } else {
-          // Fallback: search all products from Shopify
-          const all = await getShopifyProducts();
-          const match = all.find(p => p.handle.includes(productKey) || p.title.includes(productKey));
-          if (match && match.images && match.images.length > 0) {
+          const handle = is500 ? 'bluefin-omega-3-500-mg' : 'bluefin-omega-3-1000-mg';
+          const single = await getShopifyProductByHandle(handle);
+          if (single) {
             setShopifyData({
-              images: match.images,
-              variantId: match.variantId,
-              price: match.price,
-              title: match.title
+              images: single.images,
+              variantId: single.variantId,
+              price: single.price,
+              title: single.title,
+              description: single.description,
+              descriptionHtml: single.descriptionHtml
             });
           }
         }
@@ -151,14 +157,16 @@ export default function ProductDetailPage() {
     ? shopifyData.images
     : info.fallbackImages;
 
-  const currentPrice = shopifyData?.price || info.defaultPrice;
+  const displayName = shopifyData?.title || info.name;
+  const displayDesc = shopifyData?.description || info.shortDesc;
+  const currentPrice = typeof shopifyData?.price === 'number' ? shopifyData.price : info.defaultPrice;
   const currentVariantId = shopifyData?.variantId;
 
   const handleAddToCart = () => {
     addToCart({
       id: `bf-${productKey}`,
       variantId: currentVariantId,
-      name: info.name,
+      name: displayName,
       price: currentPrice,
       strength: info.strength,
       img: displayImages[0] || info.fallbackImages[0],
@@ -328,7 +336,7 @@ export default function ProductDetailPage() {
                   marginBottom: '0.65rem'
                 }}
               >
-                {info.name}
+                {displayName}
               </h1>
 
               <div style={{ fontSize: '1rem', color: '#0284c7', fontWeight: 600, marginBottom: '1.25rem' }}>
@@ -369,7 +377,7 @@ export default function ProductDetailPage() {
               </div>
 
               <p style={{ fontSize: '0.96rem', color: '#475569', lineHeight: 1.7, marginBottom: '2rem' }}>
-                {info.shortDesc}
+                {displayDesc}
               </p>
 
               {/* Purchase Controls */}

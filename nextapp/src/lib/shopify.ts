@@ -2,8 +2,8 @@
  * Shopify Storefront API GraphQL Client for BlueFin
  */
 
-const SHOPIFY_DOMAIN = process.env.NEXT_PUBLIC_SHOPIFY_STORE_DOMAIN || '';
-const STOREFRONT_ACCESS_TOKEN = process.env.NEXT_PUBLIC_SHOPIFY_STOREFRONT_ACCESS_TOKEN || '';
+const SHOPIFY_DOMAIN = process.env.NEXT_PUBLIC_SHOPIFY_STORE_DOMAIN || 'wre2hf-0c.myshopify.com';
+const STOREFRONT_ACCESS_TOKEN = process.env.NEXT_PUBLIC_SHOPIFY_STOREFRONT_ACCESS_TOKEN || 'cdc14259eb1d7b28656d06f9aa66d029';
 const API_VERSION = process.env.NEXT_PUBLIC_SHOPIFY_API_VERSION || '2024-04';
 
 export async function shopifyFetch<T>({
@@ -219,6 +219,11 @@ export const GET_PRODUCTS_QUERY = /* GraphQL */ `
           title
           handle
           description
+          descriptionHtml
+          featuredImage {
+            url
+            altText
+          }
           variants(first: 5) {
             edges {
               node {
@@ -257,6 +262,8 @@ export async function getShopifyProducts() {
           id: string;
           title: string;
           handle: string;
+          description?: string;
+          descriptionHtml?: string;
           featuredImage?: { url: string; altText?: string } | null;
           images?: { edges: { node: { url: string; altText?: string } }[] };
           variants?: {
@@ -290,6 +297,8 @@ export async function getShopifyProducts() {
         id: p.id,
         title: p.title,
         handle: p.handle,
+        description: p.description || '',
+        descriptionHtml: p.descriptionHtml || '',
         imageUrl,
         images: allImages.length > 0 ? allImages : (imageUrl ? [imageUrl] : []),
         variantId: variant?.id,

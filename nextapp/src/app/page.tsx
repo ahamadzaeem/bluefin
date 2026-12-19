@@ -13,7 +13,7 @@ import Footer from '@/components/Footer';
 import { useCart } from '@/context/CartContext';
 
 export default function HomePage() {
-  const { addToCart } = useCart();
+  const { addToCart, shopifyProducts } = useCart();
   const [modalProduct, setModalProduct] = useState<string | null>(null);
 
   return (
@@ -52,14 +52,21 @@ export default function HomePage() {
             {(() => {
               const p = productData[modalProduct];
               if (!p) return null;
+              const live = shopifyProducts[modalProduct];
+              const liveTitle = live?.title || p.title;
+              const livePrice = typeof live?.price === 'number' ? live.price : p.price;
+              const liveImg = live?.imageUrl || p.image;
+              const liveDesc = live?.description || p.desc;
               return (
                 <div className="modal-content-grid" id="modalContentGrid">
-                  <div className="modal-img-col"><img src={p.image} alt={p.title} /></div>
+                  <div className="modal-img-col" style={{ background: '#f8fafc', borderRadius: '16px' }}>
+                    <img src={liveImg} alt={liveTitle} style={{ mixBlendMode: 'multiply' }} />
+                  </div>
                   <div className="modal-info-col">
                     <span className={`product-badge ${modalProduct === '500' ? 'coral-badge' : ''}`}>{p.tag}</span>
-                    <h3 className="modal-title">{p.title}</h3>
+                    <h3 className="modal-title">{liveTitle}</h3>
                     <div className="modal-potency">{p.potency}</div>
-                    <p className="modal-desc">{p.desc}</p>
+                    <p className="modal-desc">{liveDesc}</p>
                     <div className="supp-facts-box">
                       <div className="supp-facts-title">Supplement Facts (60 Softgels / Bottle)</div>
                       {p.specs.map((s: { label: string; val: string }) => (
@@ -69,11 +76,11 @@ export default function HomePage() {
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: '1rem' }}>
                       <div className="price-wrap">
                         <span className="currency">₹</span>
-                        <span className="amount">{p.price}</span>
+                        <span className="amount">{livePrice}</span>
                         <span className="unit">/ 60 Softgels</span>
                       </div>
                       <button className="btn btn-navy-pill" onClick={() => {
-                        addToCart({ id: `bf-${modalProduct}`, name: p.title, price: p.price, img: p.image, strength: p.potency, qty: 1 });
+                        addToCart({ id: `bf-${modalProduct}`, variantId: live?.variantId, name: liveTitle, price: livePrice, img: liveImg, strength: p.potency, qty: 1 });
                         setModalProduct(null);
                       }}>ADD TO CART</button>
                     </div>

@@ -22,13 +22,14 @@ export default function ShopPage() {
     {
       id: 'bf-1000',
       key: '1000',
-      name: 'Bluefin Omega 3 Fish Oil',
+      name: shopifyProducts['1000']?.title || 'Bluefin Omega 3 Fish Oil',
       tag: 'HIGH POTENCY FORMULA',
       strength: '1000 mg | EPA 180 mg | DHA 120 mg per Softgel',
       price: shopifyProducts['1000']?.price ?? 990,
+      variantId: shopifyProducts['1000']?.variantId,
       image: shopifyImages['1000'] || '/assets/bottle_1_transparent.png',
       badge: 'BESTSELLER',
-      idealFor: 'Active adults, cardiovascular support, intensive cognitive focus & joint flexibility.',
+      idealFor: shopifyProducts['1000']?.description || 'Active adults, cardiovascular support, intensive cognitive focus & joint flexibility.',
       features: [
         '1000 mg Coastal Pelagic Fish Oil per softgel (18/12 Grade)',
         'Zero Fishy Burps',
@@ -40,13 +41,14 @@ export default function ShopPage() {
     {
       id: 'bf-500',
       key: '500',
-      name: 'Bluefin Omega 3 Fish Oil',
+      name: shopifyProducts['500']?.title || 'Bluefin Omega 3 Fish Oil',
       tag: 'GENTLE EVERYDAY FORMULA',
       strength: '500 mg | EPA 90 mg | DHA 60 mg per Softgel',
       price: shopifyProducts['500']?.price ?? 590,
+      variantId: shopifyProducts['500']?.variantId,
       image: shopifyImages['500'] || '/assets/bottle_2_transparent.png',
       badge: 'FAMILY FAVORITE',
-      idealFor: 'Seniors, teenagers (12+), first-time fish oil users, and gentle daily baseline health.',
+      idealFor: shopifyProducts['500']?.description || 'Seniors, teenagers (12+), first-time fish oil users, and gentle daily baseline health.',
       features: [
         '500 mg Coastal Pelagic Fish Oil per mini-softgel (EPA 90 mg / DHA 60 mg)',
         'Easy to Swallow & Zero Fishy Burps',

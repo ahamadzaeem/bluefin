@@ -16,7 +16,10 @@ interface ShopifySyncedProduct {
   id: string;
   title: string;
   handle: string;
+  description?: string;
+  descriptionHtml?: string;
   imageUrl: string | null;
+  images?: string[];
   variantId?: string;
   price?: number;
 }
@@ -102,6 +105,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
               if (!live) return item;
               return {
                 ...item,
+                name: live.title || item.name,
                 img: live.imageUrl || item.img,
                 price: typeof live.price === 'number' ? live.price : item.price,
                 variantId: live.variantId || item.variantId,
