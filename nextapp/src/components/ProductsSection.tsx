@@ -44,16 +44,30 @@ export default function ProductsSection({ onAddToCart, onViewProduct }: {
   const img1000 = shopifyImages['1000'] || '/assets/bottle_1_transparent.png';
   const img500 = shopifyImages['500'] || '/assets/bottle_2_transparent.png';
   return (
-    <section className="products-section" id="products">
-      <div className="products-bg-container">
-        <img src="/assets/products_coastal_bg.jpg" alt="Coastal background" className="products-bg-img" />
-      </div>
+    <section
+      className="products-section"
+      id="products"
+      style={{
+        background: 'linear-gradient(180deg, #041220 0%, #072136 42%, #e0f2fe 82%, #f8fafc 100%)',
+        position: 'relative',
+        overflow: 'hidden'
+      }}
+    >
+      <div
+        style={{
+          position: 'absolute',
+          inset: 0,
+          background: 'radial-gradient(circle at 50% 15%, rgba(56, 189, 248, 0.14) 0%, transparent 60%)',
+          pointerEvents: 'none',
+          zIndex: 0
+        }}
+      />
       
       <div className="products-container relative z-10">
         <div className="section-header text-center">
-          <div className="section-eyebrow">OUR PRODUCTS</div>
-          <h2 className="section-title">Omega-3. Made for everyday life.</h2>
-          <p className="section-subtitle">Two strengths. The same trusted care.</p>
+          <div className="section-eyebrow" style={{ color: '#38bdf8' }}>OUR PRODUCTS</div>
+          <h2 className="section-title" style={{ color: '#ffffff' }}>Omega-3. Made for everyday life.</h2>
+          <p className="section-subtitle" style={{ color: 'rgba(226, 232, 240, 0.85)' }}>Two strengths. The same trusted care.</p>
         </div>
         
         <div className="product-cards-grid">
