@@ -26,7 +26,7 @@ export default function FAQPage() {
     {
       cat: 'taste',
       q: 'Will BlueFin give me fishy burps or reflux?',
-      a: 'No, absolutely not. Unlike standard fish oil capsules that burst in the stomach, BlueFin features a proprietary enteric casing. It remains intact throughout the stomach and only dissolves in the alkaline pH of the small intestine. This completely prevents fishy regurgitation, aftertaste, and reflux.'
+      a: 'No, absolutely not. BlueFin fish oil undergoes multi-stage molecular distillation to remove impurities and volatile compounds, preventing fishy regurgitation, aftertaste, and reflux.'
     },
     {
       cat: 'taste',
@@ -94,7 +94,7 @@ export default function FAQPage() {
             </h1>
 
             <p className="subpage-subtitle" style={{ margin: '0 auto 2rem', color: '#e2e8f0' }}>
-              Everything you need to know about our sub-polar pelagic catch, enteric zero-burp guarantee, and 500+ Kerala pharmacy network.
+              Everything you need to know about our Indian coastal pelagic catch, zero-burp purity guarantee, and 500+ Kerala pharmacy network.
             </p>
 
             <div

@@ -131,7 +131,7 @@ export default function WellnessPage() {
       rec: 'BlueFin 1000 MG',
       dosage: '1 Softgel Daily',
       timing: 'With lunch or first warm meal',
-      desc: 'Targeted to maintain supple cartilage cushion, arterial elasticity, and gentle MAAC enteric absorption with zero gastric reflux.',
+      desc: 'Targeted to maintain supple cartilage cushion, arterial elasticity, and gentle digestive absorption with zero gastric reflux.',
       badgeColor: '#0284c7',
       badgeBg: '#f0f9ff'
     },

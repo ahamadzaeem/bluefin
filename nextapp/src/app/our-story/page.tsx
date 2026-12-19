@@ -18,8 +18,8 @@ export default function OurStoryPage() {
     },
     {
       year: '2023',
-      title: 'The Enteric Breakthrough',
-      desc: 'We perfected our delayed-release enteric casing. Patient trials showed 100% elimination of fishy reflux and stomach irritation, making Omega-3 enjoyable for children and grandparents alike.'
+      title: 'Zero-Reflux Breakthrough',
+      desc: 'We perfected our clean molecular purification process. Patient trials showed complete elimination of fishy reflux and stomach irritation, making Omega-3 enjoyable for children and grandparents alike.'
     },
     {
       year: '2024 - Present',
