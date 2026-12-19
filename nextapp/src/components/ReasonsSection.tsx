@@ -8,7 +8,27 @@ const reasons = [
 
 export default function ReasonsSection() {
   return (
-    <section className="reasons-section" id="why-bluefin">
+    <section
+      className="reasons-section"
+      id="why-bluefin"
+      style={{
+        background: 'linear-gradient(135deg, #030f1c 0%, #072136 48%, #0a365c 100%)',
+        position: 'relative',
+        overflow: 'hidden'
+      }}
+    >
+      <div
+        style={{
+          position: 'absolute',
+          top: '-20%',
+          right: '-10%',
+          width: '600px',
+          height: '600px',
+          background: 'radial-gradient(circle, rgba(56, 189, 248, 0.14) 0%, transparent 70%)',
+          filter: 'blur(60px)',
+          pointerEvents: 'none'
+        }}
+      />
       <div className="reasons-container">
         <div className="section-header text-center">
           <div className="section-eyebrow">WHY CHOOSE BLUEFIN</div>

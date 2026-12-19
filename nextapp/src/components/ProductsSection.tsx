@@ -48,20 +48,33 @@ export default function ProductsSection({ onAddToCart, onViewProduct }: {
       className="products-section"
       id="products"
       style={{
-        background: 'linear-gradient(180deg, #041220 0%, #072136 42%, #e0f2fe 82%, #f8fafc 100%)',
+        background: '#041220',
         position: 'relative',
         overflow: 'hidden'
       }}
     >
-      <div
-        style={{
-          position: 'absolute',
-          inset: 0,
-          background: 'radial-gradient(circle at 50% 15%, rgba(56, 189, 248, 0.14) 0%, transparent 60%)',
-          pointerEvents: 'none',
-          zIndex: 0
-        }}
-      />
+      <div className="products-bg-container" style={{ overflow: 'hidden' }}>
+        <img
+          src="/assets/products_luxury_bg.jpg"
+          alt="Deep ocean light background"
+          className="products-bg-img"
+          style={{
+            width: '100%',
+            height: '100%',
+            objectFit: 'cover',
+            opacity: 0.92,
+            animation: 'subtleFloat 18s ease-in-out infinite alternate'
+          }}
+        />
+        <div
+          style={{
+            position: 'absolute',
+            inset: 0,
+            background: 'linear-gradient(180deg, rgba(4, 18, 32, 0.55) 0%, rgba(7, 33, 54, 0.25) 50%, rgba(4, 18, 32, 0.45) 100%)',
+            pointerEvents: 'none'
+          }}
+        />
+      </div>
       
       <div className="products-container relative z-10">
         <div className="section-header text-center">
