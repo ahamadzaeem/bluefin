@@ -254,7 +254,7 @@ export default function HeroSection() {
               </div>
               <h2 className="hero-title">
                 Ocean-Fresh Coastal Catch.<br />
-                <span className="cyan-line">Naturally rich in Omega-3.</span>
+                <span className="cyan-line">Naturally rich in Omega-3 fatty acids.</span>
               </h2>
               <p className="hero-subtitle">
                 Sustainably harvested from Indian coastal waters — featuring tropical pelagic Indian oil sardines and mackerel, naturally rich in potent Omega-3 fatty acids and free from heavy metal bio-accumulation.
