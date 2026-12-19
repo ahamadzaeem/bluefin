@@ -35,7 +35,7 @@ export default function ShopPage() {
         'Zero Fishy Burps',
         'Triple molecular distillation for heavy metals & toxins',
         'Natural Vitamin E antioxidant preservation',
-        '60 Softgels (Two-Month Supply)'
+        '60 Softgels (One-Month Supply)'
       ]
     },
     {

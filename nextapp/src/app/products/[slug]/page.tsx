@@ -34,7 +34,7 @@ const CLINICAL_SPECS: Record<string, {
       { label: 'Other Omega-3 Fatty Acids', val: '60 mg' },
       { label: 'Natural Vitamin E (D-Alpha Tocopherol)', val: '1.5 IU' },
       { label: 'Serving Size', val: '1 Softgel Daily' },
-      { label: 'Capsules Per Bottle', val: '60 Softgels (Two-Month Supply)' },
+      { label: 'Capsules Per Bottle', val: '60 Softgels (One-Month Supply)' },
       { label: 'Fish Source', val: 'Wild Indian Pelagic Catch' }
     ],
     clinicalHighlights: [

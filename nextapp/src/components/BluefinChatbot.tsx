@@ -16,7 +16,7 @@ const FAQ_ANSWERS: { q: string; a: string; link?: { label: string; href: string 
   },
   {
     q: 'Difference between 1000 mg and 500 mg?',
-    a: 'Bluefin Omega 3 Fish Oil 1000 mg (Blue Label) provides EPA 180 mg & DHA 120 mg per softgel (60 softgels, 2-month supply) for adults. Bluefin Omega 3 Fish Oil 500 mg (Orange Label) provides EPA 90 mg & DHA 60 mg in an easy-to-swallow mini softgel (60 softgels, 1-month supply) ideal for teenagers (12+) and seniors.',
+    a: 'Bluefin Omega 3 Fish Oil 1000 mg (Blue Label) provides EPA 180 mg & DHA 120 mg per softgel (60 softgels, 1-month supply) for adults. Bluefin Omega 3 Fish Oil 500 mg (Orange Label) provides EPA 90 mg & DHA 60 mg in an easy-to-swallow mini softgel (60 softgels, 1-month supply) ideal for teenagers (12+) and seniors.',
     link: { label: 'Compare Both in Shop →', href: '/shop' }
   },
   {
