@@ -65,7 +65,7 @@ export default function ShopPage() {
 
       <main>
         {/* HERO BANNER */}
-        <section className="subpage-hero-wrapper">
+        <section className="subpage-hero-wrapper" style={{ minHeight: '340px', padding: '6.5rem 1.5rem 3rem' }}>
           <img
             src="/assets/hero_shop.jpg"
             alt="Deep ocean water with golden sunlight caustics"
@@ -74,146 +74,32 @@ export default function ShopPage() {
           <div className="subpage-hero-overlay overlay-shop" />
 
           <div className="subpage-hero-content" style={{ maxWidth: '920px', textAlign: 'center', margin: '0 auto' }}>
-            <h1 className="subpage-title">
+            <h1 className="subpage-title" style={{ marginBottom: '0.85rem' }}>
               Pure Omega 3 Fatty Acid.<br />Made for Everyday Life.
             </h1>
 
-            <p className="subpage-subtitle" style={{ margin: '0 auto 2rem', color: '#e2e8f0' }}>
+            <p className="subpage-subtitle" style={{ margin: '0 auto 1.5rem', color: '#e2e8f0' }}>
               Sustainably caught pelagic fish oil, molecularly purified and maximum bioabsorption without fishy aftertaste.
             </p>
 
             {/* Hero Feature Pills */}
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', justifyContent: 'center', marginBottom: '2.5rem' }}>
-              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem', background: 'rgba(255,255,255,0.08)', backdropFilter: 'blur(10px)', border: '1px solid rgba(16, 185, 129, 0.4)', padding: '0.5rem 1.1rem', borderRadius: '999px', fontSize: '0.82rem', color: '#ffffff' }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', justifyContent: 'center' }}>
+              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem', background: 'rgba(255,255,255,0.08)', backdropFilter: 'blur(10px)', border: '1px solid rgba(16, 185, 129, 0.4)', padding: '0.45rem 1rem', borderRadius: '999px', fontSize: '0.82rem', color: '#ffffff' }}>
                 <span style={{ color: '#10b981', fontWeight: 800 }}>✓</span> Zero Fishy Burps
               </div>
-              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem', background: 'rgba(255,255,255,0.08)', backdropFilter: 'blur(10px)', border: '1px solid rgba(16, 185, 129, 0.4)', padding: '0.5rem 1.1rem', borderRadius: '999px', fontSize: '0.82rem', color: '#ffffff' }}>
+              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem', background: 'rgba(255,255,255,0.08)', backdropFilter: 'blur(10px)', border: '1px solid rgba(16, 185, 129, 0.4)', padding: '0.45rem 1rem', borderRadius: '999px', fontSize: '0.82rem', color: '#ffffff' }}>
                 <span style={{ color: '#10b981', fontWeight: 800 }}>✓</span> Indian Coastal Pelagic Catch
               </div>
-              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem', background: 'rgba(255,255,255,0.08)', backdropFilter: 'blur(10px)', border: '1px solid rgba(16, 185, 129, 0.4)', padding: '0.5rem 1.1rem', borderRadius: '999px', fontSize: '0.82rem', color: '#ffffff' }}>
+              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem', background: 'rgba(255,255,255,0.08)', backdropFilter: 'blur(10px)', border: '1px solid rgba(16, 185, 129, 0.4)', padding: '0.45rem 1rem', borderRadius: '999px', fontSize: '0.82rem', color: '#ffffff' }}>
                 <span style={{ color: '#10b981', fontWeight: 800 }}>✓</span> Free Kerala Express Shipping
               </div>
-            </div>
-
-            <div style={{ display: 'flex', gap: '1.25rem', justifyContent: 'center', alignItems: 'center', flexWrap: 'wrap' }}>
-              <a
-                href="#card-bf-1000"
-                className="btn"
-                style={{
-                  padding: '0.95rem 2.2rem',
-                  fontSize: '0.9rem',
-                  fontWeight: 700,
-                  background: 'linear-gradient(135deg, #0284c7, #0369a1)',
-                  color: '#ffffff',
-                  borderRadius: '999px',
-                  border: '1px solid rgba(56, 189, 248, 0.5)',
-                  boxShadow: '0 8px 24px rgba(2, 132, 199, 0.4)',
-                  textDecoration: 'none',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '0.5rem'
-                }}
-              >
-                SHOP 1000 mg →
-              </a>
-              <a
-                href="#card-bf-500"
-                className="btn"
-                style={{
-                  padding: '0.95rem 2.2rem',
-                  fontSize: '0.9rem',
-                  fontWeight: 700,
-                  background: 'linear-gradient(135deg, #ea580c, #c2410c)',
-                  border: '1px solid rgba(251, 146, 60, 0.5)',
-                  boxShadow: '0 8px 24px rgba(234, 88, 12, 0.35)',
-                  color: '#ffffff',
-                  borderRadius: '999px',
-                  textDecoration: 'none',
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '0.5rem'
-                }}
-              >
-                SHOP 500 mg →
-              </a>
             </div>
           </div>
         </section>
 
         {/* PRODUCTS LISTING */}
-        <section className="subpage-content" style={{ background: '#f8fafc', paddingBottom: '7rem' }}>
+        <section className="subpage-content" style={{ background: '#f8fafc', paddingTop: '3.5rem', paddingBottom: '7rem' }}>
           <div className="subpage-container">
-            {/* Trust Highlights */}
-            <div
-              style={{
-                display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
-                gap: '1.5rem',
-                marginBottom: '4rem',
-                background: '#ffffff',
-                padding: '1.75rem 2rem',
-                borderRadius: '16px',
-                boxShadow: '0 4px 20px rgba(0, 30, 60, 0.05)',
-                border: '1px solid rgba(226, 232, 240, 0.8)'
-              }}
-            >
-              <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-                <div style={{ width: '42px', height: '42px', borderRadius: '10px', background: 'rgba(2, 132, 199, 0.08)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0284c7" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M2 12c3-4 6-4 9 0 3-4 6-4 9 0" />
-                    <path d="M2 16c3-4 6-4 9 0 3-4 6-4 9 0" />
-                  </svg>
-                </div>
-                <div>
-                  <div style={{ fontWeight: 600, fontSize: '0.9rem', color: '#072136' }}>Indian Pelagic Catch</div>
-                  <div style={{ fontSize: '0.78rem', color: '#64748b' }}>Sustainably caught sardines & mackerel</div>
-                </div>
-              </div>
-
-              <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-                <div style={{ width: '42px', height: '42px', borderRadius: '10px', background: 'rgba(2, 132, 199, 0.08)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0284c7" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-                    <path d="m9 12 2 2 4-4" />
-                  </svg>
-                </div>
-                <div>
-                  <div style={{ fontWeight: 600, fontSize: '0.9rem', color: '#072136' }}>Zero Fishy Burps</div>
-                </div>
-              </div>
-
-              <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-                <div style={{ width: '42px', height: '42px', borderRadius: '10px', background: 'rgba(2, 132, 199, 0.08)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0284c7" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                    <rect x="1" y="3" width="15" height="13" rx="2" />
-                    <polygon points="16 8 20 8 23 11 23 16 16 16 16 8" />
-                    <circle cx="5.5" cy="18.5" r="2.5" />
-                    <circle cx="18.5" cy="18.5" r="2.5" />
-                  </svg>
-                </div>
-                <div>
-                  <div style={{ fontWeight: 600, fontSize: '0.9rem', color: '#072136' }}>Free Express Delivery</div>
-                  <div style={{ fontSize: '0.78rem', color: '#64748b' }}>Across all 14 Kerala districts</div>
-                </div>
-              </div>
-
-              <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-                <div style={{ width: '42px', height: '42px', borderRadius: '10px', background: 'rgba(2, 132, 199, 0.08)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0284c7" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M6 18h12" />
-                    <path d="M3 22h18" />
-                    <path d="M14 22a7 7 0 1 0-4 0" />
-                    <path d="M9 14h6" />
-                    <path d="M12 6v8" />
-                  </svg>
-                </div>
-                <div>
-                  <div style={{ fontWeight: 600, fontSize: '0.9rem', color: '#072136' }}>GMP Certified</div>
-                  <div style={{ fontSize: '0.78rem', color: '#64748b' }}>Third-party lab tested</div>
-                </div>
-              </div>
-            </div>
-
             {/* Product Cards Grid */}
             <div
               style={{
@@ -437,6 +323,77 @@ export default function ShopPage() {
                   </div>
                 </div>
               ))}
+            </div>
+
+            {/* Trust Highlights (3rd Section) */}
+            <div
+              style={{
+                display: 'grid',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
+                gap: '1.5rem',
+                marginTop: '4rem',
+                background: '#ffffff',
+                padding: '1.75rem 2rem',
+                borderRadius: '16px',
+                boxShadow: '0 4px 20px rgba(0, 30, 60, 0.05)',
+                border: '1px solid rgba(226, 232, 240, 0.8)'
+              }}
+            >
+              <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+                <div style={{ width: '42px', height: '42px', borderRadius: '10px', background: 'rgba(2, 132, 199, 0.08)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0284c7" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M2 12c3-4 6-4 9 0 3-4 6-4 9 0" />
+                    <path d="M2 16c3-4 6-4 9 0 3-4 6-4 9 0" />
+                  </svg>
+                </div>
+                <div>
+                  <div style={{ fontWeight: 600, fontSize: '0.9rem', color: '#072136' }}>Indian Pelagic Catch</div>
+                  <div style={{ fontSize: '0.78rem', color: '#64748b' }}>Sustainably caught sardines & mackerel</div>
+                </div>
+              </div>
+
+              <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+                <div style={{ width: '42px', height: '42px', borderRadius: '10px', background: 'rgba(2, 132, 199, 0.08)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0284c7" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                    <path d="m9 12 2 2 4-4" />
+                  </svg>
+                </div>
+                <div>
+                  <div style={{ fontWeight: 600, fontSize: '0.9rem', color: '#072136' }}>Zero Fishy Burps</div>
+                </div>
+              </div>
+
+              <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+                <div style={{ width: '42px', height: '42px', borderRadius: '10px', background: 'rgba(2, 132, 199, 0.08)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0284c7" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                    <rect x="1" y="3" width="15" height="13" rx="2" />
+                    <polygon points="16 8 20 8 23 11 23 16 16 16 16 8" />
+                    <circle cx="5.5" cy="18.5" r="2.5" />
+                    <circle cx="18.5" cy="18.5" r="2.5" />
+                  </svg>
+                </div>
+                <div>
+                  <div style={{ fontWeight: 600, fontSize: '0.9rem', color: '#072136' }}>Free Express Delivery</div>
+                  <div style={{ fontSize: '0.78rem', color: '#64748b' }}>Across Kerala</div>
+                </div>
+              </div>
+
+              <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+                <div style={{ width: '42px', height: '42px', borderRadius: '10px', background: 'rgba(2, 132, 199, 0.08)', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0284c7" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M6 18h12" />
+                    <path d="M3 22h18" />
+                    <path d="M14 22a7 7 0 1 0-4 0" />
+                    <path d="M9 14h6" />
+                    <path d="M12 6v8" />
+                  </svg>
+                </div>
+                <div>
+                  <div style={{ fontWeight: 600, fontSize: '0.9rem', color: '#072136' }}>GMP Certified</div>
+                  <div style={{ fontSize: '0.78rem', color: '#64748b' }}>Third-party lab tested</div>
+                </div>
+              </div>
             </div>
 
             {/* Offline Kerala Pharmacy Availability Callout */}
