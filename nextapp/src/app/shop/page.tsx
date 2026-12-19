@@ -22,15 +22,15 @@ export default function ShopPage() {
     {
       id: 'bf-1000',
       key: '1000',
-      name: 'BlueFin Omega-3 1000 MG',
+      name: 'Bluefin Omega 3 Fish Oil 1000 mg',
       tag: 'HIGH POTENCY FORMULA',
-      strength: 'EPA 180mg | DHA 120mg per Softgel',
+      strength: 'EPA 180 mg | DHA 120 mg per Softgel',
       price: 990,
       image: shopifyImages['1000'] || '/assets/bottle_1_transparent.png',
       badge: 'BESTSELLER',
       idealFor: 'Active adults, cardiovascular support, intensive cognitive focus & joint flexibility.',
       features: [
-        '1000mg Coastal Pelagic Fish Oil per softgel (18/12 Gold Grade)',
+        '1000 mg Coastal Pelagic Fish Oil per softgel (18/12 Gold Grade)',
         'MAAC Enteric Coating — 100% zero fishy burps or gastric reflux',
         'Triple molecular distillation for 0% heavy metals & toxins',
         'Natural Vitamin E antioxidant preservation',
@@ -40,15 +40,15 @@ export default function ShopPage() {
     {
       id: 'bf-500',
       key: '500',
-      name: 'BlueFin Omega-3 500 MG',
+      name: 'Bluefin Omega 3 Fish Oil 500 mg',
       tag: 'GENTLE EVERYDAY FORMULA',
-      strength: 'EPA 90mg | DHA 60mg per Softgel',
+      strength: 'EPA 90 mg | DHA 60 mg per Softgel',
       price: 590,
       image: shopifyImages['500'] || '/assets/bottle_2_transparent.png',
       badge: 'FAMILY FAVORITE',
       idealFor: 'Seniors, teenagers (12+), first-time fish oil users, and gentle daily baseline health.',
       features: [
-        '500mg Coastal Pelagic Fish Oil per mini-softgel (90 EPA / 60 DHA)',
+        '500 mg Coastal Pelagic Fish Oil per mini-softgel (90 mg EPA / 60 mg DHA)',
         'MAAC Enteric Coating — Easy to swallow, zero fishy reflux',
         'Optimal daily baseline for immunity & cellular health',
         'Purified to strict European Pharmacopoeia standards',
@@ -99,7 +99,7 @@ export default function ShopPage() {
                 className="btn btn-pill-nav"
                 style={{ padding: '0.85rem 2rem', fontSize: '0.85rem' }}
               >
-                SHOP 1000 MG →
+                SHOP 1000 mg →
               </a>
               <a
                 href="#card-bf-500"
@@ -114,7 +114,7 @@ export default function ShopPage() {
                   textDecoration: 'none'
                 }}
               >
-                SHOP 500 MG
+                SHOP 500 mg
               </a>
             </div>
           </div>

@@ -2,7 +2,7 @@
 import { useState } from 'react';
 
 const faqs = [
-  { q: 'What is the difference between 1000mg and 500mg?', a: 'The 1000mg formula offers higher EPA (180mg) and DHA (120mg) per softgel, ideal for adults seeking full heart and body support. The 500mg is a gentler option with EPA 90mg and DHA 60mg, suited for teenagers, elderly family members, or gentle daily maintenance.' },
+  { q: 'What is the difference between 1000 mg and 500 mg?', a: 'The 1000 mg formula offers higher EPA (180 mg) and DHA (120 mg) per softgel, ideal for adults seeking full heart and body support. The 500 mg is a gentler option with EPA 90 mg and DHA 60 mg, suited for teenagers, elderly family members, or gentle daily maintenance.' },
   { q: 'Are there any fishy burps or odour?', a: 'No. BlueFin fish oil is molecularly distilled and enteric-coated to ensure zero fishy smell or aftertaste. Our softgels are odorless and easy to take with meals.' },
   { q: 'Where is BlueFin fish oil sourced from?', a: 'BlueFin Omega-3 is responsibly sourced from cold-water pelagic fish. Every batch is third-party tested for purity, potency, and the complete absence of heavy metals and environmental toxins.' },
   { q: 'How should I take BlueFin Omega-3?', a: 'Take one softgel daily after a meal. Consistent daily intake is key for maximum benefit. Consult your doctor if you are pregnant, nursing, or on medication.' },

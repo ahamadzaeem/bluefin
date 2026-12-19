@@ -13,7 +13,7 @@ export interface CartItem {
 
 export const productData: Record<string, any> = {
   '1000': {
-    title: 'BlueFin Omega-3 1000 MG', tag: 'HIGH POTENCY FORMULA', potency: 'EPA 180mg | DHA 120mg per Softgel', price: 990,
+    title: 'Bluefin Omega 3 Fish Oil 1000 mg', tag: 'HIGH POTENCY FORMULA', potency: 'EPA 180 mg | DHA 120 mg per Softgel', price: 990,
     image: '/assets/bottle_uploaded_1.png',
     desc: 'Expertly capsulated high-potency fish oil derived from cold-water pelagic fish. Molecularly distilled to eliminate all heavy metals, mercury, and environmental toxins.',
     specs: [
@@ -24,7 +24,7 @@ export const productData: Record<string, any> = {
     ],
   },
   '500': {
-    title: 'BlueFin Omega-3 500 MG', tag: 'GENTLE EVERYDAY FORMULA', potency: 'EPA 90mg | DHA 60mg per Softgel', price: 590,
+    title: 'Bluefin Omega 3 Fish Oil 500 mg', tag: 'GENTLE EVERYDAY FORMULA', potency: 'EPA 90 mg | DHA 60 mg per Softgel', price: 590,
     image: '/assets/bottle_uploaded_2.png',
     desc: 'Formulated specifically for teenagers, elderly family members, and everyday gentle maintenance.',
     specs: [
@@ -61,17 +61,17 @@ export default function ProductsSection({ onAddToCart, onViewProduct }: {
           <div className="product-card" id="card1000mg">
             <div className="product-card-inner">
               <div className="product-image-pane" style={{ background: '#f8fafc' }}>
-                <img src={img1000} alt="BlueFin Omega-3 1000 MG" className="product-bottle-img bottle-large" style={{ mixBlendMode: 'multiply' }} />
+                <img src={img1000} alt="Bluefin Omega 3 Fish Oil 1000 mg" className="product-bottle-img bottle-large" style={{ mixBlendMode: 'multiply' }} />
               </div>
               <div className="product-info-pane">
                 <div className="product-brand">BLUEFIN</div>
                 <h3 className="product-name">
-                  OMEGA-3<br/>
-                  <span className="text-teal">1000 MG</span>
+                  OMEGA 3 FISH OIL<br/>
+                  <span className="text-teal">1000 mg</span>
                 </h3>
                 <div className="product-specs">
-                  EPA 180mg<br/>
-                  DHA 120mg
+                  EPA 180 mg<br/>
+                  DHA 120 mg
                 </div>
                 <ul className="product-benefits">
                   <li>
@@ -111,17 +111,17 @@ export default function ProductsSection({ onAddToCart, onViewProduct }: {
           <div className="product-card" id="card500mg">
             <div className="product-card-inner">
               <div className="product-image-pane" style={{ background: '#f8fafc' }}>
-                <img src={img500} alt="BlueFin Omega-3 500 MG" className="product-bottle-img bottle-small" style={{ mixBlendMode: 'multiply' }} />
+                <img src={img500} alt="Bluefin Omega 3 Fish Oil 500 mg" className="product-bottle-img bottle-small" style={{ mixBlendMode: 'multiply' }} />
               </div>
               <div className="product-info-pane">
                 <div className="product-brand">BLUEFIN</div>
                 <h3 className="product-name">
-                  OMEGA-3<br/>
-                  <span className="text-orange">500 MG</span>
+                  OMEGA 3 FISH OIL<br/>
+                  <span className="text-orange">500 mg</span>
                 </h3>
                 <div className="product-specs">
-                  EPA 90mg<br/>
-                  DHA 60mg
+                  EPA 90 mg<br/>
+                  DHA 60 mg
                 </div>
                 <ul className="product-benefits">
                   <li>

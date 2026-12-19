@@ -30,8 +30,8 @@ export default function Footer() {
           <div className="footer-col">
             <h4 className="footer-heading">Shop</h4>
             <ul className="footer-links">
-              <li><Link href="/shop#card1000mg">Omega-3 1000mg</Link></li>
-              <li><Link href="/shop#card500mg">Omega-3 500mg</Link></li>
+              <li><Link href="/shop#card1000mg">Omega 3 Fish Oil 1000 mg</Link></li>
+              <li><Link href="/shop#card500mg">Omega 3 Fish Oil 500 mg</Link></li>
               <li><Link href="/shop">All Products</Link></li>
               <li><Link href="/wellness">Everyday Wellness Routine</Link></li>
             </ul>

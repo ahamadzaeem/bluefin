@@ -13,7 +13,7 @@ export default function WellnessPage() {
       id: '01',
       category: 'cardio',
       title: 'Cardiovascular Vitality',
-      subtitle: 'EPA 180mg · DHA 120mg',
+      subtitle: 'EPA 180 mg · DHA 120 mg',
       clinicalFocus: 'Circulatory Health',
       pathway: 'Endothelial Nitric Oxide & Arterial Lumen Flexibility',
       metric: '3.4x Bioavailability (rTG Form)',
@@ -117,8 +117,8 @@ export default function WellnessPage() {
       group: 'Active Adults & High Performers',
       age: 'Age 18 - 55 years',
       rdi: 'Recommended Daily Intake (RDI): 250 - 500 mg EPA+DHA',
-      rec: 'BlueFin 1000 MG',
-      dosage: '1 Softgel Daily (300mg EPA+DHA / 1000mg Fish Oil)',
+      rec: 'Bluefin Omega 3 Fish Oil 1000 mg',
+      dosage: '1 Softgel Daily (300 mg EPA+DHA / 1000 mg Fish Oil)',
       timing: 'Immediately after a nutrient-rich breakfast',
       desc: 'Optimal support for workplace mental focus, cardiovascular arterial compliance, and counteracting daily digital blue-light eye strain.',
       badgeColor: '#0369a1',
@@ -139,8 +139,8 @@ export default function WellnessPage() {
       group: 'Teenagers & First-Time Users',
       age: 'Age 12 - 18 years',
       rdi: 'Recommended Daily Intake (RDI): 150 - 250 mg EPA+DHA',
-      rec: 'BlueFin 500 MG',
-      dosage: '1 Mini Softgel Daily (150mg EPA+DHA / 500mg Fish Oil)',
+      rec: 'Bluefin Omega 3 Fish Oil 500 mg',
+      dosage: '1 Mini Softgel Daily (150 mg EPA+DHA / 500 mg Fish Oil)',
       timing: 'With morning breakfast or evening meal',
       desc: 'Calibrated mini-capsule providing pure DHA for growing brains, academic focus, and healthy ocular lubrication during long study hours.',
       badgeColor: '#0f766e',
@@ -225,7 +225,7 @@ export default function WellnessPage() {
             >
               {[
                 { value: '3.4x', label: 'Superior Bioavailability', detail: 'Re-esterified Triglyceride Form' },
-                { value: '18 : 12', label: 'Optimal Gold Ratio', detail: '180mg EPA to 120mg DHA Matrix' },
+                { value: '18 : 12', label: 'Optimal Gold Ratio', detail: '180 mg EPA to 120 mg DHA Matrix' },
                 { value: '< 0.001', label: 'Heavy Metals (PPM)', detail: 'Far Below Global Pharmacopeia Limits' },
                 { value: '100%', label: 'Coastal Ocean Traceable', detail: 'Indian Pelagic Sardine & Mackerel Catch' }
               ].map((stat, i) => (

@@ -11,7 +11,7 @@ export default function WhyBlueFinPage() {
     { feature: 'Distillation Process', bluefin: 'Triple Molecular Vacuum Distillation', generic: 'Basic high-heat solvent extraction' },
     { feature: 'Heavy Metals & Mercury', bluefin: 'Undetectable (Third-party lab batch verified)', generic: 'Varies; often close to regulatory ceilings' },
     { feature: 'Digestive Comfort', bluefin: 'Enteric coated — Zero reflux or fishy burps', generic: 'Frequently causes fishy regurgitation & nausea' },
-    { feature: 'Capsule Potency', bluefin: 'High EPA (180mg) & DHA (120mg) standardized', generic: 'Low active ratio, diluted with filler oils' },
+    { feature: 'Capsule Potency', bluefin: 'High EPA (180 mg) & DHA (120 mg) standardized', generic: 'Low active ratio, diluted with filler oils' },
     { feature: 'Shelf Stability', bluefin: 'Natural Vitamin E antioxidant fortification', generic: 'Prone to rapid oxidation and rancidity' },
     { feature: 'Local Verification', bluefin: 'Trusted by 500+ pharmacies across Kerala', generic: 'Unverified online white-label brands' },
   ];
@@ -103,7 +103,7 @@ export default function WhyBlueFinPage() {
                 <div style={{ fontSize: '0.8rem', fontWeight: 600, color: '#ffffff', marginTop: '0.25rem' }}>
                   Active EPA + DHA
                 </div>
-                <div style={{ fontSize: '0.72rem', color: '#94a3b8' }}>Per 1000mg Softgel</div>
+                <div style={{ fontSize: '0.72rem', color: '#94a3b8' }}>Per 1000 mg Softgel</div>
               </div>
             </div>
           </div>

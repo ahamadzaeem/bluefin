@@ -45,8 +45,8 @@ export default function FAQPage() {
     },
     {
       cat: 'dosage',
-      q: 'Should I choose the 1000 MG or 500 MG formula?',
-      a: 'BlueFin 1000 MG (with 180mg EPA & 120mg DHA) is our premier choice for working adults, individuals focused on cardiovascular wellness, mental clarity, and joint flexibility. BlueFin 500 MG is our gentle everyday formulation in a smaller capsule, ideal for teenagers (12+), seniors, or anyone starting their first Omega-3 regimen.'
+      q: 'Should I choose the 1000 mg or 500 mg formula?',
+      a: 'Bluefin Omega 3 Fish Oil 1000 mg (with 180 mg EPA & 120 mg DHA) is our premier choice for working adults, individuals focused on cardiovascular wellness, mental clarity, and joint flexibility. Bluefin Omega 3 Fish Oil 500 mg (with 90 mg EPA & 60 mg DHA) is our gentle everyday formulation in a smaller capsule, ideal for teenagers (12+), seniors, or anyone starting their first Omega-3 regimen.'
     },
     {
       cat: 'dosage',

@@ -42,9 +42,9 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     {
       id: 'bf-1000',
       variantId: SHOPIFY_VARIANTS['bf-1000'],
-      name: 'BlueFin Omega-3 1000 MG',
+      name: 'Bluefin Omega 3 Fish Oil 1000 mg',
       price: 990,
-      strength: 'EPA 180mg | DHA 120mg',
+      strength: 'EPA 180 mg | DHA 120 mg',
       img: '/assets/product_1000mg_fullview.png',
       qty: 1
     }

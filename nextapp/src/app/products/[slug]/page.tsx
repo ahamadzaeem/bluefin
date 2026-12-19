@@ -21,12 +21,12 @@ const CLINICAL_SPECS: Record<string, {
   fallbackImages: string[];
 }> = {
   '1000': {
-    name: 'BlueFin Omega-3 1000 MG',
+    name: 'Bluefin Omega 3 Fish Oil 1000 mg',
     tag: 'HIGH POTENCY CARDIO & COGNITIVE FORMULA',
-    strength: 'EPA 180mg | DHA 120mg per Softgel (18/12 Gold Grade)',
+    strength: 'EPA 180 mg | DHA 120 mg per Softgel (18/12 Gold Grade)',
     defaultPrice: 990,
     shortDesc: 'Cold-molecularly distilled coastal pelagic fish oil with advanced MAAC enteric coating. Formulated for cardiovascular arterial elasticity, intensive cognitive sharpness, and daily cellular vitality.',
-    fullDesc: 'BlueFin 1000 MG delivers foundational essential fatty acids in their bio-identical re-esterified triglyceride (rTG) form. Sourced from wild tropical pelagic sardines and mackerel caught in Indian coastal waters, each batch undergoes triple molecular distillation under high vacuum to eliminate all environmental pollutants, heavy metals, and fishy odors.',
+    fullDesc: 'Bluefin Omega 3 Fish Oil 1000 mg delivers foundational essential fatty acids in their bio-identical re-esterified triglyceride (rTG) form. Sourced from wild tropical pelagic sardines and mackerel caught in Indian coastal waters, each batch undergoes triple molecular distillation under high vacuum to eliminate all environmental pollutants, heavy metals, and fishy odors.',
     specs: [
       { label: 'Total Fish Oil', val: '1000 mg' },
       { label: 'EPA (Eicosapentaenoic Acid)', val: '180 mg' },
@@ -55,12 +55,12 @@ const CLINICAL_SPECS: Record<string, {
     ]
   },
   '500': {
-    name: 'BlueFin Omega-3 500 MG',
+    name: 'Bluefin Omega 3 Fish Oil 500 mg',
     tag: 'GENTLE EVERYDAY & FAMILY FORMULA',
-    strength: 'EPA 90mg | DHA 60mg per Mini Softgel',
+    strength: 'EPA 90 mg | DHA 60 mg per Mini Softgel',
     defaultPrice: 590,
     shortDesc: 'Compact mini-softgels designed for teenagers, seniors, and everyday gentle maintenance. Easy to swallow with zero gastric reflux.',
-    fullDesc: 'BlueFin 500 MG offers calibrated daily Omega-3 nourishment in an ultra-compact, easy-to-swallow mini softgel. Ideal for younger family members (12+) and seniors needing gentle circulatory and cognitive support without stomach irritation.',
+    fullDesc: 'Bluefin Omega 3 Fish Oil 500 mg offers calibrated daily Omega-3 nourishment in an ultra-compact, easy-to-swallow mini softgel. Ideal for younger family members (12+) and seniors needing gentle circulatory and cognitive support without stomach irritation.',
     specs: [
       { label: 'Total Fish Oil', val: '500 mg' },
       { label: 'EPA (Eicosapentaenoic Acid)', val: '90 mg' },
