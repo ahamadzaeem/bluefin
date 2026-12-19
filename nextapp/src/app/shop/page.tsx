@@ -7,7 +7,7 @@ import { useCart } from '@/context/CartContext';
 import { productData } from '@/components/ProductsSection';
 
 export default function ShopPage() {
-  const { addToCart, shopifyImages } = useCart();
+  const { addToCart, shopifyImages, shopifyProducts } = useCart();
   const [modalProduct, setModalProduct] = useState<string | null>(null);
   const [selectedQty, setSelectedQty] = useState<{ [key: string]: number }>({ '1000': 1, '500': 1 });
 
@@ -25,7 +25,7 @@ export default function ShopPage() {
       name: 'Bluefin Omega 3 Fish Oil',
       tag: 'HIGH POTENCY FORMULA',
       strength: '1000 mg | EPA 180 mg | DHA 120 mg per Softgel',
-      price: 990,
+      price: shopifyProducts['1000']?.price ?? 990,
       image: shopifyImages['1000'] || '/assets/bottle_1_transparent.png',
       badge: 'BESTSELLER',
       idealFor: 'Active adults, cardiovascular support, intensive cognitive focus & joint flexibility.',
@@ -43,7 +43,7 @@ export default function ShopPage() {
       name: 'Bluefin Omega 3 Fish Oil',
       tag: 'GENTLE EVERYDAY FORMULA',
       strength: '500 mg | EPA 90 mg | DHA 60 mg per Softgel',
-      price: 590,
+      price: shopifyProducts['500']?.price ?? 590,
       image: shopifyImages['500'] || '/assets/bottle_2_transparent.png',
       badge: 'FAMILY FAVORITE',
       idealFor: 'Seniors, teenagers (12+), first-time fish oil users, and gentle daily baseline health.',

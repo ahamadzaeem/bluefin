@@ -12,6 +12,15 @@ export interface CartItem {
   qty: number;
 }
 
+interface ShopifySyncedProduct {
+  id: string;
+  title: string;
+  handle: string;
+  imageUrl: string | null;
+  variantId?: string;
+  price?: number;
+}
+
 interface CartContextType {
   cart: CartItem[];
   cartOpen: boolean;
@@ -24,6 +33,7 @@ interface CartContextType {
   toast: string | null;
   showToast: (msg: string) => void;
   shopifyImages: Record<string, string>;
+  shopifyProducts: Record<string, ShopifySyncedProduct>;
 }
 
 const CartContext = createContext<CartContextType | undefined>(undefined);
@@ -37,6 +47,7 @@ export const SHOPIFY_VARIANTS = {
 
 export function CartProvider({ children }: { children: React.ReactNode }) {
   const [shopifyImages, setShopifyImages] = useState<Record<string, string>>({});
+  const [shopifyProducts, setShopifyProducts] = useState<Record<string, ShopifySyncedProduct>>({});
 
   const [cart, setCart] = useState<CartItem[]>([
     {
@@ -52,41 +63,58 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   const [cartOpen, setCartOpen] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
 
-  // Dynamically fetch live images from Shopify
+  // Dynamically fetch live prices, variant IDs, and images from Shopify
   useEffect(() => {
-    async function syncShopifyImages() {
+    async function syncShopifyData() {
       try {
         const products = await getShopifyProducts();
         const imgMap: Record<string, string> = {};
+        const prodMap: Record<string, ShopifySyncedProduct> = {};
 
         for (const p of products) {
-          if (p.imageUrl) {
-            if (p.handle.includes('1000')) {
-              imgMap['1000'] = p.imageUrl;
-              imgMap['bf-1000'] = p.imageUrl;
-            } else if (p.handle.includes('500')) {
-              imgMap['500'] = p.imageUrl;
-              imgMap['bf-500'] = p.imageUrl;
+          // Match by title first (most accurate when merchant edits product title in Shopify Admin), then handle
+          const key = p.title.includes('1000')
+            ? '1000'
+            : p.title.includes('500')
+              ? '500'
+              : p.handle.includes('1000')
+                ? '1000'
+                : p.handle.includes('500')
+                  ? '500'
+                  : null;
+
+          if (key) {
+            prodMap[key] = p;
+            prodMap[`bf-${key}`] = p;
+            if (p.imageUrl) {
+              imgMap[key] = p.imageUrl;
+              imgMap[`bf-${key}`] = p.imageUrl;
             }
           }
         }
 
-        if (Object.keys(imgMap).length > 0) {
+        if (Object.keys(prodMap).length > 0) {
+          setShopifyProducts(prodMap);
           setShopifyImages(imgMap);
-          // Update cart items if they match
           setCart(prev =>
             prev.map(item => {
-              const liveImg = imgMap[item.id];
-              return liveImg ? { ...item, img: liveImg } : item;
+              const live = prodMap[item.id];
+              if (!live) return item;
+              return {
+                ...item,
+                img: live.imageUrl || item.img,
+                price: typeof live.price === 'number' ? live.price : item.price,
+                variantId: live.variantId || item.variantId,
+              };
             })
           );
         }
       } catch (e) {
-        console.warn('Could not sync images from Shopify Storefront API:', e);
+        console.warn('Could not sync products from Shopify Storefront API:', e);
       }
     }
 
-    syncShopifyImages();
+    syncShopifyData();
   }, []);
 
   const totalItems = cart.reduce((s, i) => s + i.qty, 0);
@@ -143,7 +171,8 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
         subtotal,
         toast,
         showToast,
-        shopifyImages
+        shopifyImages,
+        shopifyProducts
       }}
     >
       {children}
