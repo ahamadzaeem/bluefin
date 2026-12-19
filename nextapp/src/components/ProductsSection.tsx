@@ -60,8 +60,8 @@ export default function ProductsSection({ onAddToCart, onViewProduct }: {
           {/* 1000 MG Card */}
           <div className="product-card" id="card1000mg">
             <div className="product-card-inner">
-              <div className="product-image-pane">
-                <img src={img1000} alt="BlueFin Omega-3 1000 MG" className="product-bottle-img bottle-large" />
+              <div className="product-image-pane" style={{ background: '#f8fafc' }}>
+                <img src={img1000} alt="BlueFin Omega-3 1000 MG" className="product-bottle-img bottle-large" style={{ mixBlendMode: 'multiply' }} />
               </div>
               <div className="product-info-pane">
                 <div className="product-brand">BLUEFIN</div>
@@ -110,8 +110,8 @@ export default function ProductsSection({ onAddToCart, onViewProduct }: {
           {/* 500 MG Card */}
           <div className="product-card" id="card500mg">
             <div className="product-card-inner">
-              <div className="product-image-pane">
-                <img src={img500} alt="BlueFin Omega-3 500 MG" className="product-bottle-img bottle-small" />
+              <div className="product-image-pane" style={{ background: '#f8fafc' }}>
+                <img src={img500} alt="BlueFin Omega-3 500 MG" className="product-bottle-img bottle-small" style={{ mixBlendMode: 'multiply' }} />
               </div>
               <div className="product-info-pane">
                 <div className="product-brand">BLUEFIN</div>

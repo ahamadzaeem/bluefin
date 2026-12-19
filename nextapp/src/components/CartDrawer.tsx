@@ -27,15 +27,16 @@ export default function CartDrawer() {
           window.location.href = shopifyCart.checkoutUrl;
           return;
         }
+        showToast('Unable to reach Shopify checkout. Please try again.');
       } catch (err) {
         console.error('Failed to create Shopify checkout:', err);
+        showToast('Checkout error. Please try again.');
       } finally {
         setIsCheckingOut(false);
       }
+    } else {
+      showToast('Please re-add items to sync with Shopify checkout.');
     }
-
-    // Fallback if products haven't been mapped to Shopify variants yet
-    window.location.href = `https://wre2hf-0c.myshopify.com/cart`;
   };
 
   return (

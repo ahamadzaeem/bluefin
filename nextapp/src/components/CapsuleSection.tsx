@@ -23,55 +23,31 @@ export default function CapsuleSection() {
             </filter>
           </defs>
 
-          {/* 1. MAIN CAPSULE LINE: Capsule -> 1000 mg PURE FISH OIL */}
+          {/* 1. LEFT LINE: 120 mg DHA -> Capsule */}
           <line 
-            x1="239" y1="308" x2="680" y2="640" 
+            x1="239" y1="450" x2="680" y2="650" 
             stroke="#d4af50" 
-            strokeWidth="2" 
+            strokeWidth="1.8" 
             filter="url(#goldGlow)"
           />
-          {/* Single glowing precision dot on capsule surface */}
-          <circle cx="680" cy="640" r="4" fill="#ffffff" />
-          <circle cx="680" cy="640" r="8.5" stroke="#d4af50" strokeWidth="1.2" fill="none" opacity="0.9" />
+          <circle cx="680" cy="650" r="4" fill="#ffffff" />
+          <circle cx="680" cy="650" r="8.5" stroke="#d4af50" strokeWidth="1.2" fill="none" opacity="0.9" />
 
-          {/* BRANCH 1: From 1000 mg PURE FISH OIL -> 120 mg DHA */}
+          {/* 2. RIGHT LINE: 180 mg EPA -> Capsule */}
           <line 
-            x1="211" y1="336" x2="211" y2="544" 
+            x1="1418" y1="450" x2="992" y2="650" 
             stroke="#d4af50" 
-            strokeWidth="1.5" 
-            strokeDasharray="4 4"
+            strokeWidth="1.8" 
             filter="url(#goldGlow)"
           />
-          <circle cx="211" cy="544" r="2.5" fill="#d4af50" />
-
-          {/* BRANCH 2: From 1000 mg PURE FISH OIL -> 180 mg EPA */}
-          <polyline 
-            points="239,308 430,355 1230,355 1418,299" 
-            stroke="#d4af50" 
-            strokeWidth="1.5" 
-            strokeDasharray="4 4"
-            fill="none"
-            filter="url(#goldGlow)"
-          />
-          <circle cx="1418" cy="299" r="2.5" fill="#d4af50" />
+          <circle cx="992" cy="650" r="4" fill="#ffffff" />
+          <circle cx="992" cy="650" r="8.5" stroke="#d4af50" strokeWidth="1.2" fill="none" opacity="0.9" />
 
           {/* ICON CIRCLES */}
 
-          {/* TL Circle (Fish) */}
-          <circle cx="211" cy="308" r="28" stroke="#d4af50" strokeWidth="1.5" fill="rgba(4, 15, 28, 0.4)" />
-          <g transform="translate(196, 293)">
-            {/* Redesigned Pelagic Fish Vector */}
-            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#d4af50" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M6.5 12c.94-3.46 4.94-6 8.5-6 3.56 0 6.06 2.54 7 6-.94 3.46-3.44 6-7 6-3.56 0-7.56-2.54-8.5-6Z" />
-              <path d="M2 16l4.5-4L2 8" />
-              <circle cx="17.5" cy="11.5" r="1" fill="#d4af50" />
-            </svg>
-          </g>
-
-          {/* BL Circle (Brain) */}
-          <circle cx="211" cy="572" r="28" stroke="#d4af50" strokeWidth="1.5" fill="rgba(4, 15, 28, 0.4)" />
-          <g transform="translate(196, 557)">
-            {/* Redesigned Anatomical Brain Vector */}
+          {/* Left Circle (Brain - 120 mg DHA) */}
+          <circle cx="211" cy="450" r="28" stroke="#d4af50" strokeWidth="1.5" fill="rgba(4, 15, 28, 0.4)" />
+          <g transform="translate(196, 435)">
             <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#d4af50" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
               <path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z" />
               <path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z" />
@@ -79,10 +55,9 @@ export default function CapsuleSection() {
             </svg>
           </g>
 
-          {/* TR Circle (Heart with ECG Pulse Wave) */}
-          <circle cx="1446" cy="299" r="28" stroke="#d4af50" strokeWidth="1.5" fill="rgba(4, 15, 28, 0.4)" />
-          <g transform="translate(1431, 284)">
-            {/* Heart + ECG Pulse Waveform Vector */}
+          {/* Right Circle (Heart with ECG Pulse Wave - 180 mg EPA) */}
+          <circle cx="1446" cy="450" r="28" stroke="#d4af50" strokeWidth="1.5" fill="rgba(4, 15, 28, 0.4)" />
+          <g transform="translate(1431, 435)">
             <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#d4af50" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
               <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
               <path d="M3.2 12h3.5l1.8-3 2.5 6 1.8-3h4.5" />
@@ -96,26 +71,19 @@ export default function CapsuleSection() {
           <div className="capsule-header-center">
             <span className="capsule-eyebrow-text">T H E &nbsp; G O O D N E S S &nbsp; W I T H I N</span>
             <h2 className="capsule-title-text">
-              What goes inside<br />every BlueFin capsule.
+              What goes inside<br />every 1000 mg BlueFin capsule.
             </h2>
           </div>
 
-          {/* Top Left Text */}
-          <div className="capsule-card-text tl-card">
-            <div className="card-val">1000 mg</div>
-            <div className="card-ttl">PURE FISH OIL</div>
-            <p className="card-desc">Sustainably sourced from Indian pelagic catch (18/12 gold ratio).</p>
-          </div>
-
-          {/* Bottom Left Text */}
-          <div className="capsule-card-text bl-card">
+          {/* Left Text (120 mg DHA) */}
+          <div className="capsule-card-text bl-card" style={{ top: '50%' }}>
             <div className="card-val">120 mg</div>
             <div className="card-ttl">DHA</div>
             <p className="card-desc">Supports brain neuroplasticity, memory recall and cognitive sharpness.</p>
           </div>
 
-          {/* Top Right Text */}
-          <div className="capsule-card-text tr-card">
+          {/* Right Text (180 mg EPA) */}
+          <div className="capsule-card-text tr-card" style={{ top: '50%' }}>
             <div className="card-val">180 mg</div>
             <div className="card-ttl">EPA</div>
             <p className="card-desc">Supports cardiovascular arterial elasticity and healthy cellular response.</p>
