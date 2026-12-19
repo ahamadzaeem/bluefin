@@ -21,11 +21,11 @@ const CLINICAL_SPECS: Record<string, {
   fallbackImages: string[];
 }> = {
   '1000': {
-    name: 'Bluefin Omega 3 Fish Oil 1000 mg',
+    name: 'Bluefin Omega 3 Fish Oil – 1000 mg',
     tag: 'HIGH POTENCY CARDIO & COGNITIVE FORMULA',
-    strength: 'EPA 180 mg | DHA 120 mg per Softgel (18/12 Gold Grade)',
+    strength: 'EPA 180 mg | DHA 120 mg per Softgel (18/12 Grade)',
     defaultPrice: 990,
-    shortDesc: 'Cold-molecularly distilled coastal pelagic fish oil with advanced MAAC enteric coating. Formulated for cardiovascular arterial elasticity, intensive cognitive sharpness, and daily cellular vitality.',
+    shortDesc: 'Cold molecularly distilled coastal pelagic fish oil. Formulated for cardiovascular arterial elasticity, intensive cognitive sharpness, and daily cellular vitality.',
     fullDesc: 'Bluefin Omega 3 Fish Oil 1000 mg delivers foundational essential fatty acids in their bio-identical re-esterified triglyceride (rTG) form. Sourced from wild tropical pelagic sardines and mackerel caught in Indian coastal waters, each batch undergoes triple molecular distillation under high vacuum to eliminate all environmental pollutants, heavy metals, and fishy odors.',
     specs: [
       { label: 'Total Fish Oil', val: '1000 mg' },
@@ -34,18 +34,16 @@ const CLINICAL_SPECS: Record<string, {
       { label: 'Other Omega-3 Fatty Acids', val: '60 mg' },
       { label: 'Natural Vitamin E (D-Alpha Tocopherol)', val: '1.5 IU' },
       { label: 'Serving Size', val: '1 Softgel Daily' },
-      { label: 'Capsules Per Bottle', val: '60 Softgels (2-Month Supply)' },
-      { label: 'Coating Technology', val: 'MAAC Delayed-Release Enteric' },
+      { label: 'Capsules Per Bottle', val: '60 Softgels (Two-Month Supply)' },
       { label: 'Fish Source', val: 'Wild Indian Pelagic Catch' }
     ],
     clinicalHighlights: [
       { title: '18/12 Clinical Ratio', desc: 'Exact gold-standard pharmacopeia proportion of EPA to DHA for optimal arterial and brain cellular incorporation.' },
-      { title: 'MAAC Enteric Shield', desc: 'Resists stomach acid and dissolves only in the neutral pH of the small intestine for 100% zero fishy burps or reflux.' },
       { title: 'Purity Benchmark', desc: 'Tested to strict limits (<0.001 PPM) for lead, cadmium, mercury, and PCBs in certified GMP facilities.' }
     ],
     directions: [
       'Take 1 softgel daily, preferably with a nutrient-rich breakfast or lunch.',
-      'Swallow whole with a full glass of water. Do not chew or crush the enteric-coated softgel.',
+      'Swallow whole with a full glass of water. Do not chew or crush the softgel.',
       'Store in a cool, dry place away from direct sunlight.'
     ],
     fallbackImages: [
@@ -55,7 +53,7 @@ const CLINICAL_SPECS: Record<string, {
     ]
   },
   '500': {
-    name: 'Bluefin Omega 3 Fish Oil 500 mg',
+    name: 'Bluefin Omega 3 Fish Oil – 500 mg',
     tag: 'GENTLE EVERYDAY & FAMILY FORMULA',
     strength: 'EPA 90 mg | DHA 60 mg per Mini Softgel',
     defaultPrice: 590,
@@ -68,13 +66,11 @@ const CLINICAL_SPECS: Record<string, {
       { label: 'Other Omega-3 Fatty Acids', val: '30 mg' },
       { label: 'Natural Vitamin E', val: '1.0 IU' },
       { label: 'Serving Size', val: '1 Mini Softgel Daily' },
-      { label: 'Capsules Per Bottle', val: '60 Softgels (2-Month Supply)' },
-      { label: 'Coating Technology', val: 'MAAC Delayed-Release Enteric' },
+      { label: 'Capsules Per Bottle', val: '60 Mini Softgels (One-Month Supply)' },
       { label: 'Form', val: 'Compact Easy-Swallow Softgel' }
     ],
     clinicalHighlights: [
       { title: 'Compact Ergonomic Size', desc: '50% smaller profile than conventional fish oil capsules, making it effortless to swallow daily.' },
-      { title: 'Gentle on Sensitive Stomachs', desc: 'Enteric barrier ensures digestion occurs smoothly in the duodenum without unpleasant aftertaste.' },
       { title: 'Foundational DHA', desc: 'Sustains academic focus, cognitive resilience, and natural ocular tear film lubrication.' }
     ],
     directions: [
@@ -304,8 +300,7 @@ export default function ProductDetailPage() {
                 }}
               >
                 <div>
-                  <div style={{ fontSize: '0.78rem', fontWeight: 700, color: '#072136' }}>100% Zero Burps</div>
-                  <div style={{ fontSize: '0.72rem', color: '#64748b' }}>MAAC Enteric Coating</div>
+                  <div style={{ fontSize: '0.78rem', fontWeight: 700, color: '#072136' }}>Zero Burps</div>
                 </div>
                 <div>
                   <div style={{ fontSize: '0.78rem', fontWeight: 700, color: '#072136' }}>Indian Pelagic</div>

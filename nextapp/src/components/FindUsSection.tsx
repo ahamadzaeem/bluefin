@@ -76,49 +76,6 @@ export default function FindUsSection() {
             </div>
           </div>
         </div>
-
-        {/* Kerala Map */}
-        <div className="find-us-right">
-          <div className="kerala-map-stage">
-            <div className="map-glow-underlay" />
-            <svg className="kerala-map-svg" viewBox="0 0 260 480" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M140 20 C145 35, 130 50, 115 70 C100 90, 85 110, 80 135 C75 160, 90 185, 100 205 C110 225, 130 245, 135 270 C140 295, 125 320, 140 350 C155 380, 175 410, 195 440 C205 455, 215 465, 210 470 C200 472, 190 455, 175 435 C150 400, 125 365, 110 330 C95 295, 90 260, 80 230 C70 200, 55 170, 60 135 C65 100, 80 70, 95 45 C110 25, 130 15, 140 20 Z"
-                fill="url(#keralaFill)" stroke="rgba(255,255,255,0.7)" strokeWidth="2" filter="drop-shadow(0 8px 24px rgba(7,33,54,0.15))"/>
-              <defs>
-                <linearGradient id="keralaFill" x1="60" y1="20" x2="210" y2="470" gradientUnits="userSpaceOnUse">
-                  <stop stopColor="#ffffff" stopOpacity="0.85"/>
-                  <stop offset="0.5" stopColor="#e0f2fe" stopOpacity="0.75"/>
-                  <stop offset="1" stopColor="#bae6fd" stopOpacity="0.8"/>
-                </linearGradient>
-              </defs>
-              {[
-                { cx: 90, cy: 110, label: 'Kozhikode', anchor: 'start', key: 'kozhikode' },
-                { cx: 105, cy: 205, label: 'Thrissur', anchor: 'start', key: 'thrissur' },
-                { cx: 125, cy: 270, label: 'Kochi', anchor: 'start', key: 'kochi', primary: true },
-                { cx: 140, cy: 335, label: 'Kottayam', anchor: 'start', key: 'kottayam' },
-                { cx: 185, cy: 430, label: 'Thiruvananthapuram', anchor: 'end', key: 'tvm' },
-              ].map((pin) => (
-                <g key={pin.key} className="map-pin-group"
-                  onClick={() => { setDistrict(pin.key); setModalOpen(true); }}
-                  onMouseEnter={() => setTooltipDistrict(pin.label)}
-                  transform={`translate(${pin.cx}, ${pin.cy})`}>
-                  <circle cx="0" cy="0" r={pin.primary ? 18 : 14} className={`pin-pulse ${pin.primary ? 'primary-pin' : ''}`}/>
-                  <circle cx="0" cy="0" r={pin.primary ? 8 : 6} fill={pin.primary ? '#0369a1' : '#0284c7'}/>
-                  <circle cx="0" cy="0" r={pin.primary ? 4 : 3} fill={pin.primary ? '#38bdf8' : '#ffffff'}/>
-                  <text x={pin.anchor === 'end' ? -18 : 16} y="4" className={`map-city-label ${pin.primary ? 'main-city' : ''}`} textAnchor={pin.anchor === 'end' ? 'end' : 'start'}>
-                    {pin.label}
-                  </text>
-                </g>
-              ))}
-            </svg>
-            {tooltipDistrict && (
-              <div className="map-info-tooltip visible">
-                <strong>{tooltipDistrict} Hub</strong>
-                <span>Available Partner Pharmacies</span>
-              </div>
-            )}
-          </div>
-        </div>
       </div>
 
       {/* Pharmacy Modal */}

@@ -22,37 +22,37 @@ export default function ShopPage() {
     {
       id: 'bf-1000',
       key: '1000',
-      name: 'Bluefin Omega 3 Fish Oil 1000 mg',
+      name: 'Bluefin Omega 3 Fish Oil',
       tag: 'HIGH POTENCY FORMULA',
-      strength: 'EPA 180 mg | DHA 120 mg per Softgel',
+      strength: '1000 mg | EPA 180 mg | DHA 120 mg per Softgel',
       price: 990,
       image: shopifyImages['1000'] || '/assets/bottle_1_transparent.png',
       badge: 'BESTSELLER',
       idealFor: 'Active adults, cardiovascular support, intensive cognitive focus & joint flexibility.',
       features: [
-        '1000 mg Coastal Pelagic Fish Oil per softgel (18/12 Gold Grade)',
-        'MAAC Enteric Coating — 100% zero fishy burps or gastric reflux',
-        'Triple molecular distillation for 0% heavy metals & toxins',
+        '1000 mg Coastal Pelagic Fish Oil per softgel (18/12 Grade)',
+        'Zero Fishy Burps',
+        'Triple molecular distillation for heavy metals & toxins',
         'Natural Vitamin E antioxidant preservation',
-        '60 Enteric Coated Softgels (2-month supply)'
+        '60 Softgels (Two-Month Supply)'
       ]
     },
     {
       id: 'bf-500',
       key: '500',
-      name: 'Bluefin Omega 3 Fish Oil 500 mg',
+      name: 'Bluefin Omega 3 Fish Oil',
       tag: 'GENTLE EVERYDAY FORMULA',
-      strength: 'EPA 90 mg | DHA 60 mg per Softgel',
+      strength: '500 mg | EPA 90 mg | DHA 60 mg per Softgel',
       price: 590,
       image: shopifyImages['500'] || '/assets/bottle_2_transparent.png',
       badge: 'FAMILY FAVORITE',
       idealFor: 'Seniors, teenagers (12+), first-time fish oil users, and gentle daily baseline health.',
       features: [
-        '500 mg Coastal Pelagic Fish Oil per mini-softgel (90 mg EPA / 60 mg DHA)',
-        'MAAC Enteric Coating — Easy to swallow, zero fishy reflux',
+        '500 mg Coastal Pelagic Fish Oil per mini-softgel (EPA 90 mg / DHA 60 mg)',
+        'Easy to Swallow & Zero Fishy Burps',
         'Optimal daily baseline for immunity & cellular health',
         'Purified to strict European Pharmacopoeia standards',
-        '60 Mini Softgels (2-month supply)'
+        '60 Mini Softgels – One Month Supply'
       ]
     }
   ];
@@ -73,31 +73,44 @@ export default function ShopPage() {
 
           <div className="subpage-hero-content" style={{ maxWidth: '920px', textAlign: 'center', margin: '0 auto' }}>
             <h1 className="subpage-title">
-              Pure Omega-3. Made for Everyday Life.
+              Pure Omega 3 Fatty Acid.<br />Made for Everyday Life.
             </h1>
 
             <p className="subpage-subtitle" style={{ margin: '0 auto 2rem', color: '#e2e8f0' }}>
-              Sustainably caught pelagic fish oil, molecularly purified, and enteric-coated for maximum bio-absorption without fishy aftertaste. Delivered directly to your doorstep.
+              Sustainably caught pelagic fish oil, molecularly purified and maximum bioabsorption without fishy aftertaste.
             </p>
 
             {/* Hero Feature Pills */}
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', justifyContent: 'center', marginBottom: '2.5rem' }}>
               <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem', background: 'rgba(255,255,255,0.08)', backdropFilter: 'blur(10px)', border: '1px solid rgba(16, 185, 129, 0.4)', padding: '0.5rem 1.1rem', borderRadius: '999px', fontSize: '0.82rem', color: '#ffffff' }}>
-                <span style={{ color: '#10b981', fontWeight: 800 }}>✓</span> Zero Fishy Burps (MAAC Enteric)
+                <span style={{ color: '#10b981', fontWeight: 800 }}>✓</span> Zero Fishy Burps
               </div>
               <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem', background: 'rgba(255,255,255,0.08)', backdropFilter: 'blur(10px)', border: '1px solid rgba(16, 185, 129, 0.4)', padding: '0.5rem 1.1rem', borderRadius: '999px', fontSize: '0.82rem', color: '#ffffff' }}>
-                <span style={{ color: '#10b981', fontWeight: 800 }}>✓</span> 100% Indian Coastal Pelagic Catch
+                <span style={{ color: '#10b981', fontWeight: 800 }}>✓</span> Indian Coastal Pelagic Catch
               </div>
               <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem', background: 'rgba(255,255,255,0.08)', backdropFilter: 'blur(10px)', border: '1px solid rgba(16, 185, 129, 0.4)', padding: '0.5rem 1.1rem', borderRadius: '999px', fontSize: '0.82rem', color: '#ffffff' }}>
                 <span style={{ color: '#10b981', fontWeight: 800 }}>✓</span> Free Kerala Express Shipping
               </div>
             </div>
 
-            <div style={{ display: 'flex', gap: '1rem', justifyContent: 'center', alignItems: 'center' }}>
+            <div style={{ display: 'flex', gap: '1.25rem', justifyContent: 'center', alignItems: 'center', flexWrap: 'wrap' }}>
               <a
                 href="#card-bf-1000"
-                className="btn btn-pill-nav"
-                style={{ padding: '0.85rem 2rem', fontSize: '0.85rem' }}
+                className="btn"
+                style={{
+                  padding: '0.95rem 2.2rem',
+                  fontSize: '0.9rem',
+                  fontWeight: 700,
+                  background: 'linear-gradient(135deg, #0284c7, #0369a1)',
+                  color: '#ffffff',
+                  borderRadius: '999px',
+                  border: '1px solid rgba(56, 189, 248, 0.5)',
+                  boxShadow: '0 8px 24px rgba(2, 132, 199, 0.4)',
+                  textDecoration: 'none',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '0.5rem'
+                }}
               >
                 SHOP 1000 mg →
               </a>
@@ -105,16 +118,21 @@ export default function ShopPage() {
                 href="#card-bf-500"
                 className="btn"
                 style={{
-                  padding: '0.85rem 1.8rem',
-                  fontSize: '0.85rem',
-                  background: 'rgba(255,255,255,0.1)',
-                  border: '1px solid rgba(255,255,255,0.25)',
+                  padding: '0.95rem 2.2rem',
+                  fontSize: '0.9rem',
+                  fontWeight: 700,
+                  background: 'linear-gradient(135deg, #ea580c, #c2410c)',
+                  border: '1px solid rgba(251, 146, 60, 0.5)',
+                  boxShadow: '0 8px 24px rgba(234, 88, 12, 0.35)',
                   color: '#ffffff',
                   borderRadius: '999px',
-                  textDecoration: 'none'
+                  textDecoration: 'none',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '0.5rem'
                 }}
               >
-                SHOP 500 mg
+                SHOP 500 mg →
               </a>
             </div>
           </div>
@@ -159,7 +177,6 @@ export default function ShopPage() {
                 </div>
                 <div>
                   <div style={{ fontWeight: 600, fontSize: '0.9rem', color: '#072136' }}>Zero Fishy Burps</div>
-                  <div style={{ fontSize: '0.78rem', color: '#64748b' }}>Delayed-release enteric casing</div>
                 </div>
               </div>
 
