@@ -3,7 +3,7 @@
    Design Language: Deep Ocean Navy × Pure White × Golden Solar Glare
    ========================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
 :root {
   --color-navy-darkest: #031422;
@@ -26,9 +26,9 @@
   --color-text-muted: #5e7c94;
   --color-text-light: #94abbd;
   --color-text-white-soft: #e2eef7;
-  --font-serif: 'Cormorant Garamond', Georgia, serif;
-  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-hero: 'DM Sans', 'Plus Jakarta Sans', -apple-system, sans-serif;
+  --font-serif: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: 'Inter', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-hero: 'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif;
   --shadow-card: 0 16px 40px -10px rgba(7, 33, 54, 0.08);
   --shadow-float: 0 24px 60px -12px rgba(7, 33, 54, 0.16);
   --shadow-gold-halo: 0 0 80px 20px rgba(251, 191, 36, 0.28);
@@ -106,8 +106,11 @@ ul { list-style: none; }
 /* HEADER */
 .site-header {
   position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
-  padding: 1.75rem 2rem; transition: var(--trans-smooth);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.35) 0%, rgba(255, 255, 255, 0.08) 65%, transparent 100%);
+  padding: 1.35rem 2rem; transition: var(--trans-smooth);
+  background-color: rgba(7, 33, 54, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(56, 189, 248, 0.16);
 }
 .site-header.scrolled,
 .site-header.subpage-header {
@@ -124,19 +127,19 @@ ul { list-style: none; }
 .brand-name { font-family: var(--font-serif); font-size: 1.55rem; font-weight: 600; letter-spacing: -0.02em; color: var(--color-white) !important; transition: var(--trans-smooth); }
 .site-header.scrolled .brand-name { color: var(--color-white) !important; }
 .nav-menu { display: flex; align-items: center; gap: 2.2rem; }
-.nav-link { font-size: 0.88rem; font-weight: 600; color: #072136 !important; letter-spacing: 0.02em; position: relative; padding: 0.25rem 0; text-decoration: none; }
-.nav-link::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 1.5px; background-color: #072136; transition: var(--trans-smooth); }
-.nav-link:hover { color: #0284c7 !important; }
+.nav-link { font-size: 0.88rem; font-weight: 500; color: rgba(255,255,255,0.9) !important; letter-spacing: 0.02em; position: relative; padding: 0.25rem 0; text-decoration: none; }
+.nav-link::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 1.5px; background-color: var(--color-cyan-glow); transition: var(--trans-smooth); }
+.nav-link:hover { color: var(--color-white) !important; }
 .nav-link:hover::after { width: 100%; }
 .site-header.scrolled .nav-link,
-.site-header.subpage-header .nav-link { color: rgba(255,255,255,0.88) !important; text-shadow: none; }
+.site-header.subpage-header .nav-link { color: rgba(255,255,255,0.9) !important; }
 .site-header.scrolled .nav-link:hover,
 .site-header.subpage-header .nav-link:hover { color: var(--color-white) !important; }
 .site-header.scrolled .nav-link::after,
 .site-header.subpage-header .nav-link::after { background-color: var(--color-cyan-glow) !important; }
 .nav-actions { display: flex; align-items: center; gap: 1.15rem; }
-.nav-icon-btn { color: #072136 !important; display: flex; align-items: center; justify-content: center; position: relative; padding: 0.4rem; border-radius: 50%; transition: var(--trans-smooth); background: none; border: none; cursor: pointer; }
-.nav-icon-btn:hover { color: #0284c7 !important; background-color: rgba(7, 33, 54, 0.08) !important; }
+.nav-icon-btn { color: rgba(255,255,255,0.9) !important; display: flex; align-items: center; justify-content: center; position: relative; padding: 0.4rem; border-radius: 50%; transition: var(--trans-smooth); background: none; border: none; cursor: pointer; }
+.nav-icon-btn:hover { color: var(--color-white) !important; background-color: rgba(255,255,255,0.12) !important; }
 .site-header.scrolled .nav-icon-btn,
 .site-header.subpage-header .nav-icon-btn { color: rgba(255,255,255,0.88) !important; }
 .site-header.scrolled .nav-icon-btn:hover,

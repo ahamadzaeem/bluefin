@@ -1,7 +1,7 @@
 const steps = [
-  { label: 'START', desc: 'Your day begins.', img: '/assets/lifestyle_morning.jpg', alt: 'Morning coffee on balcony' },
+  { label: 'START', desc: 'Your day begins.', img: '/assets/routine_start_morning.jpg', alt: 'Healthy morning breakfast with glass of water in sunlight' },
   { label: 'SUPPORT', desc: 'Make wellness part of your routine.', img: '/assets/lifestyle_support.jpg', alt: 'Taking daily supplement' },
-  { label: 'REPEAT', desc: 'Simple, everyday consistency.', img: '/assets/lifestyle_repeat.jpg', alt: 'Tranquil sunset' },
+  { label: 'REPEAT', desc: 'Simple, everyday consistency.', img: '/assets/routine_repeat_daily.jpg', alt: 'Golden Omega-3 softgel capsules beside fresh glass of water' },
 ];
 
 export default function RoutineSection() {
