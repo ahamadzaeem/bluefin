@@ -102,7 +102,9 @@ export default function ProductDetailPage() {
   const [shopifyData, setShopifyData] = useState<{
     images: string[];
     variantId?: string;
+    availableForSale?: boolean;
     price?: number;
+    compareAtPrice?: number;
     title?: string;
     description?: string;
     descriptionHtml?: string;
@@ -123,7 +125,9 @@ export default function ProductDetailPage() {
           setShopifyData({
             images: match.images || [],
             variantId: match.variantId,
+            availableForSale: match.availableForSale,
             price: match.price,
+            compareAtPrice: match.compareAtPrice,
             title: match.title,
             description: match.description,
             descriptionHtml: match.descriptionHtml
@@ -135,7 +139,9 @@ export default function ProductDetailPage() {
             setShopifyData({
               images: single.images,
               variantId: single.variantId,
+              availableForSale: single.availableForSale,
               price: single.price,
+              compareAtPrice: single.compareAtPrice,
               title: single.title,
               description: single.description,
               descriptionHtml: single.descriptionHtml
@@ -160,6 +166,11 @@ export default function ProductDetailPage() {
   const displayName = shopifyData?.title || info.name;
   const displayDesc = shopifyData?.description || info.shortDesc;
   const currentPrice = typeof shopifyData?.price === 'number' ? shopifyData.price : info.defaultPrice;
+  const compareAtPrice = shopifyData?.compareAtPrice;
+  const discountPct = compareAtPrice && compareAtPrice > currentPrice
+    ? Math.round(((compareAtPrice - currentPrice) / compareAtPrice) * 100)
+    : 0;
+  const isAvailable = shopifyData?.availableForSale ?? true;
   const currentVariantId = shopifyData?.variantId;
 
   const handleAddToCart = () => {
@@ -348,7 +359,8 @@ export default function ProductDetailPage() {
                 style={{
                   display: 'flex',
                   alignItems: 'baseline',
-                  gap: '0.75rem',
+                  flexWrap: 'wrap',
+                  gap: '0.65rem',
                   padding: '1.25rem 1.5rem',
                   background: '#f8fafc',
                   borderRadius: '16px',
@@ -360,19 +372,38 @@ export default function ProductDetailPage() {
                 <span style={{ fontFamily: 'var(--font-serif)', fontSize: '2.5rem', fontWeight: 700, color: '#072136', lineHeight: 1 }}>
                   {currentPrice}
                 </span>
+                {discountPct > 0 && (
+                  <>
+                    <span style={{ fontSize: '1.1rem', color: '#94a3b8', textDecoration: 'line-through' }}>
+                      ₹{compareAtPrice}
+                    </span>
+                    <span
+                      style={{
+                        fontSize: '0.75rem',
+                        fontWeight: 700,
+                        color: '#059669',
+                        background: '#d1fae5',
+                        padding: '0.28rem 0.7rem',
+                        borderRadius: '999px'
+                      }}
+                    >
+                      {discountPct}% OFF
+                    </span>
+                  </>
+                )}
                 <span style={{ fontSize: '0.9rem', color: '#64748b' }}>/ 60 Softgels (Incl. of all taxes)</span>
                 <span
                   style={{
                     marginLeft: 'auto',
                     fontSize: '0.75rem',
                     fontWeight: 700,
-                    color: '#059669',
-                    background: '#d1fae5',
+                    color: isAvailable ? '#059669' : '#dc2626',
+                    background: isAvailable ? '#d1fae5' : '#fee2e2',
                     padding: '0.35rem 0.75rem',
                     borderRadius: '999px'
                   }}
                 >
-                  IN STOCK & READY TO SHIP
+                  {isAvailable ? 'IN STOCK & READY TO SHIP' : 'OUT OF STOCK'}
                 </span>
               </div>
 
@@ -436,6 +467,7 @@ export default function ProductDetailPage() {
                 <button
                   type="button"
                   onClick={handleAddToCart}
+                  disabled={!isAvailable}
                   className="btn btn-navy-pill"
                   style={{
                     flex: 1,
@@ -445,10 +477,13 @@ export default function ProductDetailPage() {
                     display: 'inline-flex',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    gap: '0.65rem'
+                    gap: '0.65rem',
+                    opacity: isAvailable ? 1 : 0.55,
+                    cursor: isAvailable ? 'pointer' : 'not-allowed',
+                    background: isAvailable ? undefined : '#64748b'
                   }}
                 >
-                  ADD TO CART • ₹{(currentPrice * qty).toLocaleString()} →
+                  {isAvailable ? `ADD TO CART • ₹${(currentPrice * qty).toLocaleString()} →` : 'OUT OF STOCK'}
                 </button>
               </div>
 

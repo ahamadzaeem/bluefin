@@ -26,6 +26,8 @@ export default function ShopPage() {
       tag: 'HIGH POTENCY FORMULA',
       strength: '1000 mg | EPA 180 mg | DHA 120 mg per Softgel',
       price: shopifyProducts['1000']?.price ?? 990,
+      compareAtPrice: shopifyProducts['1000']?.compareAtPrice,
+      availableForSale: shopifyProducts['1000']?.availableForSale ?? true,
       variantId: shopifyProducts['1000']?.variantId,
       image: shopifyImages['1000'] || '/assets/bottle_1_transparent.png',
       badge: 'BESTSELLER',
@@ -45,6 +47,8 @@ export default function ShopPage() {
       tag: 'GENTLE EVERYDAY FORMULA',
       strength: '500 mg | EPA 90 mg | DHA 60 mg per Softgel',
       price: shopifyProducts['500']?.price ?? 590,
+      compareAtPrice: shopifyProducts['500']?.compareAtPrice,
+      availableForSale: shopifyProducts['500']?.availableForSale ?? true,
       variantId: shopifyProducts['500']?.variantId,
       image: shopifyImages['500'] || '/assets/bottle_2_transparent.png',
       badge: 'FAMILY FAVORITE',
@@ -214,13 +218,46 @@ export default function ShopPage() {
 
                     {/* Price & Actions */}
                     <div style={{ marginTop: 'auto', borderTop: '1px solid #f1f5f9', paddingTop: '1.5rem' }}>
-                      <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', marginBottom: '1.25rem' }}>
-                        <div>
+                      <div style={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', marginBottom: '1.25rem', flexWrap: 'wrap', gap: '0.5rem' }}>
+                        <div style={{ display: 'flex', alignItems: 'baseline', flexWrap: 'wrap', gap: '0.45rem' }}>
                           <span style={{ fontSize: '1.1rem', fontWeight: 600, color: '#072136' }}>₹</span>
                           <span style={{ fontSize: '2rem', fontWeight: 700, color: '#072136', fontFamily: 'var(--font-serif)' }}>
                             {prod.price}
                           </span>
-                          <span style={{ fontSize: '0.85rem', color: '#94a3b8', marginLeft: '0.35rem' }}>/ 60 Softgels</span>
+                          {prod.compareAtPrice && prod.compareAtPrice > prod.price && (
+                            <>
+                              <span style={{ fontSize: '1rem', color: '#94a3b8', textDecoration: 'line-through', marginLeft: '0.2rem' }}>
+                                ₹{prod.compareAtPrice}
+                              </span>
+                              <span
+                                style={{
+                                  fontSize: '0.72rem',
+                                  fontWeight: 700,
+                                  color: '#059669',
+                                  background: '#d1fae5',
+                                  padding: '0.22rem 0.6rem',
+                                  borderRadius: '999px'
+                                }}
+                              >
+                                {Math.round(((prod.compareAtPrice - prod.price) / prod.compareAtPrice) * 100)}% OFF
+                              </span>
+                            </>
+                          )}
+                          <span style={{ fontSize: '0.85rem', color: '#94a3b8' }}>/ 60 Softgels</span>
+                          {!prod.availableForSale && (
+                            <span
+                              style={{
+                                fontSize: '0.72rem',
+                                fontWeight: 700,
+                                color: '#dc2626',
+                                background: '#fee2e2',
+                                padding: '0.25rem 0.65rem',
+                                borderRadius: '999px'
+                              }}
+                            >
+                              OUT OF STOCK
+                            </span>
+                          )}
                         </div>
                         <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
                           <Link
@@ -304,10 +341,21 @@ export default function ShopPage() {
                         {/* Add to Cart Button */}
                         <button
                           className="btn btn-navy-pill"
-                          style={{ flex: 1, padding: '0.85rem 1.25rem', fontSize: '0.85rem', letterSpacing: '0.08em' }}
+                          disabled={!prod.availableForSale}
+                          style={{
+                            flex: 1,
+                            padding: '0.85rem 1.25rem',
+                            fontSize: '0.85rem',
+                            letterSpacing: '0.08em',
+                            opacity: prod.availableForSale ? 1 : 0.55,
+                            cursor: prod.availableForSale ? 'pointer' : 'not-allowed',
+                            background: prod.availableForSale ? undefined : '#64748b'
+                          }}
                           onClick={() => {
+                            if (!prod.availableForSale) return;
                             addToCart({
                               id: prod.id,
+                              variantId: prod.variantId,
                               name: prod.name,
                               price: prod.price,
                               strength: prod.strength,
@@ -316,7 +364,7 @@ export default function ShopPage() {
                             });
                           }}
                         >
-                          ADD TO CART
+                          {prod.availableForSale ? 'ADD TO CART' : 'OUT OF STOCK'}
                         </button>
                       </div>
                     </div>

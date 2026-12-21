@@ -55,6 +55,11 @@ export default function HomePage() {
               const live = shopifyProducts[modalProduct];
               const liveTitle = live?.title || p.title;
               const livePrice = typeof live?.price === 'number' ? live.price : p.price;
+              const compareAtPrice = live?.compareAtPrice;
+              const discountPct = compareAtPrice && compareAtPrice > livePrice
+                ? Math.round(((compareAtPrice - livePrice) / compareAtPrice) * 100)
+                : 0;
+              const isAvailable = live?.availableForSale ?? true;
               const liveImg = live?.imageUrl || p.image;
               const liveDesc = live?.description || p.desc;
               return (
@@ -73,16 +78,32 @@ export default function HomePage() {
                         <div key={s.label} className="supp-row"><span>{s.label}</span><strong>{s.val}</strong></div>
                       ))}
                     </div>
-                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: '1rem' }}>
-                      <div className="price-wrap">
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: '1rem', flexWrap: 'wrap', gap: '0.75rem' }}>
+                      <div className="price-wrap" style={{ display: 'flex', alignItems: 'baseline', gap: '0.4rem', flexWrap: 'wrap' }}>
                         <span className="currency">₹</span>
                         <span className="amount">{livePrice}</span>
+                        {discountPct > 0 && (
+                          <>
+                            <span style={{ fontSize: '0.9rem', color: '#94a3b8', textDecoration: 'line-through' }}>₹{compareAtPrice}</span>
+                            <span style={{ fontSize: '0.7rem', fontWeight: 700, color: '#059669', background: '#d1fae5', padding: '0.2rem 0.55rem', borderRadius: '999px' }}>
+                              {discountPct}% OFF
+                            </span>
+                          </>
+                        )}
                         <span className="unit">/ 60 Softgels</span>
                       </div>
-                      <button className="btn btn-navy-pill" onClick={() => {
-                        addToCart({ id: `bf-${modalProduct}`, variantId: live?.variantId, name: liveTitle, price: livePrice, img: liveImg, strength: p.potency, qty: 1 });
-                        setModalProduct(null);
-                      }}>ADD TO CART</button>
+                      <button
+                        className="btn btn-navy-pill"
+                        disabled={!isAvailable}
+                        style={{ opacity: isAvailable ? 1 : 0.55, cursor: isAvailable ? 'pointer' : 'not-allowed', background: isAvailable ? undefined : '#64748b' }}
+                        onClick={() => {
+                          if (!isAvailable) return;
+                          addToCart({ id: `bf-${modalProduct}`, variantId: live?.variantId, name: liveTitle, price: livePrice, img: liveImg, strength: p.potency, qty: 1 });
+                          setModalProduct(null);
+                        }}
+                      >
+                        {isAvailable ? 'ADD TO CART' : 'OUT OF STOCK'}
+                      </button>
                     </div>
                   </div>
                 </div>

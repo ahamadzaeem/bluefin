@@ -156,6 +156,10 @@ export const GET_PRODUCT_BY_HANDLE_QUERY = /* GraphQL */ `
               amount
               currencyCode
             }
+            compareAtPrice {
+              amount
+              currencyCode
+            }
           }
         }
       }
@@ -183,6 +187,7 @@ export async function getShopifyProductByHandle(handle: string) {
             title: string;
             availableForSale: boolean;
             price: { amount: string; currencyCode: string };
+            compareAtPrice?: { amount: string; currencyCode: string } | null;
           };
         }[];
       };
@@ -206,7 +211,9 @@ export async function getShopifyProductByHandle(handle: string) {
     descriptionHtml: p.descriptionHtml,
     images: images.length > 0 ? images : (p.featuredImage?.url ? [p.featuredImage.url] : []),
     variantId: variant?.id,
-    price: variant?.price ? parseFloat(variant.price.amount) : undefined
+    availableForSale: variant?.availableForSale ?? true,
+    price: variant?.price ? parseFloat(variant.price.amount) : undefined,
+    compareAtPrice: variant?.compareAtPrice ? parseFloat(variant.compareAtPrice.amount) : undefined
   };
 }
 
@@ -231,6 +238,10 @@ export const GET_PRODUCTS_QUERY = /* GraphQL */ `
                 title
                 availableForSale
                 price {
+                  amount
+                  currencyCode
+                }
+                compareAtPrice {
                   amount
                   currencyCode
                 }
@@ -271,7 +282,9 @@ export async function getShopifyProducts() {
               node: {
                 id: string;
                 title: string;
+                availableForSale: boolean;
                 price: { amount: string; currencyCode: string };
+                compareAtPrice?: { amount: string; currencyCode: string } | null;
               };
             }[];
           };
@@ -302,7 +315,9 @@ export async function getShopifyProducts() {
         imageUrl,
         images: allImages.length > 0 ? allImages : (imageUrl ? [imageUrl] : []),
         variantId: variant?.id,
-        price: variant?.price ? parseFloat(variant.price.amount) : undefined
+        availableForSale: variant?.availableForSale ?? true,
+        price: variant?.price ? parseFloat(variant.price.amount) : undefined,
+        compareAtPrice: variant?.compareAtPrice ? parseFloat(variant.compareAtPrice.amount) : undefined
       };
     }) || []
   );

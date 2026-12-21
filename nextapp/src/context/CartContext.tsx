@@ -21,7 +21,9 @@ interface ShopifySyncedProduct {
   imageUrl: string | null;
   images?: string[];
   variantId?: string;
+  availableForSale?: boolean;
   price?: number;
+  compareAtPrice?: number;
 }
 
 interface CartContextType {
