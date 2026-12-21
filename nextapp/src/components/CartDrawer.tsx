@@ -89,10 +89,7 @@ export default function CartDrawer() {
               <circle cx="5.5" cy="18.5" r="2.5" />
               <circle cx="18.5" cy="18.5" r="2.5" />
             </svg>
-            <span>You&apos;ve unlocked <strong>Free Express Delivery</strong> across Kerala!</span>
-          </div>
-          <div className="shipping-progress-track">
-            <div className="shipping-progress-fill" style={{ width: '100%' }} />
+            <span>Shipping &amp; taxes calculated at Shopify checkout.</span>
           </div>
         </div>
 

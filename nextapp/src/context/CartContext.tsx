@@ -52,17 +52,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   const [shopifyImages, setShopifyImages] = useState<Record<string, string>>({});
   const [shopifyProducts, setShopifyProducts] = useState<Record<string, ShopifySyncedProduct>>({});
 
-  const [cart, setCart] = useState<CartItem[]>([
-    {
-      id: 'bf-1000',
-      variantId: SHOPIFY_VARIANTS['bf-1000'],
-      name: 'Bluefin Omega 3 Fish Oil 1000 mg',
-      price: 990,
-      strength: 'EPA 180 mg | DHA 120 mg',
-      img: '/assets/product_1000mg_fullview.png',
-      qty: 1
-    }
-  ]);
+  const [cart, setCart] = useState<CartItem[]>([]);
   const [cartOpen, setCartOpen] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
 
