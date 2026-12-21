@@ -74,7 +74,6 @@ export default function OurStoryPage() {
                 </p>
                 <div style={{ fontSize: '0.85rem', color: '#94a3b8', borderTop: '1px solid rgba(255,255,255,0.1)', paddingTop: '1rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                   <span style={{ fontWeight: 600, color: '#e2e8f0' }}>The BlueFin Family</span>
-                  <span style={{ color: '#38bdf8' }}>Cochin, Kerala</span>
                 </div>
               </div>
             </div>

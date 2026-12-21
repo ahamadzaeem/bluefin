@@ -7,9 +7,9 @@ import ReasonsSection from '@/components/ReasonsSection';
 
 export default function WhyBlueFinPage() {
   const comparisonRows = [
-    { feature: 'Source Fish', bluefin: 'Wild Sub-Arctic Pelagic Fish (anchovies, sardines)', generic: 'Farmed or unspecified mixed fish scrap' },
+    { feature: 'Fish Source', bluefin: 'Tropical Pelagic Fishes (Indian oil sardines, mackerel)', generic: 'Farmed or unspecified mixed fish scrap' },
     { feature: 'Distillation Process', bluefin: 'Triple Molecular Vacuum Distillation', generic: 'Basic high-heat solvent extraction' },
-    { feature: 'Heavy Metals & Mercury', bluefin: 'Undetectable (Third-party lab batch verified)', generic: 'Varies; often close to regulatory ceilings' },
+    { feature: 'Heavy Metals & Mercury', bluefin: 'Undetected (Third-party lab batch verified)', generic: 'Varies; often close to regulatory ceilings' },
     { feature: 'Digestive Comfort', bluefin: 'Clean & odorless — Zero reflux or fishy burps', generic: 'Frequently causes fishy regurgitation & nausea' },
     { feature: 'Capsule Potency', bluefin: 'High EPA (180 mg) & DHA (120 mg) standardized', generic: 'Low active ratio, diluted with filler oils' },
     { feature: 'Shelf Stability', bluefin: 'Natural Vitamin E antioxidant fortification', generic: 'Prone to rapid oxidation and rancidity' },
@@ -228,7 +228,7 @@ export default function WhyBlueFinPage() {
           <div className="subpage-container">
             <div className="section-header text-center" style={{ marginBottom: '3.5rem' }}>
               <div className="section-eyebrow">THE BLUEFIN DIFFERENCE</div>
-              <h2 className="section-title">How BlueFin compares</h2>
+              <h2 className="section-title">How BlueFin differs</h2>
               <p className="section-subtitle">See why physicians and wellness seekers choose BlueFin over commercial brands.</p>
             </div>
 
@@ -295,7 +295,7 @@ export default function WhyBlueFinPage() {
                 Experience the Difference in Your Daily Health
               </h3>
               <p style={{ color: '#94a3b8', maxWidth: '600px', margin: '0 auto 2rem', fontSize: '1rem' }}>
-                Join thousands of families in Kerala who start their morning with pure, clean, odourless BlueFin Omega-3.
+                Join thousands of families who start their morning with pure, clean, odourless BlueFin Omega-3.
               </p>
               <Link href="/shop" className="btn btn-pill-nav" style={{ padding: '0.95rem 2.25rem', fontSize: '0.9rem', display: 'inline-block' }}>
                 EXPLORE FORMULATIONS →
