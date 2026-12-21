@@ -36,7 +36,7 @@ export default function WhyBlueFinPage() {
             </h1>
 
             <p className="subpage-subtitle" style={{ margin: '0 auto 2.5rem', color: '#e2e8f0' }}>
-              Most fish oils oxidize before reaching pharmacy shelves, triggering indigestion and rancid fishy burps. We engineered BlueFin from sub-polar pelagic waters to solve every flaw of standard Omega-3s.
+              Most fish oils oxidize before reaching pharmacy shelves, triggering indigestion and rancid fishy burps. We engineered BlueFin from Indian coastal tropical pelagic waters to solve every flaw of standard Omega-3s.
             </p>
 
             {/* 3 Scientific Metric Chips */}
@@ -98,7 +98,7 @@ export default function WhyBlueFinPage() {
                 }}
               >
                 <div style={{ fontFamily: 'var(--font-serif)', fontSize: '2rem', color: '#38bdf8', fontWeight: 600 }}>
-                  300 MG
+                  300 mg
                 </div>
                 <div style={{ fontSize: '0.8rem', fontWeight: 600, color: '#ffffff', marginTop: '0.25rem' }}>
                   Active EPA + DHA
@@ -141,10 +141,10 @@ export default function WhyBlueFinPage() {
                   </svg>
                 </div>
                 <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.4rem', color: '#072136', marginBottom: '0.75rem' }}>
-                  Pelagic Deep-Sea Catch
+                  Small Pelagic Fish Catch
                 </h3>
                 <p style={{ fontSize: '0.92rem', color: '#475569', lineHeight: 1.65 }}>
-                  We harvest small pelagic fish (sardines, anchovies) from cold oceanic currents. Small fish sit low on the food chain, naturally preventing heavy metal bio-accumulation.
+                  We harvest small pelagic fish (Indian oil sardines, mackerel) from tropical waters. Small fish sit low on the food chain, naturally preventing heavy metal bio-accumulation.
                 </p>
               </div>
 

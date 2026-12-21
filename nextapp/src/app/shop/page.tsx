@@ -418,7 +418,7 @@ export default function ShopPage() {
                   Available in 500+ Registered Pharmacies
                 </h3>
                 <p style={{ color: '#94a3b8', fontSize: '0.95rem', lineHeight: 1.6, maxWidth: '520px' }}>
-                  Ask your neighborhood pharmacist in Ernakulam, Kozhikode, Thiruvananthapuram, Thrissur, and across Kerala for BlueFin Omega-3.
+                  Ask your neighborhood pharmacist across Kerala for BlueFin Omega-3 the Elixir of life.
                 </p>
               </div>
               <div style={{ textAlign: 'left' }}>
