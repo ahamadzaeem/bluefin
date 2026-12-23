@@ -3,8 +3,8 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 
 const FRAME_COUNT = 120;
-const getFrameSrc = (i: number) =>
-  `/hero_frames/frame_${String(i + 1).padStart(4, '0')}.jpg`;
+const getFrameSrc = (i: number, isMobile: boolean) =>
+  `/${isMobile ? 'hero_frames_mobile' : 'hero_frames'}/frame_${String(i + 1).padStart(4, '0')}.jpg`;
 
 export default function HeroSection() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -36,8 +36,9 @@ export default function HeroSection() {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    canvas.width = 1920;
-    canvas.height = 1080;
+    const isMobile = window.innerWidth <= 768;
+    canvas.width = isMobile ? 720 : 1920;
+    canvas.height = isMobile ? 1280 : 1080;
 
     const images: HTMLImageElement[] = [];
     let loaded = 0;
@@ -45,7 +46,7 @@ export default function HeroSection() {
 
     for (let i = 0; i < FRAME_COUNT; i++) {
       const img = new Image();
-      img.src = getFrameSrc(i);
+      img.src = getFrameSrc(i, isMobile);
       img.onload = () => {
         loaded++;
         setProgress(Math.round((loaded / FRAME_COUNT) * 100));
