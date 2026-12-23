@@ -61,12 +61,7 @@ export default function FAQPage() {
     {
       cat: 'orders',
       q: 'Can I purchase BlueFin at a local medical store?',
-      a: 'Yes! BlueFin is stocked in over 1000 registered community pharmacies and medical centers across Ernakulam, Kozhikode, Thrissur, Thiruvananthapuram, Kottayam, and other districts. Simply ask your neighborhood pharmacist for BlueFin Omega-3.'
-    },
-    {
-      cat: 'orders',
-      q: 'How long does delivery take when ordering online?',
-      a: 'Online orders receive complimentary express shipping. Major Kerala cities receive doorstep delivery within 24–48 hours; all other pin codes in South India typically arrive within 2–3 business days with tracking updates via SMS.'
+      a: 'Yes! BlueFin is stocked in 1000+ registered community pharmacies and medical centers across India. Simply ask your neighborhood pharmacist for BlueFin Omega-3.'
     },
   ];
 
