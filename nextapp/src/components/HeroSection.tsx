@@ -10,6 +10,7 @@ export default function HeroSection() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const imagesRef = useRef<HTMLImageElement[]>([]);
   const sectionRef = useRef<HTMLElement>(null);
+  const lastDrawnFrameRef = useRef<number>(-1);
   const [loading, setLoading] = useState(true);
   const [progress, setProgress] = useState(0);
   const [activeStep, setActiveStep] = useState(1);
@@ -40,30 +41,77 @@ export default function HeroSection() {
     canvas.width = isMobile ? 720 : 1920;
     canvas.height = isMobile ? 1280 : 1080;
 
-    const images: HTMLImageElement[] = [];
+    const images: HTMLImageElement[] = new Array(FRAME_COUNT);
     let loaded = 0;
+    let isUnmounted = false;
+    let loaderClosed = false;
     const startTime = Date.now();
+    const MIN_LOAD_MS = 3800;
+
+    const drawFrame = (idx: number) => {
+      const target = images[idx];
+      if (target && target.complete && target.naturalWidth > 0) {
+        ctx.drawImage(target, 0, 0, canvas.width, canvas.height);
+        lastDrawnFrameRef.current = idx;
+        return true;
+      }
+      return false;
+    };
+
+    const finishLoading = () => {
+      if (isUnmounted || loaderClosed) return;
+      loaderClosed = true;
+      // Guarantee frame 0 (or frame 1) is painted before revealing
+      if (!drawFrame(0)) {
+        drawFrame(1);
+      }
+      const timeElapsed = Date.now() - startTime;
+      const remainingTime = Math.max(0, MIN_LOAD_MS - timeElapsed);
+
+      setTimeout(() => {
+        if (isUnmounted) return;
+        setProgress(100);
+        setLoading(false);
+        document.body.style.overflow = 'auto';
+      }, remainingTime);
+    };
+
+    // Safety fallback so loader never stays stuck indefinitely
+    const maxWaitTimer = setTimeout(finishLoading, 12000);
 
     for (let i = 0; i < FRAME_COUNT; i++) {
       const img = new Image();
+      img.decoding = 'async';
       img.src = getFrameSrc(i, isMobile);
-      img.onload = () => {
+
+      const handleReady = () => {
+        if (isUnmounted) return;
         loaded++;
-        setProgress(Math.round((loaded / FRAME_COUNT) * 100));
-        if (loaded === 1) ctx.drawImage(images[0], 0, 0, canvas.width, canvas.height);
-        
-        // Hide loader once all frames are loaded, ensuring at least a 3-second wait
-        if (loaded === FRAME_COUNT) {
-          const timeElapsed = Date.now() - startTime;
-          const remainingTime = Math.max(0, 3000 - timeElapsed);
-          
-          setTimeout(() => {
-            setLoading(false);
-            document.body.style.overflow = 'auto';
-          }, remainingTime);
+        const pct = Math.min(99, Math.round((loaded / FRAME_COUNT) * 100));
+        setProgress(pct);
+
+        // Immediately paint the first frame as soon as frame 0 (or 1) is ready
+        if (i === 0 || (i === 1 && lastDrawnFrameRef.current === -1)) {
+          drawFrame(i);
+        }
+
+        if (loaded >= FRAME_COUNT) {
+          clearTimeout(maxWaitTimer);
+          finishLoading();
         }
       };
-      images.push(img);
+
+      img.onload = () => {
+        // Pre-decode image into memory so scrolling is butter-smooth with zero lag
+        if (typeof img.decode === 'function') {
+          img.decode().catch(() => {}).finally(handleReady);
+        } else {
+          handleReady();
+        }
+      };
+      img.onerror = handleReady;
+
+      images[i] = img;
     }
     imagesRef.current = images;
 
@@ -71,13 +119,14 @@ export default function HeroSection() {
       const section = sectionRef.current;
       if (!section || !canvas) return;
       const scrollTop = window.scrollY;
-      const maxScroll = section.offsetHeight - window.innerHeight;
-      let frac = Math.max(0, Math.min(1, scrollTop / maxScroll));
+      const maxScroll = Math.max(1, section.offsetHeight - window.innerHeight);
+      const frac = Math.max(0, Math.min(1, scrollTop / maxScroll));
       const frameIdx = Math.min(FRAME_COUNT - 1, Math.floor(frac * FRAME_COUNT));
 
       requestAnimationFrame(() => {
-        const img = imagesRef.current[frameIdx];
-        if (img?.complete) ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        if (frameIdx !== lastDrawnFrameRef.current) {
+          drawFrame(frameIdx);
+        }
 
         // 3-Part Split Text interpolation
         // Step 1: 0.00 to 0.30 (Origin)
@@ -182,24 +231,65 @@ export default function HeroSection() {
 
     window.addEventListener('scroll', handleScroll, { passive: true });
     handleScroll();
-    return () => window.removeEventListener('scroll', handleScroll);
+    return () => {
+      isUnmounted = true;
+      clearTimeout(maxWaitTimer);
+      document.body.style.overflow = 'auto';
+      window.removeEventListener('scroll', handleScroll);
+    };
   }, []);
 
   return (
     <>
       {/* Loading Overlay */}
-      <div 
+      <div
         style={{
-          position: 'fixed', inset: 0, zIndex: 99999, 
-          backgroundColor: '#011221', display: 'flex', flexDirection: 'column', 
-          alignItems: 'center', justifyContent: 'center', 
-          opacity: loading ? 1 : 0, pointerEvents: loading ? 'all' : 'none',
-          transition: 'opacity 0.6s ease-out'
+          position: 'fixed',
+          inset: 0,
+          zIndex: 99999,
+          backgroundColor: '#011221',
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          justifyContent: 'center',
+          opacity: loading ? 1 : 0,
+          pointerEvents: loading ? 'all' : 'none',
+          transition: 'opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1)',
         }}
       >
-        <img src="/assets/logo.png" alt="BlueFin" style={{ width: '80px', marginBottom: '2rem', filter: 'brightness(0) invert(1)' }} />
-        <div style={{ width: '200px', height: '2px', backgroundColor: 'rgba(255,255,255,0.1)', borderRadius: '4px', overflow: 'hidden' }}>
-          <div style={{ height: '100%', width: `${progress}%`, backgroundColor: '#38bdf8', transition: 'width 0.1s linear' }} />
+        <img
+          src="/assets/logo.png"
+          alt="BlueFin"
+          style={{
+            width: '88px',
+            marginBottom: '2rem',
+            filter: 'brightness(0) invert(1)',
+            transition: 'transform 0.8s ease',
+            transform: loading ? 'scale(1)' : 'scale(1.04)',
+          }}
+        />
+        <div style={{ width: '220px', height: '3px', backgroundColor: 'rgba(255,255,255,0.12)', borderRadius: '999px', overflow: 'hidden' }}>
+          <div
+            style={{
+              height: '100%',
+              width: `${progress}%`,
+              background: 'linear-gradient(90deg, #0284c7, #38bdf8)',
+              borderRadius: '999px',
+              transition: 'width 0.35s cubic-bezier(0.22, 1, 0.36, 1)',
+            }}
+          />
+        </div>
+        <div
+          style={{
+            marginTop: '0.85rem',
+            fontSize: '0.72rem',
+            letterSpacing: '0.18em',
+            textTransform: 'uppercase',
+            color: 'rgba(186, 230, 253, 0.78)',
+            fontWeight: 600,
+          }}
+        >
+          Preparing Experience · {progress}%
         </div>
       </div>
 
