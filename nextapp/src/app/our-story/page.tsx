@@ -14,7 +14,7 @@ export default function OurStoryPage() {
     {
       year: '2022',
       title: 'Rejecting Shortcuts',
-      desc: 'We refused mass-market white-label fish oils sourced from farmed fish slurry. We partnered directly with certified sub-polar pelagic fisheries and pharmaceutical chemists to formulate molecularly distilled softgels.'
+      desc: 'We refused mass-market white-label fish oils sourced from farmed fish slurry. We partnered directly with certified tropical pelagic fisheries and pharmaceutical chemists to formulate molecularly distilled softgels.'
     },
     {
       year: '2023',
@@ -24,7 +24,7 @@ export default function OurStoryPage() {
     {
       year: '2024 - Present',
       title: '500+ Community Pharmacies',
-      desc: 'Today, BlueFin is a trusted daily wellness staple prescribed by wellness practitioners and stocked on shelves across Ernakulam, Kozhikode, Malappuram, and Thiruvananthapuram.'
+      desc: 'Today, BlueFin is a trusted daily wellness staple prescribed by wellness practitioners and stocked on shelves across Kerala and other states of India.'
     }
   ];
 
@@ -110,7 +110,7 @@ export default function OurStoryPage() {
                   Walk into any pharmacy and you&apos;ll see dozens of fish oil bottles. But read the labels closely and you&apos;ll find synthetic fillers, low EPA/DHA ratios, and fish oil imported in giant drums prone to rancidity under tropical heat.
                 </p>
                 <p style={{ fontSize: '1rem', color: '#475569', lineHeight: 1.8, marginBottom: '1.75rem' }}>
-                  BlueFin was founded to reset the standard. We source exclusively from cold, wild pelagic schools, molecularly purify the oil in a pharmaceutical GMP facility, and seal each capsule with natural Vitamin E to guarantee fresh, odor-free potency until the last softgel.
+                  BlueFin was founded to reset the standard. We source exclusively from coastal pelagic schools, molecularly purify the oil in a pharmaceutical GMP facility, and seal each capsule with natural Vitamin E to guarantee fresh, odor-free potency until the last softgel.
                 </p>
                 <div style={{ display: 'flex', gap: '2rem', borderTop: '1px solid #e2e8f0', paddingTop: '1.5rem' }}>
                   <div>

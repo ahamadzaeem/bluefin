@@ -225,7 +225,7 @@ export default function WellnessPage() {
             >
               {[
                 { value: '3.4x', label: 'Superior Bioavailability', detail: 'Re-esterified Triglyceride Form' },
-                { value: '18 : 12', label: 'Optimal Gold Ratio', detail: '180 mg EPA to 120 mg DHA Matrix' },
+                { value: '18 : 12', label: 'Optimal Ratio', detail: '180 mg EPA to 120 mg DHA Matrix' },
                 { value: '< 0.001', label: 'Heavy Metals (PPM)', detail: 'Far Below Global Pharmacopeia Limits' },
                 { value: '100%', label: 'Coastal Ocean Traceable', detail: 'Indian Pelagic Sardine & Mackerel Catch' }
               ].map((stat, i) => (
@@ -265,7 +265,7 @@ export default function WellnessPage() {
                 How Omega-3 empowers whole-body health
               </h2>
               <p className="section-subtitle" style={{ maxWidth: '680px', margin: '0 auto' }}>
-                Peer-reviewed physiological actions of pure cold-water marine fatty acids across human biology.
+                Peer-reviewed physiological actions of pure tropical marine fatty acids across human biology.
               </p>
             </div>
 
