@@ -19,6 +19,12 @@ export default function Footer() {
   };
 
   const cleanPhone = (val: string) => val.replace(/[^+\d]/g, '');
+  const getWhatsAppHref = (val: string) => {
+    const trimmed = val.trim();
+    if (!trimmed) return '/contact';
+    if (trimmed.startsWith('http://') || trimmed.startsWith('https://')) return trimmed;
+    return `https://wa.me/${cleanPhone(trimmed).replace(/^\+/, '')}`;
+  };
 
   return (
     <footer className="site-footer">
@@ -104,7 +110,7 @@ export default function Footer() {
               {contact.whatsapp && (
                 <li>
                   <a
-                    href={`https://wa.me/${cleanPhone(contact.whatsapp).replace(/^\+/, '')}`}
+                    href={getWhatsAppHref(contact.whatsapp)}
                     target="_blank"
                     rel="noopener noreferrer"
                     style={{ display: 'inline-flex', alignItems: 'center', gap: '0.55rem' }}
@@ -195,29 +201,41 @@ export default function Footer() {
                 </svg>
               </a>
             )}
-            {contact.whatsapp && (
-              <a href={`https://wa.me/${cleanPhone(contact.whatsapp).replace(/^\+/, '')}`} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
-                </svg>
-              </a>
-            )}
-            {contact.instagram_url && (
-              <a href={contact.instagram_url} target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
-                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
-                </svg>
-              </a>
-            )}
-            {contact.facebook_url && (
-              <a href={contact.facebook_url} target="_blank" rel="noopener noreferrer" aria-label="Facebook">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
-                </svg>
-              </a>
-            )}
+            <a
+              href={getWhatsAppHref(contact.whatsapp)}
+              target={contact.whatsapp ? '_blank' : undefined}
+              rel={contact.whatsapp ? 'noopener noreferrer' : undefined}
+              aria-label="WhatsApp"
+              title="WhatsApp"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+              </svg>
+            </a>
+            <a
+              href={contact.instagram_url || '/contact'}
+              target={contact.instagram_url ? '_blank' : undefined}
+              rel={contact.instagram_url ? 'noopener noreferrer' : undefined}
+              aria-label="Instagram"
+              title="Instagram"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+              </svg>
+            </a>
+            <a
+              href={contact.facebook_url || '/contact'}
+              target={contact.facebook_url ? '_blank' : undefined}
+              rel={contact.facebook_url ? 'noopener noreferrer' : undefined}
+              aria-label="Facebook"
+              title="Facebook"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+              </svg>
+            </a>
             {contact.linkedin_url && (
               <a href={contact.linkedin_url} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">

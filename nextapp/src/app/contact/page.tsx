@@ -69,7 +69,10 @@ export default function ContactPage() {
     contact.whatsapp && {
       label: 'WhatsApp',
       value: contact.whatsapp,
-      href: `https://wa.me/${cleanPhone(contact.whatsapp).replace(/^\+/, '')}`,
+      href:
+        contact.whatsapp.trim().startsWith('http://') || contact.whatsapp.trim().startsWith('https://')
+          ? contact.whatsapp.trim()
+          : `https://wa.me/${cleanPhone(contact.whatsapp).replace(/^\+/, '')}`,
       external: true,
       icon: (
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0284c7" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
