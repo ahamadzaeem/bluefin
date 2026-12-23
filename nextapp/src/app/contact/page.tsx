@@ -160,7 +160,7 @@ export default function ContactPage() {
           <img
             src="/assets/hero_faq.jpg"
             alt="Contact BlueFin Wellness"
-            className="subpage-hero-bg-img"
+            className="subpage-hero-bg"
             style={{ opacity: 0.42 }}
           />
           <div

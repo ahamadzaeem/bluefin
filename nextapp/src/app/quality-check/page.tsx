@@ -26,9 +26,9 @@ export default function QualityCheckPage() {
         {/* HERO BANNER */}
         <section className="subpage-hero-wrapper" style={{ minHeight: '480px', textAlign: 'center' }}>
           <img
-            src="/assets/hero_why.jpg"
+            src="/assets/hero_why_bluefin.jpg"
             alt="BlueFin Quality Check and Lab Reports"
-            className="subpage-hero-bg-img"
+            className="subpage-hero-bg"
             style={{ opacity: 0.42 }}
           />
           <div
