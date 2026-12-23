@@ -24,6 +24,7 @@ export default function Header({ cartCount: explicitCartCount }: { cartCount?: n
     { label: 'Why BlueFin', href: '/why-bluefin' },
     { label: 'Our Story', href: '/our-story' },
     { label: 'Wellness', href: '/wellness' },
+    { label: 'Quality Check', href: '/quality-check' },
     { label: 'FAQ', href: '/faq' },
   ];
 

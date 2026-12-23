@@ -1,12 +1,24 @@
 'use client';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import RoutineSection from '@/components/RoutineSection';
+import PdfViewerModal from '@/components/PdfViewerModal';
+import { fetchStudies, StudyItem } from '@/lib/cms';
 
 export default function WellnessPage() {
   const [activeCategory, setActiveCategory] = useState<'all' | 'neuro' | 'cardio' | 'mobility'>('all');
+  const [studies, setStudies] = useState<StudyItem[]>([]);
+  const [studiesLoading, setStudiesLoading] = useState(true);
+  const [activePdf, setActivePdf] = useState<{ title: string; url: string } | null>(null);
+
+  useEffect(() => {
+    fetchStudies().then((data) => {
+      setStudies(data);
+      setStudiesLoading(false);
+    });
+  }, []);
 
   const healthBenefits = [
     {
@@ -530,7 +542,143 @@ export default function WellnessPage() {
             </div>
           </div>
         </section>
+
+        {/* CLINICAL STUDIES & RESEARCH (CMS CONTROLLED) */}
+        <section id="clinical-studies" className="subpage-content" style={{ background: '#f8fafc', padding: '6rem 1.5rem', borderTop: '1px solid #e2e8f0' }}>
+          <div className="subpage-container">
+            <div className="section-header text-center" style={{ marginBottom: '3.5rem' }}>
+              <div className="section-eyebrow" style={{ letterSpacing: '0.15em', color: '#0284c7' }}>
+                PUBLISHED RESEARCH &amp; EVIDENCE
+              </div>
+              <h2 className="section-title">Clinical Studies on Omega-3</h2>
+              <p className="section-subtitle">
+                Explore peer-reviewed studies and scientific documents curated by our research team.
+              </p>
+            </div>
+
+            {studiesLoading ? (
+              <div style={{ textAlign: 'center', color: '#64748b', padding: '2rem' }}>
+                Loading published studies...
+              </div>
+            ) : studies.length === 0 ? (
+              <div
+                style={{
+                  maxWidth: '640px',
+                  margin: '0 auto',
+                  background: '#ffffff',
+                  borderRadius: '18px',
+                  padding: '2.5rem 2rem',
+                  textAlign: 'center',
+                  border: '1px solid #e2e8f0',
+                  color: '#64748b',
+                  fontSize: '0.95rem',
+                }}
+              >
+                No studies have been published yet. Studies added in the BlueFin CMS will appear here automatically.
+              </div>
+            ) : (
+              <div
+                style={{
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))',
+                  gap: '2rem',
+                }}
+              >
+                {studies.map((study) => (
+                  <div
+                    key={study.id}
+                    style={{
+                      background: '#ffffff',
+                      borderRadius: '20px',
+                      padding: '2.25rem',
+                      border: '1px solid #e2e8f0',
+                      boxShadow: '0 6px 24px rgba(7, 33, 54, 0.04)',
+                      display: 'flex',
+                      flexDirection: 'column',
+                    }}
+                  >
+                    <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '1rem', gap: '0.5rem' }}>
+                      <span
+                        style={{
+                          fontSize: '0.72rem',
+                          fontWeight: 700,
+                          letterSpacing: '0.08em',
+                          textTransform: 'uppercase',
+                          padding: '0.35rem 0.85rem',
+                          borderRadius: '999px',
+                          background: '#f0f9ff',
+                          color: '#0369a1',
+                          border: '1px solid rgba(2, 132, 199, 0.2)',
+                        }}
+                      >
+                        {study.published_date || 'Clinical Study'}
+                      </span>
+                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0284c7" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                        <polyline points="14 2 14 8 20 8" />
+                        <line x1="16" y1="13" x2="8" y2="13" />
+                        <line x1="16" y1="17" x2="8" y2="17" />
+                      </svg>
+                    </div>
+
+                    <h3
+                      style={{
+                        fontFamily: 'var(--font-serif)',
+                        fontSize: '1.35rem',
+                        color: '#072136',
+                        lineHeight: 1.35,
+                        marginBottom: '0.85rem',
+                      }}
+                    >
+                      {study.title}
+                    </h3>
+
+                    <p
+                      style={{
+                        fontSize: '0.92rem',
+                        color: '#475569',
+                        lineHeight: 1.68,
+                        marginBottom: '1.75rem',
+                        flex: 1,
+                      }}
+                    >
+                      {study.abstract}
+                    </p>
+
+                    <button
+                      type="button"
+                      onClick={() => setActivePdf({ title: study.title, url: study.pdf_url })}
+                      className="btn btn-navy-pill"
+                      style={{
+                        alignSelf: 'flex-start',
+                        padding: '0.7rem 1.4rem',
+                        fontSize: '0.84rem',
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '0.5rem',
+                      }}
+                    >
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                        <circle cx="12" cy="12" r="3" />
+                      </svg>
+                      View Study PDF
+                    </button>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+        </section>
       </main>
+
+      {activePdf && (
+        <PdfViewerModal
+          title={activePdf.title}
+          pdfUrl={activePdf.url}
+          onClose={() => setActivePdf(null)}
+        />
+      )}
 
       <Footer />
     </>
