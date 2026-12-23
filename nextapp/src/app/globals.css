@@ -849,8 +849,69 @@ ul { list-style: none; }
   .footer-main-row { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 768px) {
+  .site-header,
+  .site-header.scrolled,
+  .site-header.subpage-header {
+    padding: 0.9rem 1.15rem !important;
+  }
   .nav-menu { display: none; }
+  .nav-desktop-only { display: none !important; }
   .mobile-toggle { display: flex; }
+  .hero-sticky-wrap {
+    align-items: flex-end;
+    justify-content: center;
+    padding-top: 4.5rem;
+    padding-bottom: 5.5rem;
+  }
+  .hero-bg-overlay {
+    background: linear-gradient(180deg, rgba(1, 18, 33, 0.12) 0%, rgba(1, 18, 33, 0.45) 50%, rgba(1, 18, 33, 0.9) 100%) !important;
+  }
+  .hero-container {
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding: 0 1.25rem;
+    max-width: 100%;
+    text-align: center;
+  }
+  .hero-eyebrow,
+  .hero-step-tags,
+  .hero-cta-group,
+  .hero-features-row {
+    justify-content: center;
+  }
+  .hero-step-indicator {
+    display: none;
+  }
+  .product-card-inner {
+    grid-template-columns: 1fr !important;
+    text-align: center;
+  }
+  .product-image-pane {
+    padding: 1.75rem 1rem 0.5rem !important;
+  }
+  .product-bottle-img {
+    max-height: 210px !important;
+  }
+  .product-benefits li {
+    justify-content: center;
+  }
+  .family-content-box {
+    padding: 2rem 1.25rem !important;
+    margin: 0 auto !important;
+    text-align: center;
+  }
+  .find-us-container {
+    padding: 3.5rem 1.25rem !important;
+    text-align: center;
+  }
+  .find-us-cta-row,
+  .find-us-badges-row {
+    justify-content: center !important;
+  }
+  .cart-drawer {
+    width: 100vw !important;
+    max-width: 100vw !important;
+  }
   .reasons-grid { grid-template-columns: 1fr; }
   .capsule-stage-wrapper { min-height: 300px; }
   .callout-left, .callout-right { display: none; }
@@ -858,6 +919,14 @@ ul { list-style: none; }
   .routine-arrow-connector { transform: rotate(90deg); margin: 0; }
   .footer-main-row { grid-template-columns: 1fr; }
   .modal-content-grid { grid-template-columns: 1fr; }
+  .subpage-hero-wrapper {
+    min-height: 360px !important;
+    padding-top: 6.25rem !important;
+    padding-bottom: 3rem !important;
+  }
+  .subpage-content {
+    padding: 3.5rem 1rem !important;
+  }
 }
 @media (max-width: 768px) { .capsule-container { aspect-ratio: auto; min-height: 100vh; } .capsule-svg-overlay { display: none; } .capsule-header-center { position: relative; top: auto; left: auto; transform: none; width: 100%; padding: 4rem 1rem 2rem; } .capsule-text-layer { position: relative; display: flex; flex-direction: column; align-items: center; gap: 2rem; padding-bottom: 4rem; } .capsule-card-text { position: relative; top: auto !important; left: auto !important; right: auto !important; width: 90%; max-width: 400px; text-align: center !important; background: rgba(4, 15, 28, 0.7); padding: 1.5rem; border-radius: 16px; border: 1px solid rgba(212, 175, 80, 0.4); } }
 

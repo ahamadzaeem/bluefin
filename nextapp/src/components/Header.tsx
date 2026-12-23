@@ -54,12 +54,12 @@ export default function Header({ cartCount: explicitCartCount }: { cartCount?: n
         </nav>
 
         <div className="nav-actions">
-          <button className="nav-icon-btn" aria-label="Search" onClick={() => alert('Search BlueFin products...')}>
+          <button className="nav-icon-btn nav-desktop-only" aria-label="Search" onClick={() => alert('Search BlueFin products...')}>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" />
             </svg>
           </button>
-          <button className="nav-icon-btn" aria-label="Account" onClick={() => alert('Customer account portal coming soon')}>
+          <button className="nav-icon-btn nav-desktop-only" aria-label="Account" onClick={() => alert('Customer account portal coming soon')}>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" />
             </svg>
@@ -77,7 +77,7 @@ export default function Header({ cartCount: explicitCartCount }: { cartCount?: n
             </svg>
             <span className="cart-badge">{cartCount}</span>
           </button>
-          <Link href="/shop" className="btn btn-pill-nav">
+          <Link href="/shop" className="btn btn-pill-nav nav-desktop-only">
             SHOP NOW
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" />
@@ -89,18 +89,50 @@ export default function Header({ cartCount: explicitCartCount }: { cartCount?: n
         </div>
       </div>
       {mobileOpen && (
-        <div style={{ background: 'rgba(7,33,54,0.98)', backdropFilter: 'blur(16px)', padding: '2rem', display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
+        <div
+          style={{
+            background: 'rgba(4, 18, 32, 0.98)',
+            backdropFilter: 'blur(18px)',
+            WebkitBackdropFilter: 'blur(18px)',
+            padding: '1.75rem 1.5rem 2.25rem',
+            display: 'flex',
+            flexDirection: 'column',
+            gap: '1.15rem',
+            borderTop: '1px solid rgba(255,255,255,0.08)',
+            marginTop: '0.85rem'
+          }}
+        >
           {navItems.map((item) => (
             <Link
               key={item.href}
               href={item.href}
               className={`nav-link ${pathname === item.href ? 'active' : ''}`}
               onClick={() => setMobileOpen(false)}
-              style={pathname === item.href ? { color: '#38bdf8', fontWeight: 600 } : undefined}
+              style={{
+                fontSize: '1.05rem',
+                padding: '0.35rem 0',
+                color: pathname === item.href ? '#38bdf8' : '#ffffff',
+                fontWeight: pathname === item.href ? 700 : 500
+              }}
             >
               {item.label}
             </Link>
           ))}
+          <Link
+            href="/shop"
+            className="btn btn-pill-nav"
+            onClick={() => setMobileOpen(false)}
+            style={{
+              marginTop: '0.5rem',
+              justifyContent: 'center',
+              padding: '0.9rem 1.5rem',
+              fontSize: '0.88rem',
+              background: '#0284c7',
+              borderColor: '#38bdf8'
+            }}
+          >
+            SHOP NOW →
+          </Link>
         </div>
       )}
     </header>

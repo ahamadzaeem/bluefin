@@ -209,10 +209,10 @@ export default function ProductDetailPage() {
               borderRadius: '28px',
               border: '1px solid #e2e8f0',
               boxShadow: '0 12px 40px rgba(7, 33, 54, 0.05)',
-              padding: '2.5rem',
+              padding: 'clamp(1.25rem, 3vw, 2.5rem)',
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(360px, 1fr))',
-              gap: '3.5rem',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 320px), 1fr))',
+              gap: 'clamp(1.75rem, 3.5vw, 3.5rem)',
               alignItems: 'start'
             }}
           >
@@ -223,11 +223,11 @@ export default function ProductDetailPage() {
                 style={{
                   background: '#ffffff',
                   borderRadius: '20px',
-                  padding: '3rem 2rem',
+                  padding: 'clamp(1.75rem, 3vw, 3rem) 1.25rem',
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
-                  minHeight: '440px',
+                  minHeight: 'clamp(280px, 45vw, 440px)',
                   border: '1px solid #e2e8f0',
                   position: 'relative',
                   overflow: 'hidden'

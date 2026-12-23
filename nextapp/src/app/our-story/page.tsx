@@ -86,7 +86,7 @@ export default function OurStoryPage() {
             <div
               style={{
                 display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+                gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))',
                 gap: '4rem',
                 alignItems: 'center',
                 marginBottom: '5rem'
