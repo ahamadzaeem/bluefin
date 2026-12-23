@@ -26,6 +26,7 @@ export default function Header({ cartCount: explicitCartCount }: { cartCount?: n
     { label: 'Wellness', href: '/wellness' },
     { label: 'Quality Check', href: '/quality-check' },
     { label: 'FAQ', href: '/faq' },
+    { label: 'Contact', href: '/contact' },
   ];
 
   return (
@@ -58,11 +59,6 @@ export default function Header({ cartCount: explicitCartCount }: { cartCount?: n
           <button className="nav-icon-btn nav-desktop-only" aria-label="Search" onClick={() => alert('Search BlueFin products...')}>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" />
-            </svg>
-          </button>
-          <button className="nav-icon-btn nav-desktop-only" aria-label="Account" onClick={() => alert('Customer account portal coming soon')}>
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" /><circle cx="12" cy="7" r="4" />
             </svg>
           </button>
           <button
