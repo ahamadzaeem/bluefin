@@ -36,7 +36,7 @@ export default function FAQPage() {
     {
       cat: 'purity',
       q: 'Where do you catch the fish for BlueFin?',
-      a: 'We harvest wild pelagic species (anchovies, sardines, and mackerels) from pristine, sub-zero cold-water oceanic currents. Because small pelagic fish occupy the lower tier of the food chain, they do not bio-accumulate mercury or environmental micro-toxins like large predator fish do.'
+      a: 'We harvest wild pelagic species (anchovies, sardines, and mackerels) from pristine, Tropical ocean currents. Because small pelagic fish occupy the lower tier of the food chain, so that they do not bio-accumulate mercury or environmental micro-toxins like large predator fish do.'
     },
     {
       cat: 'purity',
@@ -60,8 +60,8 @@ export default function FAQPage() {
     },
     {
       cat: 'orders',
-      q: 'Can I purchase BlueFin at a local medical store in Kerala?',
-      a: 'Yes! BlueFin is stocked in over 500 registered community pharmacies and medical centers across Ernakulam, Kozhikode, Thrissur, Thiruvananthapuram, Kottayam, and other districts. Simply ask your neighborhood pharmacist for BlueFin Omega-3.'
+      q: 'Can I purchase BlueFin at a local medical store?',
+      a: 'Yes! BlueFin is stocked in over 1000 registered community pharmacies and medical centers across Ernakulam, Kozhikode, Thrissur, Thiruvananthapuram, Kottayam, and other districts. Simply ask your neighborhood pharmacist for BlueFin Omega-3.'
     },
     {
       cat: 'orders',
