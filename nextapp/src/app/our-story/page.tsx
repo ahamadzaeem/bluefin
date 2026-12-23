@@ -23,7 +23,7 @@ export default function OurStoryPage() {
     },
     {
       year: '2024 - Present',
-      title: '500+ Community Pharmacies',
+      title: '1000+ Community Pharmacies',
       desc: 'Today, BlueFin is a trusted daily wellness staple prescribed by wellness practitioners and stocked on shelves across Kerala and other states of India.'
     }
   ];
@@ -127,7 +127,7 @@ export default function OurStoryPage() {
                   </div>
                   <div>
                     <div style={{ fontFamily: 'var(--font-serif)', fontSize: '2.25rem', color: '#0284c7', fontWeight: 600 }}>
-                      500+
+                      1000+
                     </div>
                     <div style={{ fontSize: '0.85rem', color: '#64748b' }}>Verified Pharmacies</div>
                   </div>

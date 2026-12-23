@@ -13,7 +13,7 @@ export default function WhyBlueFinPage() {
     { feature: 'Digestive Comfort', bluefin: 'Clean & odorless — Zero reflux or fishy burps', generic: 'Frequently causes fishy regurgitation & nausea' },
     { feature: 'Capsule Potency', bluefin: 'High EPA (180 mg) & DHA (120 mg) standardized', generic: 'Low active ratio, diluted with filler oils' },
     { feature: 'Shelf Stability', bluefin: 'Natural Vitamin E antioxidant fortification', generic: 'Prone to rapid oxidation and rancidity' },
-    { feature: 'Local Verification', bluefin: 'Trusted by 500+ pharmacies across Kerala', generic: 'Unverified online white-label brands' },
+    { feature: 'Local Verification', bluefin: 'Trusted by 1000+ pharmacies across India', generic: 'Unverified online white-label brands' },
   ];
 
   return (

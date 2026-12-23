@@ -463,7 +463,7 @@ export default function ShopPage() {
                   Prefer Buying Locally?
                 </div>
                 <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.85rem', marginBottom: '1rem', fontWeight: 400 }}>
-                  Available in 500+ Registered Pharmacies
+                  Available in 1000+ Registered Pharmacies
                 </h3>
                 <p style={{ color: '#94a3b8', fontSize: '0.95rem', lineHeight: 1.6, maxWidth: '520px' }}>
                   Ask your neighborhood pharmacist across Kerala for BlueFin Omega-3 the Elixir of life.

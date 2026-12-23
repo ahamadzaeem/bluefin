@@ -90,11 +90,11 @@ export default function FAQPage() {
 
           <div className="subpage-hero-content" style={{ maxWidth: '920px' }}>
             <h1 className="subpage-title">
-              Clear Answers. Zero Jargon.
+              Clear Answers. Zero Confusions.
             </h1>
 
             <p className="subpage-subtitle" style={{ margin: '0 auto 2rem', color: '#e2e8f0' }}>
-              Everything you need to know about our Indian coastal pelagic catch, zero-burp purity guarantee, and 500+ Kerala pharmacy network.
+              Everything you need to know about our Indian coastal pelagic catch, zero-burp purity guarantee, and 1000+ pharmacy network.
             </p>
 
             <div
