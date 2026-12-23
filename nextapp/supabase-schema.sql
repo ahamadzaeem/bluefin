@@ -41,7 +41,11 @@ insert into public.contact_settings (id, email, support_email)
 values (1, 'care@bluefin.in', 'support@bluefinwellness.com')
 on conflict (id) do nothing;
 
--- 4. Enable Row Level Security (RLS)
+-- 4. Grant table permissions & Enable Row Level Security (RLS)
+grant usage on schema public to anon, authenticated;
+grant select on public.studies, public.quality_reports, public.contact_settings to anon, authenticated;
+grant insert, update, delete on public.studies, public.quality_reports, public.contact_settings to authenticated;
+
 alter table public.studies enable row level security;
 alter table public.quality_reports enable row level security;
 alter table public.contact_settings enable row level security;
