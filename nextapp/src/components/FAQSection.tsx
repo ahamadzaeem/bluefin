@@ -6,7 +6,7 @@ const faqs = [
   { q: 'Are there any fishy burps or odour?', a: 'No. BlueFin fish oil is molecularly distilled to ensure zero fishy smell or aftertaste. Our softgels are odorless and easy to take with meals.' },
   { q: 'Where is BlueFin fish oil sourced from?', a: 'BlueFin Omega-3 is responsibly sourced from cold-water pelagic fish. Every batch is third-party tested for purity, potency, and the complete absence of heavy metals and environmental toxins.' },
   { q: 'How should I take BlueFin Omega-3?', a: 'Take one softgel daily after a meal. Consistent daily intake is key for maximum benefit. Consult your doctor if you are pregnant, nursing, or on medication.' },
-  { q: 'Where can I buy BlueFin products?', a: 'BlueFin is available at select pharmacies across Kerala (Kochi, Kozhikode, Thrissur, Kottayam, Thiruvananthapuram) and on Amazon.in for pan-India delivery.' },
+  { q: 'Where can I buy BlueFin products?', a: 'BlueFin is available at select pharmacies across India and on Amazon.in for pan-India delivery.' },
 ];
 
 export default function FAQSection() {

@@ -40,7 +40,7 @@ export default function FindUsSection() {
         <div className="find-us-left">
           <div className="section-eyebrow text-blue">WHERE TO FIND US</div>
           <h2 className="find-us-title">BlueFin is closer<br />than you think.</h2>
-          <p className="find-us-subtitle">Available at your neighbourhood pharmacies across Kerala and on Amazon.</p>
+          <p className="find-us-subtitle">Available at your neighbourhood pharmacies across India and on Amazon.</p>
           <div className="find-us-cta-row">
             <button className="btn btn-white-pill" onClick={() => setModalOpen(true)}>
               FIND A PHARMACY
@@ -87,7 +87,7 @@ export default function FindUsSection() {
               </div>
               <div style={{ display: 'flex', flexDirection: 'column', lineHeight: 1.2 }}>
                 <span style={{ fontSize: '0.9rem', fontWeight: 700, color: '#072136' }}>Pharmacies</span>
-                <span style={{ fontSize: '0.75rem', color: '#475569' }}>Across Kerala</span>
+                <span style={{ fontSize: '0.75rem', color: '#475569' }}>Across India</span>
               </div>
             </div>
 

@@ -19,7 +19,7 @@ export default function FAQPage() {
     { id: 'taste', label: 'Taste & Digestion' },
     { id: 'purity', label: 'Sourcing & Purity' },
     { id: 'dosage', label: 'Dosage & Routine' },
-    { id: 'orders', label: 'Orders & Kerala Pharmacies' },
+    { id: 'orders', label: 'Orders & Pharmacies' },
   ];
 
   const faqs: FAQ[] = [

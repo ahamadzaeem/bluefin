@@ -327,7 +327,7 @@ export default function ProductDetailPage() {
                 </div>
                 <div>
                   <div style={{ fontSize: '0.78rem', fontWeight: 700, color: '#072136' }}>Express Shipping</div>
-                  <div style={{ fontSize: '0.72rem', color: '#64748b' }}>Across all Kerala</div>
+                  <div style={{ fontSize: '0.72rem', color: '#64748b' }}>Across India</div>
                 </div>
               </div>
             </div>

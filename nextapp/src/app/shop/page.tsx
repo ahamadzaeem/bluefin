@@ -95,7 +95,7 @@ export default function ShopPage() {
                 <span style={{ color: '#10b981', fontWeight: 800 }}>✓</span> Indian Coastal Pelagic Catch
               </div>
               <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.45rem', background: 'rgba(255,255,255,0.08)', backdropFilter: 'blur(10px)', border: '1px solid rgba(16, 185, 129, 0.4)', padding: '0.45rem 1rem', borderRadius: '999px', fontSize: '0.82rem', color: '#ffffff' }}>
-                <span style={{ color: '#10b981', fontWeight: 800 }}>✓</span> Free Kerala Express Shipping
+                <span style={{ color: '#10b981', fontWeight: 800 }}>✓</span> Free India Express Shipping
               </div>
             </div>
           </div>
@@ -423,7 +423,7 @@ export default function ShopPage() {
                 </div>
                 <div>
                   <div style={{ fontWeight: 600, fontSize: '0.9rem', color: '#072136' }}>Free Express Delivery</div>
-                  <div style={{ fontSize: '0.78rem', color: '#64748b' }}>Across Kerala</div>
+                  <div style={{ fontSize: '0.78rem', color: '#64748b' }}>Across India</div>
                 </div>
               </div>
 
@@ -466,7 +466,7 @@ export default function ShopPage() {
                   Available in 1000+ Registered Pharmacies
                 </h3>
                 <p style={{ color: '#94a3b8', fontSize: '0.95rem', lineHeight: 1.6, maxWidth: '520px' }}>
-                  Ask your neighborhood pharmacist across Kerala for BlueFin Omega-3 the Elixir of life.
+                  Ask your neighborhood pharmacist across India for BlueFin Omega-3 the Elixir of life.
                 </p>
               </div>
               <div style={{ textAlign: 'left' }}>

@@ -31,7 +31,7 @@ const FAQ_ANSWERS: { q: string; a: string; link?: { label: string; href: string 
   },
   {
     q: 'Where can I purchase Bluefin?',
-    a: 'You can order directly on our website with Express Delivery across Kerala, or find Bluefin at registered pharmacies across Kerala.',
+    a: 'You can order directly on our website with Express Delivery across India, or find Bluefin at registered pharmacies across India.',
     link: { label: 'Go to Shop →', href: '/shop' }
   }
 ];

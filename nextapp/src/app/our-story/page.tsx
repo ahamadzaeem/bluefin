@@ -8,7 +8,7 @@ export default function OurStoryPage() {
   const milestones = [
     {
       year: '2021',
-      title: 'The Problem in Kerala',
+      title: 'The Problem in India',
       desc: 'Despite living in a coastal state with high fish consumption, modern fried and curried preparations often oxidize delicate Omega-3 fatty acids, leaving families deficient in bioavailable EPA and DHA.'
     },
     {
@@ -24,7 +24,7 @@ export default function OurStoryPage() {
     {
       year: '2024 - Present',
       title: '1000+ Community Pharmacies',
-      desc: 'Today, BlueFin is a trusted daily wellness staple prescribed by wellness practitioners and stocked on shelves across Kerala and other states of India.'
+      desc: 'Today, BlueFin is a trusted daily wellness staple prescribed by wellness practitioners and stocked on shelves across India.'
     }
   ];
 
@@ -146,7 +146,7 @@ export default function OurStoryPage() {
               >
                 <img
                   src="/assets/family_lifestyle.jpg"
-                  alt="Family wellness in Kerala"
+                  alt="Family wellness in India"
                   style={{ width: '100%', height: '480px', objectFit: 'cover', opacity: 0.85 }}
                 />
                 <div
