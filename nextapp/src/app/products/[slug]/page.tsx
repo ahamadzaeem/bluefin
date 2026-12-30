@@ -65,7 +65,7 @@ const CLINICAL_SPECS: Record<string, {
       { label: 'DHA (Docosahexaenoic Acid)', val: '60 mg' },
       { label: 'Other Omega-3 Fatty Acids', val: '30 mg' },
       { label: 'Natural Vitamin E', val: '1.0 IU' },
-      { label: 'Serving Size', val: '1 Mini Softgel Daily' },
+      { label: 'Serving Size', val: '2 Mini Softgel Daily' },
       { label: 'Capsules Per Bottle', val: '60 Mini Softgels (One-Month Supply)' },
       { label: 'Form', val: 'Compact Easy-Swallow Softgel' }
     ],
