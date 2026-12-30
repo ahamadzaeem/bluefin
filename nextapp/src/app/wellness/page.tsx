@@ -152,7 +152,7 @@ export default function WellnessPage() {
       age: 'Age 12 - 18 years',
       rdi: 'Recommended Daily Intake (RDI): 150 - 250 mg EPA+DHA',
       rec: 'Bluefin Omega 3 Fish Oil 500 mg',
-      dosage: '1 Mini Softgel Daily (150 mg EPA+DHA / 500 mg Fish Oil)',
+      dosage: '2 Mini Softgel Daily (150 mg EPA+DHA / 500 mg Fish Oil)',
       timing: 'With morning breakfast or evening meal',
       desc: 'Calibrated mini-capsule providing pure DHA for growing brains, academic focus, and healthy ocular lubrication during long study hours.',
       badgeColor: '#0f766e',
