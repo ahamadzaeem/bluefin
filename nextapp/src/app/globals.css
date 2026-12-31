@@ -484,7 +484,7 @@ ul { list-style: none; }
   box-shadow: 0 20px 50px rgba(7, 33, 54, 0.14);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
   position: relative;
-  /* NO overflow: hidden so bottles can overflow if needed */
+  overflow: hidden;
 }
 
 .product-card:hover {
@@ -494,7 +494,7 @@ ul { list-style: none; }
 
 .product-card-inner {
   display: flex;
-  padding: 2.5rem 1.5rem 1.5rem 1rem;
+  padding: 2.5rem 1.5rem 1.5rem 1.25rem;
   align-items: flex-end; /* Align items to bottom for the bottle */
   gap: 1.5rem;
 }
@@ -504,7 +504,6 @@ ul { list-style: none; }
   display: flex;
   justify-content: center;
   align-items: flex-end;
-  transform: translateX(-14px);
 }
 
 .product-bottle-img {
