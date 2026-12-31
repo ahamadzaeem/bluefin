@@ -694,9 +694,6 @@ ul { list-style: none; }
 .pharmacy-text { display: flex; flex-direction: column; }
 .badge-label { font-size: 0.85rem; font-weight: 600; color: white; }
 .badge-sub { font-size: 0.75rem; color: rgba(255,255,255,0.6); }
-.amazon-trust-badge { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
-.amazon-word { font-size: 1.35rem; font-weight: 700; color: white; letter-spacing: -0.02em; }
-.amazon-smile { width: 70px; height: 20px; }
 
 /* Kerala Map */
 .find-us-right { display: flex; justify-content: center; align-items: center; }

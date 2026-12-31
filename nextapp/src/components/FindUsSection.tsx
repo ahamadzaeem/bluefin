@@ -1,5 +1,6 @@
 'use client';
 import { useState } from 'react';
+import Link from 'next/link';
 import PharmacyLocatorModal from './PharmacyLocatorModal';
 
 export default function FindUsSection() {
@@ -15,7 +16,7 @@ export default function FindUsSection() {
         <div className="find-us-left">
           <div className="section-eyebrow text-blue">WHERE TO FIND US</div>
           <h2 className="find-us-title">BlueFin is closer<br />than you think.</h2>
-          <p className="find-us-subtitle">Available at your neighbourhood pharmacies across India and on Amazon.</p>
+          <p className="find-us-subtitle">Available directly on our online store and at your neighbourhood pharmacies across India.</p>
           <div className="find-us-cta-row">
             <button className="btn btn-white-pill" onClick={() => setModalOpen(true)}>
               SHOW THE PHARMACY
@@ -23,12 +24,12 @@ export default function FindUsSection() {
                 <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
               </svg>
             </button>
-            <a href="https://www.amazon.in" target="_blank" rel="noopener noreferrer" className="btn btn-navy-pill">
-              SHOP ON AMAZON
+            <Link href="/shop" className="btn btn-navy-pill">
+              SHOP ONLINE
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/>
+                <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
               </svg>
-            </a>
+            </Link>
           </div>
           <div className="find-us-badges-row" style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', alignItems: 'center' }}>
             <div
@@ -64,28 +65,6 @@ export default function FindUsSection() {
                 <span style={{ fontSize: '0.9rem', fontWeight: 700, color: '#072136' }}>Pharmacies</span>
                 <span style={{ fontSize: '0.75rem', color: '#475569' }}>Across India</span>
               </div>
-            </div>
-
-            <div
-              style={{
-                display: 'inline-flex',
-                flexDirection: 'column',
-                alignItems: 'center',
-                justifyContent: 'center',
-                background: '#ffffff',
-                padding: '0.65rem 1.4rem 0.5rem',
-                borderRadius: '14px',
-                boxShadow: '0 8px 24px rgba(0, 0, 0, 0.16)',
-                minWidth: '132px'
-              }}
-            >
-              <span style={{ fontFamily: 'var(--font-sans)', fontSize: '1.15rem', fontWeight: 800, color: '#0f172a', letterSpacing: '-0.03em', lineHeight: 1 }}>
-                amazon
-              </span>
-              <svg width="68" height="14" viewBox="0 0 70 16" fill="none" style={{ marginTop: '-1px' }}>
-                <path d="M6 5C22 14 48 14 63 5" stroke="#FF9900" strokeWidth="2.8" strokeLinecap="round"/>
-                <path d="M59 2L65 5.5L60.5 11" stroke="#FF9900" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round"/>
-              </svg>
             </div>
           </div>
         </div>
