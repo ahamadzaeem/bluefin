@@ -69,7 +69,7 @@ export default function CapsuleSection() {
         <div className="capsule-text-layer">
           {/* Header */}
           <div className="capsule-header-center">
-            <span className="capsule-eyebrow-text">T H E &nbsp; G O O D N E S S &nbsp; W I T H I N</span>
+            <span className="capsule-eyebrow-text">THE GOODNESS WITHIN</span>
             <h2 className="capsule-title-text">
               What goes inside<br />every 1000 mg BlueFin capsule.
             </h2>

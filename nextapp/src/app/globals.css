@@ -1059,6 +1059,8 @@ ul { list-style: none; }
   .capsule-container { aspect-ratio: auto; min-height: auto !important; padding-bottom: 1rem; }
   .capsule-svg-overlay { display: none; }
   .capsule-header-center { position: relative; top: auto; left: auto; transform: none; width: 100%; padding: 3.25rem 1.15rem 1.5rem; }
+  .capsule-eyebrow-text { font-size: 0.7rem; letter-spacing: 0.16em; padding: 0.4rem 1rem; white-space: nowrap; max-width: 100%; }
+  .capsule-title-text { font-size: clamp(1.65rem, 6.5vw, 2.2rem); line-height: 1.2; }
   .capsule-text-layer { position: relative; display: flex; flex-direction: column; align-items: center; gap: 1.25rem; padding-bottom: 3rem; }
   .capsule-card-text { position: relative; top: auto !important; left: auto !important; right: auto !important; width: 92%; max-width: 400px; text-align: center !important; background: rgba(4, 15, 28, 0.75); padding: 1.35rem; border-radius: 16px; border: 1px solid rgba(212, 175, 80, 0.4); }
 
