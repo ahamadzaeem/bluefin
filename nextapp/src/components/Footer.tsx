@@ -62,6 +62,7 @@ export default function Footer() {
             <ul className="footer-links">
               <li><Link href="/why-bluefin">Why BlueFin</Link></li>
               <li><Link href="/our-story">Our Story</Link></li>
+              <li><Link href="/#reviews">Reviews</Link></li>
               <li><Link href="/wellness#clinical-studies">Clinical Studies</Link></li>
               <li><Link href="/quality-check">Quality Check</Link></li>
               <li><Link href="/faq">FAQ</Link></li>

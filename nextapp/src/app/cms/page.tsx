@@ -10,11 +10,13 @@ import {
   QualityReportItem,
   ContactSettings,
   PharmacyItem,
+  ReviewItem,
   DEFAULT_CONTACT_SETTINGS,
   fetchStudies,
   fetchQualityReports,
   fetchContactSettings,
   fetchPharmacies,
+  fetchAllReviewsAdmin,
   uploadCmsPdf,
 } from '@/lib/cms';
 import {
@@ -27,7 +29,7 @@ import {
   EmailAppLogo,
 } from '@/components/SocialBrandLogos';
 
-type TabKey = 'studies' | 'reports' | 'contact' | 'pharmacies';
+type TabKey = 'studies' | 'reports' | 'contact' | 'pharmacies' | 'reviews';
 
 const INDIAN_STATES = [
   'Kerala', 'Tamil Nadu', 'Karnataka', 'Maharashtra', 'Andhra Pradesh',
@@ -85,17 +87,30 @@ export default function CmsAdminPage() {
   const [pharmacyStock, setPharmacyStock] = useState('Bluefin Omega 3 (1000 mg & 500 mg)');
   const [pharmacySaving, setPharmacySaving] = useState(false);
 
+  // Reviews state
+  const [reviews, setReviews] = useState<ReviewItem[]>([]);
+  const [editingReviewId, setEditingReviewId] = useState<string | null>(null);
+  const [reviewName, setReviewName] = useState('');
+  const [reviewLocation, setReviewLocation] = useState('');
+  const [reviewVariant, setReviewVariant] = useState('1000 mg');
+  const [reviewRating, setReviewRating] = useState(5);
+  const [reviewComment, setReviewComment] = useState('');
+  const [reviewApproved, setReviewApproved] = useState(true);
+  const [reviewSaving, setReviewSaving] = useState(false);
+
   const loadAllData = useCallback(async () => {
-    const [s, r, c, p] = await Promise.all([
+    const [s, r, c, p, rev] = await Promise.all([
       fetchStudies(),
       fetchQualityReports(),
       fetchContactSettings(),
       fetchPharmacies(),
+      fetchAllReviewsAdmin(),
     ]);
     setStudies(s);
     setReports(r);
     setContact(c);
     setPharmacies(p);
+    setReviews(rev);
   }, []);
 
   useEffect(() => {
@@ -378,6 +393,77 @@ export default function CmsAdminPage() {
     }
   };
 
+  // --- REVIEWS CRUD ---
+  const resetReviewForm = () => {
+    setEditingReviewId(null);
+    setReviewName('');
+    setReviewLocation('');
+    setReviewVariant('1000 mg');
+    setReviewRating(5);
+    setReviewComment('');
+    setReviewApproved(true);
+  };
+
+  const handleSaveReview = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const supabase = getSupabaseClient();
+    if (!supabase) return;
+    setReviewSaving(true);
+    try {
+      const row = {
+        reviewer_name: reviewName.trim(),
+        location: reviewLocation.trim(),
+        product_variant: reviewVariant,
+        rating: reviewRating,
+        comment: reviewComment.trim(),
+        is_approved: reviewApproved,
+      };
+      if (editingReviewId) {
+        const { error } = await supabase.from('reviews').update(row).eq('id', editingReviewId);
+        if (error) throw new Error(error.message);
+        showStatus('ok', 'Review updated.');
+      } else {
+        const { error } = await supabase.from('reviews').insert(row);
+        if (error) throw new Error(error.message);
+        showStatus('ok', 'Review added and published.');
+      }
+      resetReviewForm();
+      await loadAllData();
+    } catch (err: any) {
+      showStatus('err', err.message || 'Failed to save review.');
+    } finally {
+      setReviewSaving(false);
+    }
+  };
+
+  const handleToggleReviewApproval = async (rev: ReviewItem) => {
+    const supabase = getSupabaseClient();
+    if (!supabase) return;
+    const { error } = await supabase
+      .from('reviews')
+      .update({ is_approved: !rev.is_approved })
+      .eq('id', rev.id);
+    if (error) {
+      showStatus('err', error.message);
+    } else {
+      showStatus('ok', rev.is_approved ? 'Review hidden from website.' : 'Review published to website.');
+      await loadAllData();
+    }
+  };
+
+  const handleDeleteReview = async (id: string) => {
+    if (!confirm('Delete this review?')) return;
+    const supabase = getSupabaseClient();
+    if (!supabase) return;
+    const { error } = await supabase.from('reviews').delete().eq('id', id);
+    if (error) {
+      showStatus('err', error.message);
+    } else {
+      showStatus('ok', 'Review deleted.');
+      await loadAllData();
+    }
+  };
+
   const inputStyle: React.CSSProperties = {
     width: '100%',
     padding: '0.78rem 1rem',
@@ -541,6 +627,7 @@ export default function CmsAdminPage() {
                   { key: 'reports' as TabKey, label: `Quality Check Reports (${reports.length})` },
                   { key: 'contact' as TabKey, label: 'Contact Details' },
                   { key: 'pharmacies' as TabKey, label: `Pharmacies (${pharmacies.length})` },
+                  { key: 'reviews' as TabKey, label: `Reviews (${reviews.length})` },
                 ].map((tab) => (
                   <button
                     key={tab.key}
@@ -762,6 +849,185 @@ export default function CmsAdminPage() {
                 </div>
               )}
 
+              {/* TAB 5: CUSTOMER REVIEWS */}
+              {activeTab === 'reviews' && (
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 400px), 1fr))', gap: '2rem', alignItems: 'start' }}>
+                  <form
+                    onSubmit={handleSaveReview}
+                    style={{
+                      background: '#ffffff',
+                      borderRadius: '18px',
+                      padding: '2rem',
+                      border: '1px solid #e2e8f0',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      gap: '1rem',
+                    }}
+                  >
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
+                      <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.35rem', color: '#072136' }}>
+                        {editingReviewId ? 'Edit Review' : 'Add Review'}
+                      </h2>
+                      <Link href="/#reviews" style={{ fontSize: '0.8rem', color: '#0284c7', fontWeight: 600 }}>
+                        View on Homepage →
+                      </Link>
+                    </div>
+
+                    <div>
+                      <label style={labelStyle}>Reviewer Name</label>
+                      <input type="text" required value={reviewName} onChange={(e) => setReviewName(e.target.value)} placeholder="e.g., Arjun Menon" style={inputStyle} />
+                    </div>
+
+                    <div>
+                      <label style={labelStyle}>City / State</label>
+                      <input type="text" value={reviewLocation} onChange={(e) => setReviewLocation(e.target.value)} placeholder="e.g., Kochi, Kerala" style={inputStyle} />
+                    </div>
+
+                    <div>
+                      <label style={labelStyle}>Product Strength</label>
+                      <select value={reviewVariant} onChange={(e) => setReviewVariant(e.target.value)} style={inputStyle}>
+                        <option value="1000 mg">Bluefin 1000 mg</option>
+                        <option value="500 mg">Bluefin 500 mg</option>
+                      </select>
+                    </div>
+
+                    <div>
+                      <label style={labelStyle}>Rating (1 to 5)</label>
+                      <select value={reviewRating} onChange={(e) => setReviewRating(Number(e.target.value))} style={inputStyle}>
+                        {[5, 4, 3, 2, 1].map((n) => (
+                          <option key={n} value={n}>{n} Stars</option>
+                        ))}
+                      </select>
+                    </div>
+
+                    <div>
+                      <label style={labelStyle}>Review Text</label>
+                      <textarea required rows={3} value={reviewComment} onChange={(e) => setReviewComment(e.target.value)} placeholder="Customer review..." style={{ ...inputStyle, resize: 'vertical' }} />
+                    </div>
+
+                    <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.86rem', color: '#072136', fontWeight: 600 }}>
+                      <input type="checkbox" checked={reviewApproved} onChange={(e) => setReviewApproved(e.target.checked)} />
+                      Visible on website
+                    </label>
+
+                    <div style={{ display: 'flex', gap: '0.75rem', marginTop: '0.25rem' }}>
+                      <button type="submit" disabled={reviewSaving} className="btn btn-navy-pill" style={{ flex: 1, padding: '0.85rem' }}>
+                        {reviewSaving ? 'Saving...' : editingReviewId ? 'Update Review' : 'Publish Review'}
+                      </button>
+                      {editingReviewId && (
+                        <button
+                          type="button"
+                          onClick={resetReviewForm}
+                          style={{
+                            padding: '0.85rem 1.25rem',
+                            borderRadius: '999px',
+                            border: '1px solid #cbd5e1',
+                            background: '#ffffff',
+                            color: '#475569',
+                            fontWeight: 600,
+                            cursor: 'pointer',
+                          }}
+                        >
+                          Cancel
+                        </button>
+                      )}
+                    </div>
+                  </form>
+
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+                    {reviews.length === 0 ? (
+                      <div style={{ background: '#ffffff', borderRadius: '18px', padding: '2rem', border: '1px solid #e2e8f0', color: '#64748b' }}>
+                        No reviews in Supabase yet. Run the updated <code>supabase-schema.sql</code> to seed the 5 initial reviews, or add one on the left.
+                      </div>
+                    ) : (
+                      reviews.map((rev) => (
+                        <div key={rev.id} style={{ background: '#ffffff', borderRadius: '16px', padding: '1.5rem', border: '1px solid #e2e8f0' }}>
+                          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem', marginBottom: '0.4rem' }}>
+                            <span style={{ color: '#f59e0b', fontSize: '0.95rem' }}>{'★'.repeat(rev.rating)}</span>
+                            <span
+                              style={{
+                                fontSize: '0.72rem',
+                                fontWeight: 700,
+                                padding: '0.22rem 0.65rem',
+                                borderRadius: '999px',
+                                background: rev.is_approved ? '#ecfdf5' : '#fef3c7',
+                                color: rev.is_approved ? '#047857' : '#92400e',
+                              }}
+                            >
+                              {rev.is_approved ? 'Visible' : 'Hidden'}
+                            </span>
+                          </div>
+                          <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.1rem', color: '#072136', marginBottom: '0.25rem' }}>
+                            {rev.reviewer_name} {rev.location ? `• ${rev.location}` : ''} ({rev.product_variant})
+                          </h3>
+                          <p style={{ fontSize: '0.86rem', color: '#475569', lineHeight: 1.6, marginBottom: '1rem' }}>
+                            &ldquo;{rev.comment}&rdquo;
+                          </p>
+                          <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap' }}>
+                            <button
+                              type="button"
+                              onClick={() => handleToggleReviewApproval(rev)}
+                              style={{
+                                padding: '0.45rem 0.9rem',
+                                borderRadius: '999px',
+                                border: '1px solid #bae6fd',
+                                background: '#f0f9ff',
+                                color: '#0369a1',
+                                fontSize: '0.78rem',
+                                fontWeight: 600,
+                                cursor: 'pointer',
+                              }}
+                            >
+                              {rev.is_approved ? 'Hide' : 'Publish'}
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setEditingReviewId(rev.id);
+                                setReviewName(rev.reviewer_name);
+                                setReviewLocation(rev.location);
+                                setReviewVariant(rev.product_variant);
+                                setReviewRating(rev.rating);
+                                setReviewComment(rev.comment);
+                                setReviewApproved(rev.is_approved);
+                              }}
+                              style={{
+                                padding: '0.45rem 0.9rem',
+                                borderRadius: '999px',
+                                border: '1px solid #cbd5e1',
+                                background: '#ffffff',
+                                color: '#072136',
+                                fontSize: '0.78rem',
+                                fontWeight: 600,
+                                cursor: 'pointer',
+                              }}
+                            >
+                              Edit
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => handleDeleteReview(rev.id)}
+                              style={{
+                                padding: '0.45rem 0.9rem',
+                                borderRadius: '999px',
+                                border: '1px solid #fecaca',
+                                background: '#fef2f2',
+                                color: '#b91c1c',
+                                fontSize: '0.78rem',
+                                fontWeight: 600,
+                                cursor: 'pointer',
+                              }}
+                            >
+                              Delete
+                            </button>
+                          </div>
+                        </div>
+                      ))
+                    )}
+                  </div>
+                </div>
+              )}
+
               {/* TAB 2: QUALITY CHECK TEST REPORTS */}
               {activeTab === 'reports' && (
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 400px), 1fr))', gap: '2rem', alignItems: 'start' }}>
@@ -941,6 +1207,185 @@ export default function CmsAdminPage() {
                             <button
                               type="button"
                               onClick={() => handleDeleteReport(r.id)}
+                              style={{
+                                padding: '0.45rem 0.9rem',
+                                borderRadius: '999px',
+                                border: '1px solid #fecaca',
+                                background: '#fef2f2',
+                                color: '#b91c1c',
+                                fontSize: '0.78rem',
+                                fontWeight: 600,
+                                cursor: 'pointer',
+                              }}
+                            >
+                              Delete
+                            </button>
+                          </div>
+                        </div>
+                      ))
+                    )}
+                  </div>
+                </div>
+              )}
+
+              {/* TAB 5: CUSTOMER REVIEWS */}
+              {activeTab === 'reviews' && (
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 400px), 1fr))', gap: '2rem', alignItems: 'start' }}>
+                  <form
+                    onSubmit={handleSaveReview}
+                    style={{
+                      background: '#ffffff',
+                      borderRadius: '18px',
+                      padding: '2rem',
+                      border: '1px solid #e2e8f0',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      gap: '1rem',
+                    }}
+                  >
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
+                      <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.35rem', color: '#072136' }}>
+                        {editingReviewId ? 'Edit Review' : 'Add Review'}
+                      </h2>
+                      <Link href="/#reviews" style={{ fontSize: '0.8rem', color: '#0284c7', fontWeight: 600 }}>
+                        View on Homepage →
+                      </Link>
+                    </div>
+
+                    <div>
+                      <label style={labelStyle}>Reviewer Name</label>
+                      <input type="text" required value={reviewName} onChange={(e) => setReviewName(e.target.value)} placeholder="e.g., Arjun Menon" style={inputStyle} />
+                    </div>
+
+                    <div>
+                      <label style={labelStyle}>City / State</label>
+                      <input type="text" value={reviewLocation} onChange={(e) => setReviewLocation(e.target.value)} placeholder="e.g., Kochi, Kerala" style={inputStyle} />
+                    </div>
+
+                    <div>
+                      <label style={labelStyle}>Product Strength</label>
+                      <select value={reviewVariant} onChange={(e) => setReviewVariant(e.target.value)} style={inputStyle}>
+                        <option value="1000 mg">Bluefin 1000 mg</option>
+                        <option value="500 mg">Bluefin 500 mg</option>
+                      </select>
+                    </div>
+
+                    <div>
+                      <label style={labelStyle}>Rating (1 to 5)</label>
+                      <select value={reviewRating} onChange={(e) => setReviewRating(Number(e.target.value))} style={inputStyle}>
+                        {[5, 4, 3, 2, 1].map((n) => (
+                          <option key={n} value={n}>{n} Stars</option>
+                        ))}
+                      </select>
+                    </div>
+
+                    <div>
+                      <label style={labelStyle}>Review Text</label>
+                      <textarea required rows={3} value={reviewComment} onChange={(e) => setReviewComment(e.target.value)} placeholder="Customer review..." style={{ ...inputStyle, resize: 'vertical' }} />
+                    </div>
+
+                    <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.86rem', color: '#072136', fontWeight: 600 }}>
+                      <input type="checkbox" checked={reviewApproved} onChange={(e) => setReviewApproved(e.target.checked)} />
+                      Visible on website
+                    </label>
+
+                    <div style={{ display: 'flex', gap: '0.75rem', marginTop: '0.25rem' }}>
+                      <button type="submit" disabled={reviewSaving} className="btn btn-navy-pill" style={{ flex: 1, padding: '0.85rem' }}>
+                        {reviewSaving ? 'Saving...' : editingReviewId ? 'Update Review' : 'Publish Review'}
+                      </button>
+                      {editingReviewId && (
+                        <button
+                          type="button"
+                          onClick={resetReviewForm}
+                          style={{
+                            padding: '0.85rem 1.25rem',
+                            borderRadius: '999px',
+                            border: '1px solid #cbd5e1',
+                            background: '#ffffff',
+                            color: '#475569',
+                            fontWeight: 600,
+                            cursor: 'pointer',
+                          }}
+                        >
+                          Cancel
+                        </button>
+                      )}
+                    </div>
+                  </form>
+
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+                    {reviews.length === 0 ? (
+                      <div style={{ background: '#ffffff', borderRadius: '18px', padding: '2rem', border: '1px solid #e2e8f0', color: '#64748b' }}>
+                        No reviews in Supabase yet. Run the updated <code>supabase-schema.sql</code> to seed the 5 initial reviews, or add one on the left.
+                      </div>
+                    ) : (
+                      reviews.map((rev) => (
+                        <div key={rev.id} style={{ background: '#ffffff', borderRadius: '16px', padding: '1.5rem', border: '1px solid #e2e8f0' }}>
+                          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem', marginBottom: '0.4rem' }}>
+                            <span style={{ color: '#f59e0b', fontSize: '0.95rem' }}>{'★'.repeat(rev.rating)}</span>
+                            <span
+                              style={{
+                                fontSize: '0.72rem',
+                                fontWeight: 700,
+                                padding: '0.22rem 0.65rem',
+                                borderRadius: '999px',
+                                background: rev.is_approved ? '#ecfdf5' : '#fef3c7',
+                                color: rev.is_approved ? '#047857' : '#92400e',
+                              }}
+                            >
+                              {rev.is_approved ? 'Visible' : 'Hidden'}
+                            </span>
+                          </div>
+                          <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.1rem', color: '#072136', marginBottom: '0.25rem' }}>
+                            {rev.reviewer_name} {rev.location ? `• ${rev.location}` : ''} ({rev.product_variant})
+                          </h3>
+                          <p style={{ fontSize: '0.86rem', color: '#475569', lineHeight: 1.6, marginBottom: '1rem' }}>
+                            &ldquo;{rev.comment}&rdquo;
+                          </p>
+                          <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap' }}>
+                            <button
+                              type="button"
+                              onClick={() => handleToggleReviewApproval(rev)}
+                              style={{
+                                padding: '0.45rem 0.9rem',
+                                borderRadius: '999px',
+                                border: '1px solid #bae6fd',
+                                background: '#f0f9ff',
+                                color: '#0369a1',
+                                fontSize: '0.78rem',
+                                fontWeight: 600,
+                                cursor: 'pointer',
+                              }}
+                            >
+                              {rev.is_approved ? 'Hide' : 'Publish'}
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setEditingReviewId(rev.id);
+                                setReviewName(rev.reviewer_name);
+                                setReviewLocation(rev.location);
+                                setReviewVariant(rev.product_variant);
+                                setReviewRating(rev.rating);
+                                setReviewComment(rev.comment);
+                                setReviewApproved(rev.is_approved);
+                              }}
+                              style={{
+                                padding: '0.45rem 0.9rem',
+                                borderRadius: '999px',
+                                border: '1px solid #cbd5e1',
+                                background: '#ffffff',
+                                color: '#072136',
+                                fontSize: '0.78rem',
+                                fontWeight: 600,
+                                cursor: 'pointer',
+                              }}
+                            >
+                              Edit
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => handleDeleteReview(rev.id)}
                               style={{
                                 padding: '0.45rem 0.9rem',
                                 borderRadius: '999px',
@@ -1318,6 +1763,185 @@ export default function CmsAdminPage() {
                             <button
                               type="button"
                               onClick={() => handleDeletePharmacy(p.id)}
+                              style={{
+                                padding: '0.45rem 0.9rem',
+                                borderRadius: '999px',
+                                border: '1px solid #fecaca',
+                                background: '#fef2f2',
+                                color: '#b91c1c',
+                                fontSize: '0.78rem',
+                                fontWeight: 600,
+                                cursor: 'pointer',
+                              }}
+                            >
+                              Delete
+                            </button>
+                          </div>
+                        </div>
+                      ))
+                    )}
+                  </div>
+                </div>
+              )}
+
+              {/* TAB 5: CUSTOMER REVIEWS */}
+              {activeTab === 'reviews' && (
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 400px), 1fr))', gap: '2rem', alignItems: 'start' }}>
+                  <form
+                    onSubmit={handleSaveReview}
+                    style={{
+                      background: '#ffffff',
+                      borderRadius: '18px',
+                      padding: '2rem',
+                      border: '1px solid #e2e8f0',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      gap: '1rem',
+                    }}
+                  >
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
+                      <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.35rem', color: '#072136' }}>
+                        {editingReviewId ? 'Edit Review' : 'Add Review'}
+                      </h2>
+                      <Link href="/#reviews" style={{ fontSize: '0.8rem', color: '#0284c7', fontWeight: 600 }}>
+                        View on Homepage →
+                      </Link>
+                    </div>
+
+                    <div>
+                      <label style={labelStyle}>Reviewer Name</label>
+                      <input type="text" required value={reviewName} onChange={(e) => setReviewName(e.target.value)} placeholder="e.g., Arjun Menon" style={inputStyle} />
+                    </div>
+
+                    <div>
+                      <label style={labelStyle}>City / State</label>
+                      <input type="text" value={reviewLocation} onChange={(e) => setReviewLocation(e.target.value)} placeholder="e.g., Kochi, Kerala" style={inputStyle} />
+                    </div>
+
+                    <div>
+                      <label style={labelStyle}>Product Strength</label>
+                      <select value={reviewVariant} onChange={(e) => setReviewVariant(e.target.value)} style={inputStyle}>
+                        <option value="1000 mg">Bluefin 1000 mg</option>
+                        <option value="500 mg">Bluefin 500 mg</option>
+                      </select>
+                    </div>
+
+                    <div>
+                      <label style={labelStyle}>Rating (1 to 5)</label>
+                      <select value={reviewRating} onChange={(e) => setReviewRating(Number(e.target.value))} style={inputStyle}>
+                        {[5, 4, 3, 2, 1].map((n) => (
+                          <option key={n} value={n}>{n} Stars</option>
+                        ))}
+                      </select>
+                    </div>
+
+                    <div>
+                      <label style={labelStyle}>Review Text</label>
+                      <textarea required rows={3} value={reviewComment} onChange={(e) => setReviewComment(e.target.value)} placeholder="Customer review..." style={{ ...inputStyle, resize: 'vertical' }} />
+                    </div>
+
+                    <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', fontSize: '0.86rem', color: '#072136', fontWeight: 600 }}>
+                      <input type="checkbox" checked={reviewApproved} onChange={(e) => setReviewApproved(e.target.checked)} />
+                      Visible on website
+                    </label>
+
+                    <div style={{ display: 'flex', gap: '0.75rem', marginTop: '0.25rem' }}>
+                      <button type="submit" disabled={reviewSaving} className="btn btn-navy-pill" style={{ flex: 1, padding: '0.85rem' }}>
+                        {reviewSaving ? 'Saving...' : editingReviewId ? 'Update Review' : 'Publish Review'}
+                      </button>
+                      {editingReviewId && (
+                        <button
+                          type="button"
+                          onClick={resetReviewForm}
+                          style={{
+                            padding: '0.85rem 1.25rem',
+                            borderRadius: '999px',
+                            border: '1px solid #cbd5e1',
+                            background: '#ffffff',
+                            color: '#475569',
+                            fontWeight: 600,
+                            cursor: 'pointer',
+                          }}
+                        >
+                          Cancel
+                        </button>
+                      )}
+                    </div>
+                  </form>
+
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+                    {reviews.length === 0 ? (
+                      <div style={{ background: '#ffffff', borderRadius: '18px', padding: '2rem', border: '1px solid #e2e8f0', color: '#64748b' }}>
+                        No reviews in Supabase yet. Run the updated <code>supabase-schema.sql</code> to seed the 5 initial reviews, or add one on the left.
+                      </div>
+                    ) : (
+                      reviews.map((rev) => (
+                        <div key={rev.id} style={{ background: '#ffffff', borderRadius: '16px', padding: '1.5rem', border: '1px solid #e2e8f0' }}>
+                          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem', marginBottom: '0.4rem' }}>
+                            <span style={{ color: '#f59e0b', fontSize: '0.95rem' }}>{'★'.repeat(rev.rating)}</span>
+                            <span
+                              style={{
+                                fontSize: '0.72rem',
+                                fontWeight: 700,
+                                padding: '0.22rem 0.65rem',
+                                borderRadius: '999px',
+                                background: rev.is_approved ? '#ecfdf5' : '#fef3c7',
+                                color: rev.is_approved ? '#047857' : '#92400e',
+                              }}
+                            >
+                              {rev.is_approved ? 'Visible' : 'Hidden'}
+                            </span>
+                          </div>
+                          <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.1rem', color: '#072136', marginBottom: '0.25rem' }}>
+                            {rev.reviewer_name} {rev.location ? `• ${rev.location}` : ''} ({rev.product_variant})
+                          </h3>
+                          <p style={{ fontSize: '0.86rem', color: '#475569', lineHeight: 1.6, marginBottom: '1rem' }}>
+                            &ldquo;{rev.comment}&rdquo;
+                          </p>
+                          <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap' }}>
+                            <button
+                              type="button"
+                              onClick={() => handleToggleReviewApproval(rev)}
+                              style={{
+                                padding: '0.45rem 0.9rem',
+                                borderRadius: '999px',
+                                border: '1px solid #bae6fd',
+                                background: '#f0f9ff',
+                                color: '#0369a1',
+                                fontSize: '0.78rem',
+                                fontWeight: 600,
+                                cursor: 'pointer',
+                              }}
+                            >
+                              {rev.is_approved ? 'Hide' : 'Publish'}
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setEditingReviewId(rev.id);
+                                setReviewName(rev.reviewer_name);
+                                setReviewLocation(rev.location);
+                                setReviewVariant(rev.product_variant);
+                                setReviewRating(rev.rating);
+                                setReviewComment(rev.comment);
+                                setReviewApproved(rev.is_approved);
+                              }}
+                              style={{
+                                padding: '0.45rem 0.9rem',
+                                borderRadius: '999px',
+                                border: '1px solid #cbd5e1',
+                                background: '#ffffff',
+                                color: '#072136',
+                                fontSize: '0.78rem',
+                                fontWeight: 600,
+                                cursor: 'pointer',
+                              }}
+                            >
+                              Edit
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => handleDeleteReview(rev.id)}
                               style={{
                                 padding: '0.45rem 0.9rem',
                                 borderRadius: '999px',

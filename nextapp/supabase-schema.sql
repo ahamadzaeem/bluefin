@@ -52,6 +52,29 @@ create table if not exists public.pharmacies (
   created_at timestamptz not null default now()
 );
 
+-- 3c. Customer Reviews Table
+create table if not exists public.reviews (
+  id uuid primary key default gen_random_uuid(),
+  reviewer_name text not null,
+  location text not null default '',
+  product_variant text not null default '1000 mg',
+  rating integer not null default 5 check (rating >= 1 and rating <= 5),
+  comment text not null,
+  is_approved boolean not null default true,
+  created_at timestamptz not null default now()
+);
+
+-- Seed 5 initial reviews only when the reviews table is empty
+insert into public.reviews (reviewer_name, location, product_variant, rating, comment, is_approved)
+select * from (values
+  ('Arjun Menon', 'Kochi, Kerala', '1000 mg', 5, 'Zero fishy burps even when taken before morning coffee. Noticeably better focus and energy throughout my workday.', true),
+  ('Dr. Lakshmi Nair', 'Thiruvananthapuram, Kerala', '1000 mg', 5, 'Clean rTG-grade formulation with clear EPA 180 mg and DHA 120 mg values. I recommend BlueFin to patients who dislike standard fish oil.', true),
+  ('Rohan Kulkarni', 'Pune, Maharashtra', '500 mg', 5, 'Bought the 500 mg mini softgels for my parents. Easy to swallow, no gastric reflux, and arrives well-packed.', true),
+  ('Meera Krishnan', 'Bengaluru, Karnataka', '1000 mg', 5, 'Third-party heavy metal transparency gave me confidence to switch. Consistent daily results for joint comfort after workouts.', true),
+  ('Siddharth Pillai', 'Kozhikode, Kerala', '500 mg', 5, 'My teenage son takes the 500 mg mini softgels daily without any complaints about smell or aftertaste.', true)
+) as seed(reviewer_name, location, product_variant, rating, comment, is_approved)
+where not exists (select 1 from public.reviews limit 1);
+
 -- Insert default contact row if not exists
 insert into public.contact_settings (id, email, support_email)
 values (1, 'care@bluefin.in', 'support@bluefinwellness.com')
@@ -59,13 +82,16 @@ on conflict (id) do nothing;
 
 -- 4. Grant table permissions & Enable Row Level Security (RLS)
 grant usage on schema public to anon, authenticated;
-grant select on public.studies, public.quality_reports, public.contact_settings, public.pharmacies to anon, authenticated;
+grant select on public.studies, public.quality_reports, public.contact_settings, public.pharmacies, public.reviews to anon, authenticated;
+grant insert on public.reviews to anon, authenticated;
 grant insert, update, delete on public.studies, public.quality_reports, public.contact_settings, public.pharmacies to authenticated;
+grant update, delete on public.reviews to authenticated;
 
 alter table public.studies enable row level security;
 alter table public.quality_reports enable row level security;
 alter table public.contact_settings enable row level security;
 alter table public.pharmacies enable row level security;
+alter table public.reviews enable row level security;
 
 -- Public read access for website visitors
 drop policy if exists "Public read studies" on public.studies;
@@ -83,6 +109,18 @@ create policy "Public read contact_settings" on public.contact_settings
 drop policy if exists "Public read pharmacies" on public.pharmacies;
 create policy "Public read pharmacies" on public.pharmacies
   for select using (true);
+
+drop policy if exists "Public read approved reviews" on public.reviews;
+create policy "Public read approved reviews" on public.reviews
+  for select using (is_approved = true);
+
+drop policy if exists "Admin read all reviews" on public.reviews;
+create policy "Admin read all reviews" on public.reviews
+  for select to authenticated using (true);
+
+drop policy if exists "Public submit reviews" on public.reviews;
+create policy "Public submit reviews" on public.reviews
+  for insert to anon, authenticated with check (true);
 
 -- Authenticated write access for logged-in CMS admins
 drop policy if exists "Admin insert studies" on public.studies;
@@ -120,6 +158,13 @@ create policy "Admin update pharmacies" on public.pharmacies
   for update to authenticated using (true) with check (true);
 drop policy if exists "Admin delete pharmacies" on public.pharmacies;
 create policy "Admin delete pharmacies" on public.pharmacies
+  for delete to authenticated using (true);
+
+drop policy if exists "Admin update reviews" on public.reviews;
+create policy "Admin update reviews" on public.reviews
+  for update to authenticated using (true) with check (true);
+drop policy if exists "Admin delete reviews" on public.reviews;
+create policy "Admin delete reviews" on public.reviews
   for delete to authenticated using (true);
 
 -- 5. Storage Bucket for PDFs (Studies & Quality Reports)

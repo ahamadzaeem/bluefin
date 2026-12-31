@@ -1340,3 +1340,38 @@ ul { list-style: none; }
 }
 
 
+
+/* REVIEWS TRAIN MARQUEE (MOVES TO RIGHT) */
+@keyframes reviewTrainRight {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0%, 0, 0);
+  }
+}
+
+.reviews-marquee-wrap {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+  padding: 0.5rem 0 1rem;
+}
+
+.reviews-marquee-track {
+  display: flex;
+  gap: 1.5rem;
+  width: max-content;
+  animation: reviewTrainRight 38s linear infinite;
+  will-change: transform;
+}
+
+.reviews-marquee-wrap:hover .reviews-marquee-track {
+  animation-play-state: paused;
+}
+
+@media (max-width: 768px) {
+  .reviews-marquee-track {
+    animation-duration: 28s;
+  }
+}

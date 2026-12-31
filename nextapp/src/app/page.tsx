@@ -4,6 +4,7 @@ import Header from '@/components/Header';
 import HeroSection from '@/components/HeroSection';
 import CapsuleSection from '@/components/CapsuleSection';
 import ProductsSection, { productData, CartItem } from '@/components/ProductsSection';
+import ReviewsSection from '@/components/ReviewsSection';
 import FamilySection from '@/components/FamilySection';
 import ReasonsSection from '@/components/ReasonsSection';
 import RoutineSection from '@/components/RoutineSection';
@@ -27,6 +28,7 @@ export default function HomePage() {
           onAddToCart={(item: CartItem) => addToCart(item)}
           onViewProduct={(id) => setModalProduct(id)}
         />
+        <ReviewsSection />
         <FamilySection />
         <ReasonsSection />
         <RoutineSection />

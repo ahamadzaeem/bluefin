@@ -21,6 +21,7 @@ export default function Header({ cartCount: explicitCartCount }: { cartCount?: n
 
   const navItems = [
     { label: 'Shop', href: '/shop' },
+    { label: 'Reviews', href: '/#reviews' },
     { label: 'Why BlueFin', href: '/why-bluefin' },
     { label: 'Our Story', href: '/our-story' },
     { label: 'Wellness', href: '/wellness' },

@@ -9,6 +9,7 @@ export const metadata: Metadata = {
 
 import { CartProvider } from '@/context/CartContext';
 import CartDrawer from '@/components/CartDrawer';
+import PostPurchaseReviewPrompt from '@/components/PostPurchaseReviewPrompt';
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -17,6 +18,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <CartProvider>
           {children}
           <CartDrawer />
+          <PostPurchaseReviewPrompt />
         </CartProvider>
       </body>
     </html>

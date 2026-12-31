@@ -24,6 +24,12 @@ export default function CartDrawer() {
         setIsCheckingOut(true);
         const shopifyCart = await createShopifyCheckout(linesWithVariant);
         if (shopifyCart?.checkoutUrl) {
+          try {
+            localStorage.setItem('bluefin_pending_review', '1');
+            localStorage.setItem('bluefin_checkout_ts', String(Date.now()));
+          } catch {
+            // ignore storage errors
+          }
           window.location.href = shopifyCart.checkoutUrl;
           return;
         }
