@@ -311,7 +311,7 @@ export default function ProductDetailPage() {
               <div
                 style={{
                   display: 'grid',
-                  gridTemplateColumns: 'repeat(3, 1fr)',
+                  gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 130px), 1fr))',
                   gap: '0.75rem',
                   padding: '1.25rem 0.5rem 0',
                   borderTop: '1px solid #f1f5f9',
@@ -518,7 +518,7 @@ export default function ProductDetailPage() {
             style={{
               marginTop: '3.5rem',
               display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+              gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))',
               gap: '2.5rem'
             }}
           >

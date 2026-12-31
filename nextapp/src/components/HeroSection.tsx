@@ -2,19 +2,22 @@
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 
-const FRAME_COUNT = 120;
+const FRAME_COUNT = 72;
 const getFrameSrc = (i: number, isMobile: boolean) =>
-  `/${isMobile ? 'hero_frames_mobile' : 'hero_frames'}/frame_${String(i + 1).padStart(4, '0')}.jpg`;
+  `/${isMobile ? 'hero_frames_mobile' : 'hero_frames'}/frame_${String(i + 1).padStart(4, '0')}.webp`;
+
+type FrameSource = ImageBitmap | HTMLImageElement;
 
 export default function HeroSection() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const imagesRef = useRef<(HTMLImageElement | null)[]>([]);
+  const framesRef = useRef<(FrameSource | null)[]>([]);
   const sectionRef = useRef<HTMLElement>(null);
   const lastDrawnFrameRef = useRef<number>(-1);
   const activeStepRef = useRef<number>(1);
   const rafIdRef = useRef<number | null>(null);
+  const progressBarRef = useRef<HTMLDivElement>(null);
+  const progressTextRef = useRef<HTMLSpanElement>(null);
   const [loading, setLoading] = useState(true);
-  const [progress, setProgress] = useState(0);
   const [activeStep, setActiveStep] = useState(1);
 
   const step1Ref = useRef<HTMLDivElement>(null);
@@ -43,40 +46,45 @@ export default function HeroSection() {
     if (!ctx) return;
 
     const isMobile = window.innerWidth <= 768;
-    // 1280x720 desktop / 540x960 mobile cuts pixel fill work by >2x while staying crisp
     canvas.width = isMobile ? 540 : 1280;
     canvas.height = isMobile ? 960 : 720;
 
-    const images: (HTMLImageElement | null)[] = new Array(FRAME_COUNT).fill(null);
-    imagesRef.current = images;
+    const frames: (FrameSource | null)[] = new Array(FRAME_COUNT).fill(null);
+    framesRef.current = frames;
     let isUnmounted = false;
     let loaderClosed = false;
     const startTime = Date.now();
-    const MIN_LOAD_MS = 1400;
+    const MIN_LOAD_MS = 1100;
 
-    const isReady = (img: HTMLImageElement | null): img is HTMLImageElement =>
-      Boolean(img && img.complete && img.naturalWidth > 0);
+    const setLoaderProgress = (pct: number) => {
+      if (progressBarRef.current) {
+        progressBarRef.current.style.width = `${pct}%`;
+      }
+      if (progressTextRef.current) {
+        progressTextRef.current.textContent = `${pct}%`;
+      }
+    };
 
     const drawFrame = (idx: number): boolean => {
-      if (isReady(images[idx])) {
-        ctx.drawImage(images[idx]!, 0, 0, canvas.width, canvas.height);
+      const target = frames[idx];
+      if (target) {
+        ctx.drawImage(target, 0, 0, canvas.width, canvas.height);
         lastDrawnFrameRef.current = idx;
         return true;
       }
-      // Fallback to nearest already-loaded frame so scrolling never stalls or blanks
-      for (let offset = 1; offset < 12; offset++) {
+      for (let offset = 1; offset < FRAME_COUNT; offset++) {
         const prev = idx - offset;
-        if (prev >= 0 && isReady(images[prev])) {
+        if (prev >= 0 && frames[prev]) {
           if (lastDrawnFrameRef.current !== prev) {
-            ctx.drawImage(images[prev]!, 0, 0, canvas.width, canvas.height);
+            ctx.drawImage(frames[prev]!, 0, 0, canvas.width, canvas.height);
             lastDrawnFrameRef.current = prev;
           }
           return true;
         }
         const next = idx + offset;
-        if (next < FRAME_COUNT && isReady(images[next])) {
+        if (next < FRAME_COUNT && frames[next]) {
           if (lastDrawnFrameRef.current !== next) {
-            ctx.drawImage(images[next]!, 0, 0, canvas.width, canvas.height);
+            ctx.drawImage(frames[next]!, 0, 0, canvas.width, canvas.height);
             lastDrawnFrameRef.current = next;
           }
           return true;
@@ -96,28 +104,40 @@ export default function HeroSection() {
 
       setTimeout(() => {
         if (isUnmounted) return;
-        setProgress(100);
+        setLoaderProgress(100);
         setLoading(false);
         document.body.style.overflow = 'auto';
       }, remainingTime);
     };
 
-    // Safety fallback so loader never stays stuck on slow networks
-    const maxWaitTimer = setTimeout(finishLoading, 5000);
+    const maxWaitTimer = setTimeout(finishLoading, 6000);
 
-    // Phase 1: Priority keyframes (frame 0, 1, and every 5th frame = 25 frames total)
-    const priorityIndices: number[] = [0, 1];
-    for (let i = 5; i < FRAME_COUNT; i += 5) {
-      priorityIndices.push(i);
-    }
-    const prioritySet = new Set(priorityIndices);
-    const remainingIndices: number[] = [];
-    for (let i = 0; i < FRAME_COUNT; i++) {
-      if (!prioritySet.has(i)) remainingIndices.push(i);
-    }
+    const canUseImageBitmap = typeof createImageBitmap === 'function' && typeof fetch === 'function';
 
-    const loadSingleFrame = (idx: number, decodeNow: boolean): Promise<void> =>
-      new Promise((resolve) => {
+    const loadSingleFrame = async (idx: number): Promise<void> => {
+      if (isUnmounted) return;
+      const url = getFrameSrc(idx, isMobile);
+      if (canUseImageBitmap) {
+        try {
+          const res = await fetch(url);
+          if (!res.ok) throw new Error('fetch failed');
+          const blob = await res.blob();
+          const bitmap = await createImageBitmap(blob);
+          if (isUnmounted) {
+            bitmap.close();
+            return;
+          }
+          frames[idx] = bitmap;
+          if (idx === 0 || (idx === 1 && lastDrawnFrameRef.current === -1)) {
+            drawFrame(idx);
+          }
+          return;
+        } catch {
+          // fallback to Image element below
+        }
+      }
+
+      await new Promise<void>((resolve) => {
         if (isUnmounted) {
           resolve();
           return;
@@ -125,53 +145,45 @@ export default function HeroSection() {
         const img = new Image();
         img.decoding = 'async';
         const done = () => {
-          if (!isUnmounted && (idx === 0 || (idx === 1 && lastDrawnFrameRef.current === -1))) {
-            drawFrame(idx);
+          if (!isUnmounted && img.complete && img.naturalWidth > 0) {
+            frames[idx] = img;
+            if (idx === 0 || (idx === 1 && lastDrawnFrameRef.current === -1)) {
+              drawFrame(idx);
+            }
           }
           resolve();
         };
         img.onload = () => {
-          if (decodeNow && typeof img.decode === 'function') {
+          if (typeof img.decode === 'function') {
             img.decode().catch(() => {}).finally(done);
           } else {
             done();
           }
         };
-        img.onerror = done;
-        images[idx] = img;
-        img.src = getFrameSrc(idx, isMobile);
+        img.onerror = () => resolve();
+        img.src = url;
       });
+    };
 
-    const runBatchedQueue = async (
-      indices: number[],
-      concurrency: number,
-      decodeNow: boolean,
-      onItemDone?: (completed: number, total: number) => void
-    ) => {
+    // Load all 72 lightweight WebP frames into pre-decoded ImageBitmap memory in batches of 8
+    const allIndices = Array.from({ length: FRAME_COUNT }, (_, i) => i);
+    (async () => {
       let cursor = 0;
       let completed = 0;
-      const total = indices.length;
-      const workers = Array.from({ length: Math.min(concurrency, total) }, async () => {
-        while (!isUnmounted && cursor < total) {
-          const idx = indices[cursor++];
-          await loadSingleFrame(idx, decodeNow);
+      const workers = Array.from({ length: 8 }, async () => {
+        while (!isUnmounted && cursor < FRAME_COUNT) {
+          const idx = allIndices[cursor++];
+          await loadSingleFrame(idx);
           completed++;
-          onItemDone?.(completed, total);
+          if (!isUnmounted) {
+            setLoaderProgress(Math.min(99, Math.round((completed / FRAME_COUNT) * 100)));
+          }
         }
       });
       await Promise.all(workers);
-    };
-
-    // Load priority keyframes first (fast startup), then stream remaining frames in background
-    runBatchedQueue(priorityIndices, 6, true, (completed, total) => {
-      if (isUnmounted) return;
-      setProgress(Math.min(99, Math.round((completed / total) * 100)));
-    }).then(() => {
       clearTimeout(maxWaitTimer);
       finishLoading();
-      // Background-fill the rest at gentle concurrency so main thread stays responsive
-      runBatchedQueue(remainingIndices, 4, false);
-    });
+    })();
 
     const updateFrameAndCopy = () => {
       rafIdRef.current = null;
@@ -180,7 +192,7 @@ export default function HeroSection() {
       const scrollTop = window.scrollY;
       const maxScroll = Math.max(1, section.offsetHeight - window.innerHeight);
       const frac = Math.max(0, Math.min(1, scrollTop / maxScroll));
-      const frameIdx = Math.min(FRAME_COUNT - 1, Math.floor(frac * FRAME_COUNT));
+      const frameIdx = Math.min(FRAME_COUNT - 1, Math.round(frac * (FRAME_COUNT - 1)));
 
       if (frameIdx !== lastDrawnFrameRef.current) {
         drawFrame(frameIdx);
@@ -286,6 +298,11 @@ export default function HeroSection() {
       isUnmounted = true;
       clearTimeout(maxWaitTimer);
       if (rafIdRef.current !== null) cancelAnimationFrame(rafIdRef.current);
+      frames.forEach((f) => {
+        if (f && 'close' in f && typeof f.close === 'function') {
+          f.close();
+        }
+      });
       document.body.style.overflow = 'auto';
       window.removeEventListener('scroll', handleScroll);
     };
@@ -306,7 +323,7 @@ export default function HeroSection() {
           justifyContent: 'center',
           opacity: loading ? 1 : 0,
           pointerEvents: loading ? 'all' : 'none',
-          transition: 'opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1)',
+          transition: 'opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1)',
         }}
       >
         <img
@@ -316,18 +333,19 @@ export default function HeroSection() {
             width: '88px',
             marginBottom: '2rem',
             filter: 'brightness(0) invert(1)',
-            transition: 'transform 0.8s ease',
+            transition: 'transform 0.6s ease',
             transform: loading ? 'scale(1)' : 'scale(1.04)',
           }}
         />
         <div style={{ width: '220px', height: '3px', backgroundColor: 'rgba(255,255,255,0.12)', borderRadius: '999px', overflow: 'hidden' }}>
           <div
+            ref={progressBarRef}
             style={{
               height: '100%',
-              width: `${progress}%`,
+              width: '0%',
               background: 'linear-gradient(90deg, #0284c7, #38bdf8)',
               borderRadius: '999px',
-              transition: 'width 0.35s cubic-bezier(0.22, 1, 0.36, 1)',
+              transition: 'width 0.2s ease-out',
             }}
           />
         </div>
@@ -341,7 +359,7 @@ export default function HeroSection() {
             fontWeight: 600,
           }}
         >
-          Preparing Experience · {progress}%
+          Preparing Experience · <span ref={progressTextRef}>0%</span>
         </div>
       </div>
 
