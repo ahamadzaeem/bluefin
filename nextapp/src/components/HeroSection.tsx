@@ -359,7 +359,7 @@ export default function HeroSection() {
             fontWeight: 600,
           }}
         >
-          Preparing Experience · <span ref={progressTextRef}>0%</span>
+          Purely Yours · <span ref={progressTextRef}>0%</span>
         </div>
       </div>
 
