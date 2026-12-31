@@ -9,14 +9,37 @@ import {
   StudyItem,
   QualityReportItem,
   ContactSettings,
+  PharmacyItem,
   DEFAULT_CONTACT_SETTINGS,
   fetchStudies,
   fetchQualityReports,
   fetchContactSettings,
+  fetchPharmacies,
   uploadCmsPdf,
 } from '@/lib/cms';
+import {
+  WhatsAppAppLogo,
+  InstagramAppLogo,
+  FacebookAppLogo,
+  XTwitterAppLogo,
+  LinkedInAppLogo,
+  YouTubeAppLogo,
+  EmailAppLogo,
+} from '@/components/SocialBrandLogos';
 
-type TabKey = 'studies' | 'reports' | 'contact';
+type TabKey = 'studies' | 'reports' | 'contact' | 'pharmacies';
+
+const INDIAN_STATES = [
+  'Kerala', 'Tamil Nadu', 'Karnataka', 'Maharashtra', 'Andhra Pradesh',
+  'Telangana', 'Delhi', 'Gujarat', 'Rajasthan', 'West Bengal', 'Uttar Pradesh',
+  'Punjab', 'Haryana', 'Madhya Pradesh', 'Odisha', 'Goa', 'Other'
+];
+
+const KERALA_DISTRICTS = [
+  'Thiruvananthapuram', 'Kollam', 'Pathanamthitta', 'Alappuzha', 'Kottayam',
+  'Idukki', 'Ernakulam', 'Thrissur', 'Palakkad', 'Malappuram', 'Kozhikode',
+  'Wayanad', 'Kannur', 'Kasaragod'
+];
 
 export default function CmsAdminPage() {
   const [userEmail, setUserEmail] = useState<string | null>(null);
@@ -52,15 +75,27 @@ export default function CmsAdminPage() {
   const [contact, setContact] = useState<ContactSettings>(DEFAULT_CONTACT_SETTINGS);
   const [contactSaving, setContactSaving] = useState(false);
 
+  // Pharmacies state
+  const [pharmacies, setPharmacies] = useState<PharmacyItem[]>([]);
+  const [editingPharmacyId, setEditingPharmacyId] = useState<string | null>(null);
+  const [pharmacyState, setPharmacyState] = useState('Kerala');
+  const [pharmacyDistrict, setPharmacyDistrict] = useState('Ernakulam');
+  const [pharmacyName, setPharmacyName] = useState('');
+  const [pharmacyPhone, setPharmacyPhone] = useState('');
+  const [pharmacyStock, setPharmacyStock] = useState('Bluefin Omega 3 (1000 mg & 500 mg)');
+  const [pharmacySaving, setPharmacySaving] = useState(false);
+
   const loadAllData = useCallback(async () => {
-    const [s, r, c] = await Promise.all([
+    const [s, r, c, p] = await Promise.all([
       fetchStudies(),
       fetchQualityReports(),
       fetchContactSettings(),
+      fetchPharmacies(),
     ]);
     setStudies(s);
     setReports(r);
     setContact(c);
+    setPharmacies(p);
   }, []);
 
   useEffect(() => {
@@ -263,7 +298,7 @@ export default function CmsAdminPage() {
     if (!supabase) return;
     setContactSaving(true);
     try {
-      const { error } = await supabase.from('contact_settings').upsert({
+      const payload = {
         id: 1,
         email: contact.email.trim(),
         support_email: contact.support_email.trim(),
@@ -272,17 +307,74 @@ export default function CmsAdminPage() {
         address: contact.address.trim(),
         instagram_url: contact.instagram_url.trim(),
         facebook_url: contact.facebook_url.trim(),
+        twitter_url: (contact.twitter_url || '').trim(),
         linkedin_url: contact.linkedin_url.trim(),
         youtube_url: contact.youtube_url.trim(),
         updated_at: new Date().toISOString(),
-      });
+      };
+      const { error } = await supabase.from('contact_settings').upsert(payload);
       if (error) throw new Error(error.message);
       showStatus('ok', 'Contact details saved and synced across the website.');
+      window.dispatchEvent(new Event('bluefin-contact-updated'));
       await loadAllData();
     } catch (err: any) {
       showStatus('err', err.message || 'Failed to update contact details.');
     } finally {
       setContactSaving(false);
+    }
+  };
+
+  // --- PHARMACIES CRUD ---
+  const resetPharmacyForm = () => {
+    setEditingPharmacyId(null);
+    setPharmacyState('Kerala');
+    setPharmacyDistrict('Ernakulam');
+    setPharmacyName('');
+    setPharmacyPhone('');
+    setPharmacyStock('Bluefin Omega 3 (1000 mg & 500 mg)');
+  };
+
+  const handleSavePharmacy = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const supabase = getSupabaseClient();
+    if (!supabase) return;
+    setPharmacySaving(true);
+    try {
+      const row = {
+        state: pharmacyState.trim(),
+        district: pharmacyDistrict.trim(),
+        name: pharmacyName.trim(),
+        phone: pharmacyPhone.trim(),
+        stock: pharmacyStock.trim() || 'In Stock',
+      };
+      if (editingPharmacyId) {
+        const { error } = await supabase.from('pharmacies').update(row).eq('id', editingPharmacyId);
+        if (error) throw new Error(error.message);
+        showStatus('ok', 'Pharmacy updated in the website locator.');
+      } else {
+        const { error } = await supabase.from('pharmacies').insert(row);
+        if (error) throw new Error(error.message);
+        showStatus('ok', 'Pharmacy added to the website locator.');
+      }
+      resetPharmacyForm();
+      await loadAllData();
+    } catch (err: any) {
+      showStatus('err', err.message || 'Failed to save pharmacy.');
+    } finally {
+      setPharmacySaving(false);
+    }
+  };
+
+  const handleDeletePharmacy = async (id: string) => {
+    if (!confirm('Remove this pharmacy?')) return;
+    const supabase = getSupabaseClient();
+    if (!supabase) return;
+    const { error } = await supabase.from('pharmacies').delete().eq('id', id);
+    if (error) {
+      showStatus('err', error.message);
+    } else {
+      showStatus('ok', 'Pharmacy removed.');
+      await loadAllData();
     }
   };
 
@@ -448,6 +540,7 @@ export default function CmsAdminPage() {
                   { key: 'studies' as TabKey, label: `Wellness Studies (${studies.length})` },
                   { key: 'reports' as TabKey, label: `Quality Check Reports (${reports.length})` },
                   { key: 'contact' as TabKey, label: 'Contact Details' },
+                  { key: 'pharmacies' as TabKey, label: `Pharmacies (${pharmacies.length})` },
                 ].map((tab) => (
                   <button
                     key={tab.key}
@@ -883,18 +976,36 @@ export default function CmsAdminPage() {
                     gap: '1.25rem',
                   }}
                 >
-                  <div style={{ gridColumn: '1 / -1' }}>
-                    <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.45rem', color: '#072136', marginBottom: '0.25rem' }}>
-                      Website Contact Details
-                    </h2>
-                    <p style={{ fontSize: '0.86rem', color: '#64748b' }}>
-                      All active contact options appear with matching icons in the website footer.
-                    </p>
+                  <div style={{ gridColumn: '1 / -1', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.75rem' }}>
+                    <div>
+                      <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.45rem', color: '#072136', marginBottom: '0.25rem' }}>
+                        Website Contact Details
+                      </h2>
+                      <p style={{ fontSize: '0.86rem', color: '#64748b' }}>
+                        All active contact options appear with their official app logos in the website footer and Contact page.
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setActiveTab('pharmacies')}
+                      style={{
+                        padding: '0.6rem 1.15rem',
+                        borderRadius: '999px',
+                        border: '1px solid #0284c7',
+                        background: '#f0f9ff',
+                        color: '#0369a1',
+                        fontWeight: 600,
+                        fontSize: '0.82rem',
+                        cursor: 'pointer',
+                      }}
+                    >
+                      Manage Pharmacies ({pharmacies.length}) →
+                    </button>
                   </div>
 
                   <div>
                     <label style={labelStyle}>
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0284c7" strokeWidth="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                      <EmailAppLogo size={22} />
                       Primary Email
                     </label>
                     <input type="email" value={contact.email} onChange={(e) => setContact({ ...contact, email: e.target.value })} placeholder="care@bluefin.in" style={inputStyle} />
@@ -902,7 +1013,7 @@ export default function CmsAdminPage() {
 
                   <div>
                     <label style={labelStyle}>
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0284c7" strokeWidth="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                      <EmailAppLogo size={22} />
                       Support Email
                     </label>
                     <input type="email" value={contact.support_email} onChange={(e) => setContact({ ...contact, support_email: e.target.value })} placeholder="support@bluefinwellness.com" style={inputStyle} />
@@ -918,8 +1029,8 @@ export default function CmsAdminPage() {
 
                   <div>
                     <label style={labelStyle}>
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0284c7" strokeWidth="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-                      WhatsApp Number
+                      <WhatsAppAppLogo size={22} />
+                      WhatsApp Number or Link
                     </label>
                     <input type="text" value={contact.whatsapp} onChange={(e) => setContact({ ...contact, whatsapp: e.target.value })} placeholder="+91 98765 43210" style={inputStyle} />
                   </div>
@@ -934,7 +1045,7 @@ export default function CmsAdminPage() {
 
                   <div>
                     <label style={labelStyle}>
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0284c7" strokeWidth="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                      <InstagramAppLogo size={22} />
                       Instagram URL
                     </label>
                     <input type="url" value={contact.instagram_url} onChange={(e) => setContact({ ...contact, instagram_url: e.target.value })} placeholder="https://instagram.com/..." style={inputStyle} />
@@ -942,7 +1053,7 @@ export default function CmsAdminPage() {
 
                   <div>
                     <label style={labelStyle}>
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0284c7" strokeWidth="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                      <FacebookAppLogo size={22} />
                       Facebook URL
                     </label>
                     <input type="url" value={contact.facebook_url} onChange={(e) => setContact({ ...contact, facebook_url: e.target.value })} placeholder="https://facebook.com/..." style={inputStyle} />
@@ -950,7 +1061,15 @@ export default function CmsAdminPage() {
 
                   <div>
                     <label style={labelStyle}>
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0284c7" strokeWidth="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+                      <XTwitterAppLogo size={22} />
+                      Twitter (X) URL
+                    </label>
+                    <input type="url" value={contact.twitter_url} onChange={(e) => setContact({ ...contact, twitter_url: e.target.value })} placeholder="https://x.com/..." style={inputStyle} />
+                  </div>
+
+                  <div>
+                    <label style={labelStyle}>
+                      <LinkedInAppLogo size={22} />
                       LinkedIn URL
                     </label>
                     <input type="url" value={contact.linkedin_url} onChange={(e) => setContact({ ...contact, linkedin_url: e.target.value })} placeholder="https://linkedin.com/company/..." style={inputStyle} />
@@ -958,18 +1077,266 @@ export default function CmsAdminPage() {
 
                   <div>
                     <label style={labelStyle}>
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0284c7" strokeWidth="2"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"/><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"/></svg>
+                      <YouTubeAppLogo size={22} />
                       YouTube URL
                     </label>
                     <input type="url" value={contact.youtube_url} onChange={(e) => setContact({ ...contact, youtube_url: e.target.value })} placeholder="https://youtube.com/@..." style={inputStyle} />
                   </div>
 
-                  <div style={{ gridColumn: '1 / -1', marginTop: '0.5rem' }}>
+                  <div style={{ gridColumn: '1 / -1', marginTop: '0.5rem', display: 'flex', alignItems: 'center', gap: '1rem', flexWrap: 'wrap' }}>
                     <button type="submit" disabled={contactSaving} className="btn btn-navy-pill" style={{ padding: '0.9rem 2.25rem' }}>
                       {contactSaving ? 'Saving Contact Details...' : 'Save Contact Details'}
                     </button>
+                    {statusMsg && (
+                      <span style={{ fontSize: '0.88rem', fontWeight: 600, color: statusMsg.type === 'ok' ? '#047857' : '#b91c1c' }}>
+                        {statusMsg.text}
+                      </span>
+                    )}
                   </div>
                 </form>
+              )}
+
+              {/* TAB 4: PHARMACIES BY STATE & DISTRICT */}
+              {activeTab === 'pharmacies' && (
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 400px), 1fr))', gap: '2rem', alignItems: 'start' }}>
+                  <form
+                    onSubmit={handleSavePharmacy}
+                    style={{
+                      background: '#ffffff',
+                      borderRadius: '18px',
+                      padding: '2rem',
+                      border: '1px solid #e2e8f0',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      gap: '1rem',
+                    }}
+                  >
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
+                      <h2 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.35rem', color: '#072136' }}>
+                        {editingPharmacyId ? 'Edit Pharmacy' : 'Add Pharmacy'}
+                      </h2>
+                      <Link href="/#where-to-find" style={{ fontSize: '0.8rem', color: '#0284c7', fontWeight: 600 }}>
+                        View on Website →
+                      </Link>
+                    </div>
+
+                    <div>
+                      <label style={labelStyle}>State</label>
+                      <select
+                        value={INDIAN_STATES.includes(pharmacyState) ? pharmacyState : 'Other'}
+                        onChange={(e) => {
+                          const val = e.target.value;
+                          setPharmacyState(val === 'Other' ? '' : val);
+                          if (val === 'Kerala' && !KERALA_DISTRICTS.includes(pharmacyDistrict)) {
+                            setPharmacyDistrict('Ernakulam');
+                          }
+                        }}
+                        style={inputStyle}
+                      >
+                        {INDIAN_STATES.map((st) => (
+                          <option key={st} value={st}>{st}</option>
+                        ))}
+                      </select>
+                      {!INDIAN_STATES.includes(pharmacyState) && (
+                        <input
+                          type="text"
+                          required
+                          value={pharmacyState}
+                          onChange={(e) => setPharmacyState(e.target.value)}
+                          placeholder="Enter State name"
+                          style={{ ...inputStyle, marginTop: '0.5rem' }}
+                        />
+                      )}
+                    </div>
+
+                    <div>
+                      <label style={labelStyle}>District</label>
+                      {pharmacyState === 'Kerala' ? (
+                        <select
+                          value={KERALA_DISTRICTS.includes(pharmacyDistrict) ? pharmacyDistrict : ''}
+                          onChange={(e) => setPharmacyDistrict(e.target.value)}
+                          style={inputStyle}
+                        >
+                          {KERALA_DISTRICTS.map((d) => (
+                            <option key={d} value={d}>{d}</option>
+                          ))}
+                        </select>
+                      ) : (
+                        <input
+                          type="text"
+                          required
+                          value={pharmacyDistrict}
+                          onChange={(e) => setPharmacyDistrict(e.target.value)}
+                          placeholder="Enter District name"
+                          style={inputStyle}
+                        />
+                      )}
+                    </div>
+
+                    <div>
+                      <label style={labelStyle}>Pharmacy Name</label>
+                      <input
+                        type="text"
+                        required
+                        value={pharmacyName}
+                        onChange={(e) => setPharmacyName(e.target.value)}
+                        placeholder="e.g., Apollo Pharmacy — Edappally"
+                        style={inputStyle}
+                      />
+                    </div>
+
+                    <div>
+                      <label style={labelStyle}>Phone Number</label>
+                      <input
+                        type="text"
+                        required
+                        value={pharmacyPhone}
+                        onChange={(e) => setPharmacyPhone(e.target.value)}
+                        placeholder="+91 98765 43210"
+                        style={inputStyle}
+                      />
+                    </div>
+
+                    <div>
+                      <label style={labelStyle}>What is in Stock</label>
+                      <div style={{ display: 'flex', gap: '0.45rem', flexWrap: 'wrap', marginBottom: '0.5rem' }}>
+                        {[
+                          'Bluefin Omega 3 (1000 mg & 500 mg)',
+                          'Bluefin Omega 3 1000 mg',
+                          'Bluefin Omega 3 500 mg',
+                        ].map((preset) => (
+                          <button
+                            key={preset}
+                            type="button"
+                            onClick={() => setPharmacyStock(preset)}
+                            style={{
+                              padding: '0.35rem 0.7rem',
+                              borderRadius: '999px',
+                              fontSize: '0.75rem',
+                              fontWeight: 600,
+                              border: pharmacyStock === preset ? '1px solid #0284c7' : '1px solid #cbd5e1',
+                              background: pharmacyStock === preset ? '#e0f2fe' : '#f8fafc',
+                              color: pharmacyStock === preset ? '#0369a1' : '#475569',
+                              cursor: 'pointer',
+                            }}
+                          >
+                            {preset.replace('Bluefin Omega 3 ', '')}
+                          </button>
+                        ))}
+                      </div>
+                      <input
+                        type="text"
+                        required
+                        value={pharmacyStock}
+                        onChange={(e) => setPharmacyStock(e.target.value)}
+                        placeholder="e.g., 1000 mg & 500 mg"
+                        style={inputStyle}
+                      />
+                    </div>
+
+                    <div style={{ display: 'flex', gap: '0.75rem', marginTop: '0.5rem' }}>
+                      <button
+                        type="submit"
+                        disabled={pharmacySaving}
+                        className="btn btn-navy-pill"
+                        style={{ flex: 1, padding: '0.85rem' }}
+                      >
+                        {pharmacySaving ? 'Saving...' : editingPharmacyId ? 'Update Pharmacy' : 'Add Pharmacy'}
+                      </button>
+                      {editingPharmacyId && (
+                        <button
+                          type="button"
+                          onClick={resetPharmacyForm}
+                          style={{
+                            padding: '0.85rem 1.25rem',
+                            borderRadius: '999px',
+                            border: '1px solid #cbd5e1',
+                            background: '#ffffff',
+                            color: '#475569',
+                            fontWeight: 600,
+                            cursor: 'pointer',
+                          }}
+                        >
+                          Cancel
+                        </button>
+                      )}
+                    </div>
+                  </form>
+
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+                    {pharmacies.length === 0 ? (
+                      <div style={{ background: '#ffffff', borderRadius: '18px', padding: '2rem', border: '1px solid #e2e8f0', color: '#64748b' }}>
+                        No pharmacies added yet. Add your first pharmacy by state and district on the left.
+                      </div>
+                    ) : (
+                      pharmacies.map((p) => (
+                        <div
+                          key={p.id}
+                          style={{
+                            background: '#ffffff',
+                            borderRadius: '16px',
+                            padding: '1.5rem',
+                            border: '1px solid #e2e8f0',
+                          }}
+                        >
+                          <div style={{ fontSize: '0.74rem', fontWeight: 700, color: '#0284c7', textTransform: 'uppercase', marginBottom: '0.25rem' }}>
+                            {p.district}, {p.state}
+                          </div>
+                          <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.15rem', color: '#072136', marginBottom: '0.35rem' }}>
+                            {p.name}
+                          </h3>
+                          <div style={{ fontSize: '0.85rem', color: '#475569', marginBottom: '0.35rem' }}>
+                            <strong>Phone:</strong> {p.phone}
+                          </div>
+                          <div style={{ fontSize: '0.85rem', color: '#047857', fontWeight: 600, marginBottom: '1rem' }}>
+                            In Stock: {p.stock}
+                          </div>
+                          <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap' }}>
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setEditingPharmacyId(p.id);
+                                setPharmacyState(p.state);
+                                setPharmacyDistrict(p.district);
+                                setPharmacyName(p.name);
+                                setPharmacyPhone(p.phone);
+                                setPharmacyStock(p.stock);
+                              }}
+                              style={{
+                                padding: '0.45rem 0.9rem',
+                                borderRadius: '999px',
+                                border: '1px solid #cbd5e1',
+                                background: '#ffffff',
+                                color: '#072136',
+                                fontSize: '0.78rem',
+                                fontWeight: 600,
+                                cursor: 'pointer',
+                              }}
+                            >
+                              Edit
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => handleDeletePharmacy(p.id)}
+                              style={{
+                                padding: '0.45rem 0.9rem',
+                                borderRadius: '999px',
+                                border: '1px solid #fecaca',
+                                background: '#fef2f2',
+                                color: '#b91c1c',
+                                fontSize: '0.78rem',
+                                fontWeight: 600,
+                                cursor: 'pointer',
+                              }}
+                            >
+                              Delete
+                            </button>
+                          </div>
+                        </div>
+                      ))
+                    )}
+                  </div>
+                </div>
               )}
             </>
           )}

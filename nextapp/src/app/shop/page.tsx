@@ -3,12 +3,14 @@ import { useState } from 'react';
 import Link from 'next/link';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import PharmacyLocatorModal from '@/components/PharmacyLocatorModal';
 import { useCart } from '@/context/CartContext';
 import { productData } from '@/components/ProductsSection';
 
 export default function ShopPage() {
   const { addToCart, shopifyImages, shopifyProducts } = useCart();
   const [modalProduct, setModalProduct] = useState<string | null>(null);
+  const [pharmacyModalOpen, setPharmacyModalOpen] = useState(false);
   const [selectedQty, setSelectedQty] = useState<{ [key: string]: number }>({ '1000': 1, '500': 1 });
 
   const handleQtyChange = (key: string, delta: number) => {
@@ -470,9 +472,14 @@ export default function ShopPage() {
                 </p>
               </div>
               <div style={{ textAlign: 'left' }}>
-                <Link href="/faq" className="btn btn-pill-nav" style={{ padding: '0.9rem 1.8rem', display: 'inline-block' }}>
-                  FIND NEAREST PHARMACY
-                </Link>
+                <button
+                  type="button"
+                  onClick={() => setPharmacyModalOpen(true)}
+                  className="btn btn-pill-nav"
+                  style={{ padding: '0.9rem 1.8rem', display: 'inline-block' }}
+                >
+                  SHOW THE PHARMACY
+                </button>
               </div>
             </div>
           </div>
@@ -538,6 +545,8 @@ export default function ShopPage() {
           </div>
         </>
       )}
+
+      <PharmacyLocatorModal open={pharmacyModalOpen} onClose={() => setPharmacyModalOpen(false)} />
 
       <Footer />
     </>

@@ -30,10 +30,26 @@ create table if not exists public.contact_settings (
   address text not null default '',
   instagram_url text not null default '',
   facebook_url text not null default '',
+  twitter_url text not null default '',
   linkedin_url text not null default '',
   youtube_url text not null default '',
   updated_at timestamptz not null default now(),
   constraint single_row check (id = 1)
+);
+
+-- Ensure twitter_url exists on already-created tables
+alter table public.contact_settings
+  add column if not exists twitter_url text not null default '';
+
+-- 3b. Pharmacies Directory Table (State + District + Stock)
+create table if not exists public.pharmacies (
+  id uuid primary key default gen_random_uuid(),
+  state text not null,
+  district text not null,
+  name text not null,
+  phone text not null default '',
+  stock text not null default 'Bluefin Omega 3 (1000 mg & 500 mg)',
+  created_at timestamptz not null default now()
 );
 
 -- Insert default contact row if not exists
@@ -43,12 +59,13 @@ on conflict (id) do nothing;
 
 -- 4. Grant table permissions & Enable Row Level Security (RLS)
 grant usage on schema public to anon, authenticated;
-grant select on public.studies, public.quality_reports, public.contact_settings to anon, authenticated;
-grant insert, update, delete on public.studies, public.quality_reports, public.contact_settings to authenticated;
+grant select on public.studies, public.quality_reports, public.contact_settings, public.pharmacies to anon, authenticated;
+grant insert, update, delete on public.studies, public.quality_reports, public.contact_settings, public.pharmacies to authenticated;
 
 alter table public.studies enable row level security;
 alter table public.quality_reports enable row level security;
 alter table public.contact_settings enable row level security;
+alter table public.pharmacies enable row level security;
 
 -- Public read access for website visitors
 drop policy if exists "Public read studies" on public.studies;
@@ -61,6 +78,10 @@ create policy "Public read quality_reports" on public.quality_reports
 
 drop policy if exists "Public read contact_settings" on public.contact_settings;
 create policy "Public read contact_settings" on public.contact_settings
+  for select using (true);
+
+drop policy if exists "Public read pharmacies" on public.pharmacies;
+create policy "Public read pharmacies" on public.pharmacies
   for select using (true);
 
 -- Authenticated write access for logged-in CMS admins
@@ -90,6 +111,16 @@ create policy "Admin insert contact_settings" on public.contact_settings
 drop policy if exists "Admin update contact_settings" on public.contact_settings;
 create policy "Admin update contact_settings" on public.contact_settings
   for update to authenticated using (true) with check (true);
+
+drop policy if exists "Admin insert pharmacies" on public.pharmacies;
+create policy "Admin insert pharmacies" on public.pharmacies
+  for insert to authenticated with check (true);
+drop policy if exists "Admin update pharmacies" on public.pharmacies;
+create policy "Admin update pharmacies" on public.pharmacies
+  for update to authenticated using (true) with check (true);
+drop policy if exists "Admin delete pharmacies" on public.pharmacies;
+create policy "Admin delete pharmacies" on public.pharmacies
+  for delete to authenticated using (true);
 
 -- 5. Storage Bucket for PDFs (Studies & Quality Reports)
 insert into storage.buckets (id, name, public)

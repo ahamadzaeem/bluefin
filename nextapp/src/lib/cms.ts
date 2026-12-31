@@ -27,9 +27,20 @@ export interface ContactSettings {
   address: string;
   instagram_url: string;
   facebook_url: string;
+  twitter_url: string;
   linkedin_url: string;
   youtube_url: string;
   updated_at?: string;
+}
+
+export interface PharmacyItem {
+  id: string;
+  state: string;
+  district: string;
+  name: string;
+  phone: string;
+  stock: string;
+  created_at: string;
 }
 
 export const DEFAULT_CONTACT_SETTINGS: ContactSettings = {
@@ -41,6 +52,7 @@ export const DEFAULT_CONTACT_SETTINGS: ContactSettings = {
   address: '',
   instagram_url: '',
   facebook_url: '',
+  twitter_url: '',
   linkedin_url: '',
   youtube_url: '',
 };
@@ -77,6 +89,19 @@ export async function fetchContactSettings(): Promise<ContactSettings> {
     .maybeSingle();
   if (error || !data) return DEFAULT_CONTACT_SETTINGS;
   return { ...DEFAULT_CONTACT_SETTINGS, ...data } as ContactSettings;
+}
+
+export async function fetchPharmacies(): Promise<PharmacyItem[]> {
+  const supabase = getSupabaseClient();
+  if (!supabase) return [];
+  const { data, error } = await supabase
+    .from('pharmacies')
+    .select('*')
+    .order('state', { ascending: true })
+    .order('district', { ascending: true })
+    .order('name', { ascending: true });
+  if (error || !data) return [];
+  return data as PharmacyItem[];
 }
 
 export async function uploadCmsPdf(file: File, folder: 'studies' | 'reports'): Promise<string> {
