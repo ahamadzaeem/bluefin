@@ -30,7 +30,7 @@ export const productData: Record<string, any> = {
     specs: [
       { label: 'Total Fish Oil', val: '500 mg' }, { label: 'EPA', val: '90 mg' },
       { label: 'DHA', val: '60 mg' }, { label: 'Other Omega-3', val: '30 mg' },
-      { label: 'Vitamin E', val: '1.0 IU' }, { label: 'Serving Size', val: '1 Softgel Daily' },
+      { label: 'Vitamin E', val: '1.0 IU' }, { label: 'Serving Size', val: '2 Softgels Daily' },
       { label: 'Form', val: 'Compact Softgel' },
     ],
   },
