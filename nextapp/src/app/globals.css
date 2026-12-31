@@ -478,10 +478,10 @@ ul { list-style: none; }
 }
 
 .product-card {
-  background: rgba(255, 255, 255, 0.95);
-  border: 1px solid rgba(255, 255, 255, 0.8);
+  background: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.9);
   border-radius: 28px;
-  box-shadow: 0 20px 50px rgba(7, 33, 54, 0.08);
+  box-shadow: 0 20px 50px rgba(7, 33, 54, 0.14);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
   position: relative;
   /* NO overflow: hidden so bottles can overflow if needed */
@@ -511,7 +511,6 @@ ul { list-style: none; }
   width: 100%;
   height: auto;
   object-fit: contain;
-  filter: drop-shadow(0 20px 30px rgba(0, 0, 0, 0.15));
 }
 
 .bottle-large {
@@ -974,6 +973,7 @@ ul { list-style: none; }
   }
   .product-image-pane {
     padding: 0.75rem 0.5rem 0.25rem !important;
+    transform: none !important;
   }
   .product-bottle-img {
     max-height: 200px !important;
