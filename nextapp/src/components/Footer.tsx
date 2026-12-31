@@ -5,18 +5,11 @@ import Logo from './Logo';
 import { fetchContactSettings, DEFAULT_CONTACT_SETTINGS, ContactSettings } from '@/lib/cms';
 
 export default function Footer() {
-  const [email, setEmail] = useState('');
   const [contact, setContact] = useState<ContactSettings>(DEFAULT_CONTACT_SETTINGS);
 
   useEffect(() => {
     fetchContactSettings().then(setContact);
   }, []);
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    alert(`Thank you! ${email} has been subscribed to BlueFin updates.`);
-    setEmail('');
-  };
 
   const cleanPhone = (val: string) => val.replace(/[^+\d]/g, '');
   const getWhatsAppHref = (val: string) => {
@@ -149,30 +142,6 @@ export default function Footer() {
                 </Link>
               </li>
             </ul>
-          </div>
-
-          <div className="footer-col-newsletter">
-            <h4 className="footer-heading">Join Our Newsletter</h4>
-            <p className="newsletter-sub">Get wellness tips, dosage guides, and subscriber-only offers.</p>
-            <form className="newsletter-form" onSubmit={handleSubmit}>
-              <div className="input-wrap">
-                <input
-                  type="email"
-                  placeholder="Your email address"
-                  required
-                  value={email}
-                  onChange={e => setEmail(e.target.value)}
-                  aria-label="Email for newsletter"
-                />
-                <button type="submit" className="newsletter-submit-btn" aria-label="Subscribe">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <line x1="5" y1="12" x2="19" y2="12" />
-                    <polyline points="12 5 19 12 12 19" />
-                  </svg>
-                </button>
-              </div>
-            </form>
-            <p className="privacy-note">We respect your privacy. Unsubscribe anytime.</p>
           </div>
         </div>
 
