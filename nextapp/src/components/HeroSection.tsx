@@ -8,9 +8,11 @@ const getFrameSrc = (i: number, isMobile: boolean) =>
 
 export default function HeroSection() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const imagesRef = useRef<HTMLImageElement[]>([]);
+  const imagesRef = useRef<(HTMLImageElement | null)[]>([]);
   const sectionRef = useRef<HTMLElement>(null);
   const lastDrawnFrameRef = useRef<number>(-1);
+  const activeStepRef = useRef<number>(1);
+  const rafIdRef = useRef<number | null>(null);
   const [loading, setLoading] = useState(true);
   const [progress, setProgress] = useState(0);
   const [activeStep, setActiveStep] = useState(1);
@@ -18,6 +20,9 @@ export default function HeroSection() {
   const step1Ref = useRef<HTMLDivElement>(null);
   const step2Ref = useRef<HTMLDivElement>(null);
   const step3Ref = useRef<HTMLDivElement>(null);
+  const bar1Ref = useRef<HTMLSpanElement>(null);
+  const bar2Ref = useRef<HTMLSpanElement>(null);
+  const bar3Ref = useRef<HTMLSpanElement>(null);
 
   const scrollToStep = (stepIdx: number) => {
     const section = sectionRef.current;
@@ -34,26 +39,48 @@ export default function HeroSection() {
 
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const ctx = canvas.getContext('2d');
+    const ctx = canvas.getContext('2d', { alpha: false, desynchronized: true });
     if (!ctx) return;
 
     const isMobile = window.innerWidth <= 768;
-    canvas.width = isMobile ? 720 : 1920;
-    canvas.height = isMobile ? 1280 : 1080;
+    // 1280x720 desktop / 540x960 mobile cuts pixel fill work by >2x while staying crisp
+    canvas.width = isMobile ? 540 : 1280;
+    canvas.height = isMobile ? 960 : 720;
 
-    const images: HTMLImageElement[] = new Array(FRAME_COUNT);
-    let loaded = 0;
+    const images: (HTMLImageElement | null)[] = new Array(FRAME_COUNT).fill(null);
+    imagesRef.current = images;
     let isUnmounted = false;
     let loaderClosed = false;
     const startTime = Date.now();
-    const MIN_LOAD_MS = 3800;
+    const MIN_LOAD_MS = 1400;
 
-    const drawFrame = (idx: number) => {
-      const target = images[idx];
-      if (target && target.complete && target.naturalWidth > 0) {
-        ctx.drawImage(target, 0, 0, canvas.width, canvas.height);
+    const isReady = (img: HTMLImageElement | null): img is HTMLImageElement =>
+      Boolean(img && img.complete && img.naturalWidth > 0);
+
+    const drawFrame = (idx: number): boolean => {
+      if (isReady(images[idx])) {
+        ctx.drawImage(images[idx]!, 0, 0, canvas.width, canvas.height);
         lastDrawnFrameRef.current = idx;
         return true;
+      }
+      // Fallback to nearest already-loaded frame so scrolling never stalls or blanks
+      for (let offset = 1; offset < 12; offset++) {
+        const prev = idx - offset;
+        if (prev >= 0 && isReady(images[prev])) {
+          if (lastDrawnFrameRef.current !== prev) {
+            ctx.drawImage(images[prev]!, 0, 0, canvas.width, canvas.height);
+            lastDrawnFrameRef.current = prev;
+          }
+          return true;
+        }
+        const next = idx + offset;
+        if (next < FRAME_COUNT && isReady(images[next])) {
+          if (lastDrawnFrameRef.current !== next) {
+            ctx.drawImage(images[next]!, 0, 0, canvas.width, canvas.height);
+            lastDrawnFrameRef.current = next;
+          }
+          return true;
+        }
       }
       return false;
     };
@@ -61,7 +88,6 @@ export default function HeroSection() {
     const finishLoading = () => {
       if (isUnmounted || loaderClosed) return;
       loaderClosed = true;
-      // Guarantee frame 0 (or frame 1) is painted before revealing
       if (!drawFrame(0)) {
         drawFrame(1);
       }
@@ -76,46 +102,79 @@ export default function HeroSection() {
       }, remainingTime);
     };
 
-    // Safety fallback so loader never stays stuck indefinitely
-    const maxWaitTimer = setTimeout(finishLoading, 12000);
+    // Safety fallback so loader never stays stuck on slow networks
+    const maxWaitTimer = setTimeout(finishLoading, 5000);
 
-    for (let i = 0; i < FRAME_COUNT; i++) {
-      const img = new Image();
-      img.decoding = 'async';
-      img.src = getFrameSrc(i, isMobile);
-
-      const handleReady = () => {
-        if (isUnmounted) return;
-        loaded++;
-        const pct = Math.min(99, Math.round((loaded / FRAME_COUNT) * 100));
-        setProgress(pct);
-
-        // Immediately paint the first frame as soon as frame 0 (or 1) is ready
-        if (i === 0 || (i === 1 && lastDrawnFrameRef.current === -1)) {
-          drawFrame(i);
-        }
-
-        if (loaded >= FRAME_COUNT) {
-          clearTimeout(maxWaitTimer);
-          finishLoading();
-        }
-      };
-
-      img.onload = () => {
-        // Pre-decode image into memory so scrolling is butter-smooth with zero lag
-        if (typeof img.decode === 'function') {
-          img.decode().catch(() => {}).finally(handleReady);
-        } else {
-          handleReady();
-        }
-      };
-      img.onerror = handleReady;
-
-      images[i] = img;
+    // Phase 1: Priority keyframes (frame 0, 1, and every 5th frame = 25 frames total)
+    const priorityIndices: number[] = [0, 1];
+    for (let i = 5; i < FRAME_COUNT; i += 5) {
+      priorityIndices.push(i);
     }
-    imagesRef.current = images;
+    const prioritySet = new Set(priorityIndices);
+    const remainingIndices: number[] = [];
+    for (let i = 0; i < FRAME_COUNT; i++) {
+      if (!prioritySet.has(i)) remainingIndices.push(i);
+    }
 
-    const handleScroll = () => {
+    const loadSingleFrame = (idx: number, decodeNow: boolean): Promise<void> =>
+      new Promise((resolve) => {
+        if (isUnmounted) {
+          resolve();
+          return;
+        }
+        const img = new Image();
+        img.decoding = 'async';
+        const done = () => {
+          if (!isUnmounted && (idx === 0 || (idx === 1 && lastDrawnFrameRef.current === -1))) {
+            drawFrame(idx);
+          }
+          resolve();
+        };
+        img.onload = () => {
+          if (decodeNow && typeof img.decode === 'function') {
+            img.decode().catch(() => {}).finally(done);
+          } else {
+            done();
+          }
+        };
+        img.onerror = done;
+        images[idx] = img;
+        img.src = getFrameSrc(idx, isMobile);
+      });
+
+    const runBatchedQueue = async (
+      indices: number[],
+      concurrency: number,
+      decodeNow: boolean,
+      onItemDone?: (completed: number, total: number) => void
+    ) => {
+      let cursor = 0;
+      let completed = 0;
+      const total = indices.length;
+      const workers = Array.from({ length: Math.min(concurrency, total) }, async () => {
+        while (!isUnmounted && cursor < total) {
+          const idx = indices[cursor++];
+          await loadSingleFrame(idx, decodeNow);
+          completed++;
+          onItemDone?.(completed, total);
+        }
+      });
+      await Promise.all(workers);
+    };
+
+    // Load priority keyframes first (fast startup), then stream remaining frames in background
+    runBatchedQueue(priorityIndices, 6, true, (completed, total) => {
+      if (isUnmounted) return;
+      setProgress(Math.min(99, Math.round((completed / total) * 100)));
+    }).then(() => {
+      clearTimeout(maxWaitTimer);
+      finishLoading();
+      // Background-fill the rest at gentle concurrency so main thread stays responsive
+      runBatchedQueue(remainingIndices, 4, false);
+    });
+
+    const updateFrameAndCopy = () => {
+      rafIdRef.current = null;
       const section = sectionRef.current;
       if (!section || !canvas) return;
       const scrollTop = window.scrollY;
@@ -123,117 +182,110 @@ export default function HeroSection() {
       const frac = Math.max(0, Math.min(1, scrollTop / maxScroll));
       const frameIdx = Math.min(FRAME_COUNT - 1, Math.floor(frac * FRAME_COUNT));
 
-      requestAnimationFrame(() => {
-        if (frameIdx !== lastDrawnFrameRef.current) {
-          drawFrame(frameIdx);
-        }
+      if (frameIdx !== lastDrawnFrameRef.current) {
+        drawFrame(frameIdx);
+      }
 
-        // 3-Part Split Text interpolation
-        // Step 1: 0.00 to 0.30 (Origin)
-        let s1Opacity = 0;
-        let s1Y = 0;
-        if (frac <= 0.22) {
-          s1Opacity = 1;
-          s1Y = 0;
-        } else if (frac < 0.30) {
-          const t = (frac - 0.22) / 0.08;
-          s1Opacity = 1 - t;
-          s1Y = -24 * t;
-        } else {
-          s1Opacity = 0;
-          s1Y = -24;
-        }
+      // 3-Part Split Text interpolation
+      let s1Opacity = 0;
+      let s1Y = 0;
+      if (frac <= 0.22) {
+        s1Opacity = 1;
+        s1Y = 0;
+      } else if (frac < 0.30) {
+        const t = (frac - 0.22) / 0.08;
+        s1Opacity = 1 - t;
+        s1Y = -24 * t;
+      } else {
+        s1Opacity = 0;
+        s1Y = -24;
+      }
 
-        // Step 2: 0.30 to 0.65 (Extraction & Purity)
-        let s2Opacity = 0;
-        let s2Y = 24;
-        if (frac < 0.30) {
-          s2Opacity = 0;
-          s2Y = 24;
-        } else if (frac < 0.38) {
-          const t = (frac - 0.30) / 0.08;
-          s2Opacity = t;
-          s2Y = 24 * (1 - t);
-        } else if (frac <= 0.57) {
-          s2Opacity = 1;
-          s2Y = 0;
-        } else if (frac < 0.65) {
-          const t = (frac - 0.57) / 0.08;
-          s2Opacity = 1 - t;
-          s2Y = -24 * t;
-        } else {
-          s2Opacity = 0;
-          s2Y = -24;
-        }
+      let s2Opacity = 0;
+      let s2Y = 24;
+      if (frac < 0.30) {
+        s2Opacity = 0;
+        s2Y = 24;
+      } else if (frac < 0.38) {
+        const t = (frac - 0.30) / 0.08;
+        s2Opacity = t;
+        s2Y = 24 * (1 - t);
+      } else if (frac <= 0.57) {
+        s2Opacity = 1;
+        s2Y = 0;
+      } else if (frac < 0.65) {
+        const t = (frac - 0.57) / 0.08;
+        s2Opacity = 1 - t;
+        s2Y = -24 * t;
+      } else {
+        s2Opacity = 0;
+        s2Y = -24;
+      }
 
-        // Step 3: 0.65 to 1.00 (Family Wellness & CTAs)
-        let s3Opacity = 0;
-        let s3Y = 28;
-        if (frac < 0.65) {
-          s3Opacity = 0;
-          s3Y = 28;
-        } else if (frac < 0.75) {
-          const t = (frac - 0.65) / 0.10;
-          s3Opacity = t;
-          s3Y = 28 * (1 - t);
-        } else {
-          s3Opacity = 1;
-          s3Y = 0;
-        }
+      let s3Opacity = 0;
+      let s3Y = 28;
+      if (frac < 0.65) {
+        s3Opacity = 0;
+        s3Y = 28;
+      } else if (frac < 0.75) {
+        const t = (frac - 0.65) / 0.10;
+        s3Opacity = t;
+        s3Y = 28 * (1 - t);
+      } else {
+        s3Opacity = 1;
+        s3Y = 0;
+      }
 
-        const s1 = step1Ref.current;
-        const s2 = step2Ref.current;
-        const s3 = step3Ref.current;
+      const s1 = step1Ref.current;
+      const s2 = step2Ref.current;
+      const s3 = step3Ref.current;
 
-        if (s1) {
-          s1.style.opacity = String(s1Opacity);
-          s1.style.transform = `translateY(${s1Y}px)`;
-          s1.style.pointerEvents = s1Opacity > 0.5 ? 'auto' : 'none';
-        }
-        if (s2) {
-          s2.style.opacity = String(s2Opacity);
-          s2.style.transform = `translateY(${s2Y}px)`;
-          s2.style.pointerEvents = s2Opacity > 0.5 ? 'auto' : 'none';
-        }
-        if (s3) {
-          s3.style.opacity = String(s3Opacity);
-          s3.style.transform = `translateY(${s3Y}px)`;
-          s3.style.pointerEvents = s3Opacity > 0.5 ? 'auto' : 'none';
-        }
+      if (s1) {
+        s1.style.opacity = String(s1Opacity);
+        s1.style.transform = `translate3d(0, ${s1Y}px, 0)`;
+        s1.style.pointerEvents = s1Opacity > 0.5 ? 'auto' : 'none';
+      }
+      if (s2) {
+        s2.style.opacity = String(s2Opacity);
+        s2.style.transform = `translate3d(0, ${s2Y}px, 0)`;
+        s2.style.pointerEvents = s2Opacity > 0.5 ? 'auto' : 'none';
+      }
+      if (s3) {
+        s3.style.opacity = String(s3Opacity);
+        s3.style.transform = `translate3d(0, ${s3Y}px, 0)`;
+        s3.style.pointerEvents = s3Opacity > 0.5 ? 'auto' : 'none';
+      }
 
-        // Update active step
-        if (frac < 0.30) {
-          setActiveStep(1);
-        } else if (frac < 0.65) {
-          setActiveStep(2);
-        } else {
-          setActiveStep(3);
-        }
+      // Only trigger React state update when active step actually changes
+      const nextStep = frac < 0.30 ? 1 : frac < 0.65 ? 2 : 3;
+      if (nextStep !== activeStepRef.current) {
+        activeStepRef.current = nextStep;
+        setActiveStep(nextStep);
+      }
 
-        // Stepper thumb progress
-        const bar1 = document.getElementById('stepper-fill-1');
-        const bar2 = document.getElementById('stepper-fill-2');
-        const bar3 = document.getElementById('stepper-fill-3');
-        if (bar1) {
-          const p1 = Math.min(100, Math.max(0, (frac / 0.30) * 100));
-          bar1.style.width = `${p1}%`;
-        }
-        if (bar2) {
-          const p2 = Math.min(100, Math.max(0, ((frac - 0.30) / 0.35) * 100));
-          bar2.style.width = `${p2}%`;
-        }
-        if (bar3) {
-          const p3 = Math.min(100, Math.max(0, ((frac - 0.65) / 0.35) * 100));
-          bar3.style.width = `${p3}%`;
-        }
-      });
+      if (bar1Ref.current) {
+        bar1Ref.current.style.width = `${Math.min(100, Math.max(0, (frac / 0.30) * 100))}%`;
+      }
+      if (bar2Ref.current) {
+        bar2Ref.current.style.width = `${Math.min(100, Math.max(0, ((frac - 0.30) / 0.35) * 100))}%`;
+      }
+      if (bar3Ref.current) {
+        bar3Ref.current.style.width = `${Math.min(100, Math.max(0, ((frac - 0.65) / 0.35) * 100))}%`;
+      }
+    };
+
+    const handleScroll = () => {
+      if (rafIdRef.current === null) {
+        rafIdRef.current = requestAnimationFrame(updateFrameAndCopy);
+      }
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll();
+    updateFrameAndCopy();
     return () => {
       isUnmounted = true;
       clearTimeout(maxWaitTimer);
+      if (rafIdRef.current !== null) cancelAnimationFrame(rafIdRef.current);
       document.body.style.overflow = 'auto';
       window.removeEventListener('scroll', handleScroll);
     };
@@ -311,7 +363,7 @@ export default function HeroSection() {
             >
               <span className="stepper-idx">01</span>
               <span className="stepper-text">Origin</span>
-              <span className="stepper-track"><span id="stepper-fill-1" className="stepper-thumb" /></span>
+              <span className="stepper-track"><span ref={bar1Ref} id="stepper-fill-1" className="stepper-thumb" /></span>
             </button>
             <button 
               type="button"
@@ -321,7 +373,7 @@ export default function HeroSection() {
             >
               <span className="stepper-idx">02</span>
               <span className="stepper-text">Purification</span>
-              <span className="stepper-track"><span id="stepper-fill-2" className="stepper-thumb" /></span>
+              <span className="stepper-track"><span ref={bar2Ref} id="stepper-fill-2" className="stepper-thumb" /></span>
             </button>
             <button 
               type="button"
@@ -331,7 +383,7 @@ export default function HeroSection() {
             >
               <span className="stepper-idx">03</span>
               <span className="stepper-text">Wellness</span>
-              <span className="stepper-track"><span id="stepper-fill-3" className="stepper-thumb" /></span>
+              <span className="stepper-track"><span ref={bar3Ref} id="stepper-fill-3" className="stepper-thumb" /></span>
             </button>
           </div>
 
