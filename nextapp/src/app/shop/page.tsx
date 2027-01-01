@@ -160,15 +160,25 @@ export default function ShopPage() {
                     </span>
 
                     {prod.image ? (
-                      <img
-                        src={prod.image}
-                        alt={prod.name}
+                      <div
                         style={{
                           height: '280px',
-                          objectFit: 'contain',
-                          filter: 'drop-shadow(0 15px 25px rgba(7, 33, 54, 0.12))'
+                          display: 'flex',
+                          alignItems: 'flex-end',
+                          justifyContent: 'center',
+                          width: '100%'
                         }}
-                      />
+                      >
+                        <img
+                          src={prod.image}
+                          alt={prod.name}
+                          style={{
+                            height: prod.key === '1000' ? '280px' : '232px',
+                            objectFit: 'contain',
+                            mixBlendMode: 'multiply'
+                          }}
+                        />
+                      </div>
                     ) : (
                       <div
                         aria-label={`Loading ${prod.name}`}
