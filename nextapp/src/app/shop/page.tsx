@@ -31,7 +31,7 @@ export default function ShopPage() {
       compareAtPrice: shopifyProducts['1000']?.compareAtPrice,
       availableForSale: shopifyProducts['1000']?.availableForSale ?? true,
       variantId: shopifyProducts['1000']?.variantId,
-      image: shopifyImages['1000'] || '/assets/bottle_1_transparent.png',
+      image: shopifyImages['1000'] || '',
       badge: 'BESTSELLER',
       idealFor: shopifyProducts['1000']?.description || 'Active adults, cardiovascular support, intensive cognitive focus & joint flexibility.',
       features: [
@@ -52,7 +52,7 @@ export default function ShopPage() {
       compareAtPrice: shopifyProducts['500']?.compareAtPrice,
       availableForSale: shopifyProducts['500']?.availableForSale ?? true,
       variantId: shopifyProducts['500']?.variantId,
-      image: shopifyImages['500'] || '/assets/bottle_2_transparent.png',
+      image: shopifyImages['500'] || '',
       badge: 'FAMILY FAVORITE',
       idealFor: shopifyProducts['500']?.description || 'Seniors, teenagers (12+), first-time fish oil users, and gentle daily baseline health.',
       features: [
@@ -159,15 +159,29 @@ export default function ShopPage() {
                       {prod.badge}
                     </span>
 
-                    <img
-                      src={prod.image}
-                      alt={prod.name}
-                      style={{
-                        height: '280px',
-                        objectFit: 'contain',
-                        filter: 'drop-shadow(0 15px 25px rgba(7, 33, 54, 0.12))'
-                      }}
-                    />
+                    {prod.image ? (
+                      <img
+                        src={prod.image}
+                        alt={prod.name}
+                        style={{
+                          height: '280px',
+                          objectFit: 'contain',
+                          filter: 'drop-shadow(0 15px 25px rgba(7, 33, 54, 0.12))'
+                        }}
+                      />
+                    ) : (
+                      <div
+                        aria-label={`Loading ${prod.name}`}
+                        style={{
+                          width: '200px',
+                          height: '280px',
+                          borderRadius: '18px',
+                          background: 'linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%)',
+                          backgroundSize: '200% 100%',
+                          animation: 'shimmerPulse 1.4s ease-in-out infinite'
+                        }}
+                      />
+                    )}
                   </div>
 
                   {/* Body Content */}

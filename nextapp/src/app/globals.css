@@ -1623,3 +1623,12 @@ ul { list-style: none; }
 .fin-bubble-2 {
   animation: finBubbleRise 2.2s ease-in-out 0.9s infinite;
 }
+
+@keyframes shimmerPulse {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}

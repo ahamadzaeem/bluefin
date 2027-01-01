@@ -39,6 +39,7 @@ interface CartContextType {
   showToast: (msg: string) => void;
   shopifyImages: Record<string, string>;
   shopifyProducts: Record<string, ShopifySyncedProduct>;
+  shopifyLoading: boolean;
 }
 
 const CartContext = createContext<CartContextType | undefined>(undefined);
@@ -53,13 +54,30 @@ export const SHOPIFY_VARIANTS = {
 export function CartProvider({ children }: { children: React.ReactNode }) {
   const [shopifyImages, setShopifyImages] = useState<Record<string, string>>({});
   const [shopifyProducts, setShopifyProducts] = useState<Record<string, ShopifySyncedProduct>>({});
+  const [shopifyLoading, setShopifyLoading] = useState(true);
 
   const [cart, setCart] = useState<CartItem[]>([]);
   const [cartOpen, setCartOpen] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
 
-  // Dynamically fetch live prices, variant IDs, and images from Shopify
+  // Hydrate cached Shopify products immediately to prevent flicker on refresh, then refresh live
   useEffect(() => {
+    try {
+      const cached = localStorage.getItem('bluefin_shopify_cache_v1');
+      if (cached) {
+        const parsed = JSON.parse(cached);
+        if (parsed?.imgMap && Object.keys(parsed.imgMap).length > 0) {
+          setShopifyImages(parsed.imgMap);
+        }
+        if (parsed?.prodMap && Object.keys(parsed.prodMap).length > 0) {
+          setShopifyProducts(parsed.prodMap);
+          setShopifyLoading(false);
+        }
+      }
+    } catch {
+      // ignore storage errors
+    }
+
     async function syncShopifyData() {
       try {
         const products = await getShopifyProducts();
@@ -91,6 +109,11 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
         if (Object.keys(prodMap).length > 0) {
           setShopifyProducts(prodMap);
           setShopifyImages(imgMap);
+          try {
+            localStorage.setItem('bluefin_shopify_cache_v1', JSON.stringify({ imgMap, prodMap }));
+          } catch {
+            // ignore storage errors
+          }
           setCart(prev =>
             prev.map(item => {
               const live = prodMap[item.id];
@@ -107,6 +130,8 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
         }
       } catch (e) {
         console.warn('Could not sync products from Shopify Storefront API:', e);
+      } finally {
+        setShopifyLoading(false);
       }
     }
 
@@ -168,7 +193,8 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
         toast,
         showToast,
         shopifyImages,
-        shopifyProducts
+        shopifyProducts,
+        shopifyLoading
       }}
     >
       {children}

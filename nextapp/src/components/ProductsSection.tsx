@@ -41,8 +41,8 @@ export default function ProductsSection({ onAddToCart, onViewProduct }: {
   onViewProduct: (id: string) => void;
 }) {
   const { shopifyImages } = useCart();
-  const img1000 = shopifyImages['1000'] || '/assets/bottle_1_transparent.png';
-  const img500 = shopifyImages['500'] || '/assets/bottle_2_transparent.png';
+  const img1000 = shopifyImages['1000'] || '';
+  const img500 = shopifyImages['500'] || '';
   return (
     <section
       className="products-section"
@@ -88,7 +88,11 @@ export default function ProductsSection({ onAddToCart, onViewProduct }: {
           <div className="product-card" id="card1000mg">
             <div className="product-card-inner">
               <div className="product-image-pane" style={{ background: 'transparent' }}>
-                <img src={img1000} alt="Bluefin Omega 3 Fish Oil 1000 mg" className="product-bottle-img bottle-large" style={{ mixBlendMode: 'multiply' }} />
+                {img1000 ? (
+                  <img src={img1000} alt="Bluefin Omega 3 Fish Oil 1000 mg" className="product-bottle-img bottle-large" style={{ mixBlendMode: 'multiply' }} />
+                ) : (
+                  <div style={{ width: '180px', height: '240px', borderRadius: '16px', background: 'linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%)', backgroundSize: '200% 100%', animation: 'shimmerPulse 1.4s ease-in-out infinite' }} />
+                )}
               </div>
               <div className="product-info-pane">
                 <div className="product-brand">BLUEFIN</div>
@@ -138,7 +142,11 @@ export default function ProductsSection({ onAddToCart, onViewProduct }: {
           <div className="product-card" id="card500mg">
             <div className="product-card-inner">
               <div className="product-image-pane" style={{ background: 'transparent' }}>
-                <img src={img500} alt="Bluefin Omega 3 Fish Oil 500 mg" className="product-bottle-img bottle-small" style={{ mixBlendMode: 'multiply' }} />
+                {img500 ? (
+                  <img src={img500} alt="Bluefin Omega 3 Fish Oil 500 mg" className="product-bottle-img bottle-small" style={{ mixBlendMode: 'multiply' }} />
+                ) : (
+                  <div style={{ width: '160px', height: '215px', borderRadius: '16px', background: 'linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%)', backgroundSize: '200% 100%', animation: 'shimmerPulse 1.4s ease-in-out infinite' }} />
+                )}
               </div>
               <div className="product-info-pane">
                 <div className="product-brand">BLUEFIN</div>
