@@ -53,9 +53,48 @@ function BluefinMascot({ size = 36 }: { size?: number }) {
         <circle cx="46.8" cy="30.2" r="2.2" fill="#041829" />
         <circle cx="47.4" cy="29.6" r="0.8" fill="#ffffff" />
       </g>
-      {/* Rising Ocean Bubbles */}
+      {/*Rising Ocean Bubbles */}
       <circle className="fin-bubble fin-bubble-1" cx="53.5" cy="23.5" r="1.7" fill="#bae6fd" />
       <circle className="fin-bubble fin-bubble-2" cx="49.5" cy="19.5" r="1.2" fill="#e0f2fe" />
+    </svg>
+  );
+}
+
+function CapsuleSwimmingFish() {
+  return (
+    <svg width="42" height="26" viewBox="8 15 48 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="capsuleFishBodyGrad" x1="12" y1="20" x2="54" y2="42" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#e0f2fe" />
+          <stop offset="45%" stopColor="#38bdf8" />
+          <stop offset="100%" stopColor="#0284c7" />
+        </linearGradient>
+      </defs>
+      {/* Animated Forked Tail Fin */}
+      <path className="fin-tail" d="M22 32L9.5 21.5L14.8 32L9.5 42.5L22 32Z" fill="#38bdf8" />
+      {/* Dorsal & Ventral Fins */}
+      <path d="M29 25L25 17.5L38.5 23.8L29 25Z" fill="#7dd3fc" />
+      <path d="M31 39.2L27.5 45.5L38 40.2L31 39.2Z" fill="#0ea5e9" />
+      {/* Streamlined Fish Body */}
+      <path
+        d="M20.5 32C25.5 22.2 41.5 21.2 53.5 32C41.5 42.8 25.5 41.8 20.5 32Z"
+        fill="url(#capsuleFishBodyGrad)"
+      />
+      {/* Belly Highlight */}
+      <path
+        d="M23 33.8C28.5 39.8 40.5 40.2 50.5 33.5"
+        stroke="#e0f2fe"
+        strokeWidth="1.3"
+        strokeLinecap="round"
+        opacity="0.8"
+      />
+      {/* Gill Curve */}
+      <path d="M42.5 27.2C40.5 30.2 40.5 33.8 42.5 36.8" stroke="#041829" strokeWidth="1.6" strokeLinecap="round" opacity="0.7" />
+      {/* Eye */}
+      <circle cx="46.8" cy="30.2" r="2" fill="#041829" />
+      <circle cx="47.4" cy="29.6" r="0.75" fill="#ffffff" />
+      {/* Trailing Micro Bubble */}
+      <circle cx="54.2" cy="24" r="1.3" fill="#bae6fd" opacity="0.85" />
     </svg>
   );
 }
@@ -404,21 +443,30 @@ export default function BluefinChatbot() {
         </div>
       )}
 
-      {/* Floating Mascot Trigger */}
+      {/* Floating Aquarium Capsule Trigger */}
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
         aria-label="Open Bluefin Assistant"
         className={`ask-fin-trigger ${open ? 'is-open' : ''}`}
       >
-        <span className="ask-fin-shimmer-clip" aria-hidden="true">
+        {/* Underwater Aquarium Layer (Clipped to Capsule) */}
+        <span className="ask-fin-aquarium" aria-hidden="true">
+          <span className="ask-fin-caustic-glow" />
+          <span className="ask-fin-swimmer">
+            <CapsuleSwimmingFish />
+          </span>
           <span className="ask-fin-shimmer-bar" />
         </span>
-        <span className="ask-fin-avatar-wrap">
-          <BluefinMascot size={40} />
+
+        {/* Soft Contrast Halo so "Ask Fin" text is never hindered */}
+        <span className="ask-fin-text-shield" aria-hidden="true" />
+
+        {/* Foreground Crisp Label */}
+        <span className="ask-fin-content">
           <span className="ask-fin-live-dot" aria-hidden="true" />
+          <span className="ask-fin-label">Ask Fin</span>
         </span>
-        <span className="ask-fin-label">Ask Fin</span>
       </button>
     </div>
   );
