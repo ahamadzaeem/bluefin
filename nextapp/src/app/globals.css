@@ -1480,18 +1480,18 @@ ul { list-style: none; }
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 154px;
+  min-width: 158px;
   height: 50px;
   margin-left: auto;
   padding: 0 1.45rem;
   border-radius: 999px;
-  background: linear-gradient(135deg, #042038 0%, #073b63 50%, #042642 100%);
-  color: #ffffff;
-  border: 2px solid #7dd3fc;
+  background: linear-gradient(135deg, #ffffff 0%, #e0f2fe 60%, #bae6fd 100%);
+  color: #072136;
+  border: 2px solid #0284c7;
   box-shadow:
-    0 0 24px rgba(56, 189, 248, 0.58),
-    0 12px 28px rgba(3, 18, 34, 0.5),
-    inset 0 1px 2px rgba(186, 230, 253, 0.4);
+    0 0 26px rgba(56, 189, 248, 0.72),
+    0 12px 30px rgba(3, 18, 34, 0.42),
+    inset 0 1px 2px rgba(255, 255, 255, 0.95);
   cursor: pointer;
   animation: finTriggerFloat 3.2s ease-in-out infinite;
   transition: transform 0.25s ease, box-shadow 0.25s ease;
@@ -1502,7 +1502,7 @@ ul { list-style: none; }
   position: absolute;
   inset: -3px;
   border-radius: 999px;
-  border: 2px solid #38bdf8;
+  border: 2px solid #7dd3fc;
   pointer-events: none;
   animation: finSonarPulse 2.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
 }
@@ -1519,9 +1519,9 @@ ul { list-style: none; }
   animation-play-state: paused;
   transform: translateY(-3px) scale(1.04);
   box-shadow:
-    0 0 32px rgba(56, 189, 248, 0.85),
-    0 16px 34px rgba(3, 18, 34, 0.58),
-    inset 0 1px 3px rgba(224, 242, 254, 0.55);
+    0 0 36px rgba(56, 189, 248, 0.95),
+    0 16px 36px rgba(3, 18, 34, 0.5),
+    inset 0 1px 3px rgba(255, 255, 255, 1);
 }
 
 .ask-fin-aquarium {
@@ -1536,7 +1536,7 @@ ul { list-style: none; }
 .ask-fin-caustic-glow {
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse at 50% 0%, rgba(125, 211, 252, 0.25) 0%, transparent 68%);
+  background: radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.85) 0%, transparent 70%);
 }
 
 .ask-fin-swimmer {
@@ -1545,8 +1545,8 @@ ul { list-style: none; }
   left: 0;
   margin-top: -13px;
   display: inline-flex;
-  opacity: 0.88;
-  filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.65));
+  opacity: 0.92;
+  filter: drop-shadow(0 2px 5px rgba(2, 132, 199, 0.35));
   animation: finCapsuleSwimAcross 6.4s ease-in-out infinite;
   will-change: transform;
 }
@@ -1560,7 +1560,7 @@ ul { list-style: none; }
   background: linear-gradient(
     90deg,
     rgba(255, 255, 255, 0) 0%,
-    rgba(255, 255, 255, 0.22) 50%,
+    rgba(255, 255, 255, 0.65) 50%,
     rgba(255, 255, 255, 0) 100%
   );
   animation: finShimmer 4.5s ease-in-out infinite;
@@ -1572,9 +1572,9 @@ ul { list-style: none; }
   border-radius: 999px;
   background: radial-gradient(
     ellipse at center,
-    rgba(3, 21, 38, 0.68) 0%,
-    rgba(3, 21, 38, 0.34) 58%,
-    rgba(3, 21, 38, 0) 100%
+    rgba(255, 255, 255, 0.86) 0%,
+    rgba(240, 249, 255, 0.55) 58%,
+    rgba(255, 255, 255, 0) 100%
   );
   pointer-events: none;
   z-index: 2;
@@ -1589,23 +1589,21 @@ ul { list-style: none; }
 }
 
 .ask-fin-live-dot {
-  width: 8px;
-  height: 8px;
+  width: 9px;
+  height: 9px;
   border-radius: 50%;
-  background: #34d399;
-  box-shadow: 0 0 8px rgba(52, 211, 153, 0.9);
+  background: #10b981;
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.75);
   animation: finLiveDotPulse 2s ease-in-out infinite;
   flex-shrink: 0;
 }
 
 .ask-fin-label {
-  font-size: 0.9rem;
+  font-size: 0.92rem;
   font-weight: 800;
-  letter-spacing: 0.03em;
-  color: #ffffff;
-  text-shadow:
-    0 1px 6px rgba(2, 12, 24, 0.95),
-    0 0 14px rgba(3, 21, 38, 0.92);
+  letter-spacing: 0.02em;
+  color: #072136;
+  text-shadow: 0 1px 8px rgba(255, 255, 255, 0.95);
 }
 
 .fin-fish-group {
