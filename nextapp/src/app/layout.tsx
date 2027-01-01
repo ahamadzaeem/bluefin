@@ -2,6 +2,10 @@ import type { Metadata } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://www.bluefinwellness.com'),
+  alternates: {
+    canonical: '/',
+  },
   title: 'BlueFin — Omega-3 Fish Oil Capsules 1000 mg & 500 mg | Pure Family Wellness',
   description:
     'Responsibly sourced from Indian coastal waters. Pure, mercury-free, heavy-metal tested BlueFin Omega 3 fish oil capsules (1000 mg & 500 mg) for heart health, brain, joints, skin, and everyday family wellness with zero fishy aftertaste.',
@@ -70,20 +74,56 @@ export const metadata: Metadata = {
     title: 'BlueFin — Pure Omega-3 Fish Oil Capsules (1000 mg & 500 mg)',
     description:
       'Mercury-free, heavy-metal tested Omega 3 fish oil softgels sourced from Indian coastal waters for heart, brain, joints, and daily family wellness.',
+    url: 'https://www.bluefinwellness.com',
     type: 'website',
     locale: 'en_IN',
     siteName: 'BlueFin Wellness',
+    images: [
+      {
+        url: '/assets/hero_landing.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'BlueFin Omega 3 Fish Oil Capsules 1000 mg & 500 mg',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'BlueFin — Pure Omega-3 Fish Oil Capsules',
     description:
       'Mercury-free, heavy-metal tested Omega 3 fish oil capsules (1000 mg & 500 mg) for everyday family wellness.',
+    images: ['/assets/hero_landing.jpg'],
   },
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-video-preview': -1,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
   },
+};
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      name: 'BlueFin Wellness',
+      url: 'https://www.bluefinwellness.com',
+      logo: 'https://www.bluefinwellness.com/assets/logo.png',
+      description:
+        'Pure, mercury-free, heavy-metal tested Omega 3 fish oil capsules (1000 mg & 500 mg) sourced from Indian coastal pelagic waters.',
+    },
+    {
+      '@type': 'WebSite',
+      name: 'BlueFin Wellness',
+      url: 'https://www.bluefinwellness.com',
+    },
+  ],
 };
 
 import { CartProvider } from '@/context/CartContext';
@@ -94,6 +134,12 @@ import BluefinChatbot from '@/components/BluefinChatbot';
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
+      <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        />
+      </head>
       <body>
         <CartProvider>
           {children}
