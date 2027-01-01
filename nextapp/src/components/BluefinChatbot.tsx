@@ -1,39 +1,20 @@
 'use client';
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
+import { fetchContactSettings, DEFAULT_CONTACT_SETTINGS, ContactSettings } from '@/lib/cms';
 
 interface Message {
   sender: 'bot' | 'user';
   text: string;
-  link?: { label: string; href: string };
+  showActions?: boolean;
 }
 
-const FAQ_ANSWERS: { q: string; a: string; link?: { label: string; href: string } }[] = [
-  {
-    q: 'What is Bluefin Omega 3?',
-    a: 'Bluefin Omega 3 Fish Oil is a pure, molecularly distilled marine Omega-3 supplement sourced from sustainably caught Indian coastal pelagic fish (sardines & mackerel), formulated for heart, brain, joint, and eye wellness.',
-    link: { label: 'Explore Why Bluefin →', href: '/why-bluefin' }
-  },
-  {
-    q: 'Difference between 1000 mg and 500 mg?',
-    a: 'Bluefin Omega 3 Fish Oil 1000 mg (Blue Label) provides EPA 180 mg & DHA 120 mg per softgel (60 softgels, 1-month supply) for adults. Bluefin Omega 3 Fish Oil 500 mg (Orange Label) provides EPA 90 mg & DHA 60 mg in an easy-to-swallow mini softgel (60 softgels, 1-month supply) ideal for teenagers (12+) and seniors.',
-    link: { label: 'Compare Both in Shop →', href: '/shop' }
-  },
-  {
-    q: 'What are EPA and DHA?',
-    a: 'EPA (Eicosapentaenoic Acid) supports cardiovascular arterial elasticity and healthy inflammation response, while DHA (Docosahexaenoic Acid) is a structural lipid for brain neuroplasticity, memory, and retinal comfort.',
-    link: { label: 'View Wellness Benefits →', href: '/wellness' }
-  },
-  {
-    q: 'How should I take the softgels?',
-    a: 'Take 1 softgel daily with water, preferably after a meal. Swallow whole without chewing. For specific medical conditions or pregnancy, please consult a qualified healthcare professional.',
-    link: { label: 'Read Dosage Guide →', href: '/wellness' }
-  },
-  {
-    q: 'Where can I purchase Bluefin?',
-    a: 'You can order directly on our website with Express Delivery across India, or find Bluefin at registered pharmacies across India.',
-    link: { label: 'Go to Shop →', href: '/shop' }
-  }
+const QUICK_QUESTIONS = [
+  'What is Bluefin Omega 3?',
+  'Difference between 1000 mg and 500 mg?',
+  'How should I take the softgels?',
+  'Is Bluefin tested for heavy metals?',
+  'Where can I buy Bluefin?',
 ];
 
 function BluefinMascot({ size = 36 }: { size?: number }) {
@@ -51,37 +32,93 @@ function BluefinMascot({ size = 36 }: { size?: number }) {
 
 export default function BluefinChatbot() {
   const [open, setOpen] = useState(false);
+  const [input, setInput] = useState('');
+  const [loading, setLoading] = useState(false);
+  const [contact, setContact] = useState<ContactSettings>(DEFAULT_CONTACT_SETTINGS);
   const [messages, setMessages] = useState<Message[]>([
     {
       sender: 'bot',
-      text: 'Hi! I am Fin, your Bluefin wellness assistant. Ask me anything about Bluefin Omega 3 Fish Oil 1000 mg or 500 mg.'
-    }
+      text: 'Hi! I am Fin, your BlueFin wellness assistant. Ask me anything about Bluefin Omega 3 Fish Oil 1000 mg, 500 mg, dosage, purity, or pharmacies.',
+      showActions: false,
+    },
   ]);
+  const scrollRef = useRef<HTMLDivElement>(null);
 
-  const handleSelectQuestion = (item: typeof FAQ_ANSWERS[0]) => {
-    setMessages(prev => [
-      ...prev,
-      { sender: 'user', text: item.q },
-      { sender: 'bot', text: item.a, link: item.link }
-    ]);
+  useEffect(() => {
+    const loadContact = () => fetchContactSettings().then(setContact);
+    loadContact();
+    window.addEventListener('bluefin-contact-updated', loadContact);
+    return () => window.removeEventListener('bluefin-contact-updated', loadContact);
+  }, []);
+
+  useEffect(() => {
+    if (scrollRef.current) {
+      scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
+    }
+  }, [messages, loading, open]);
+
+  const careNumber = contact.phone?.trim() || contact.whatsapp?.trim() || '';
+  const cleanPhone = (val: string) => val.replace(/[^+\d]/g, '');
+
+  const sendQuestion = async (questionText: string) => {
+    const trimmed = questionText.trim();
+    if (!trimmed || loading) return;
+
+    const nextMessages: Message[] = [...messages, { sender: 'user', text: trimmed }];
+    setMessages(nextMessages);
+    setInput('');
+    setLoading(true);
+
+    try {
+      const res = await fetch('/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          message: trimmed,
+          history: nextMessages.slice(-6).map((m) => ({ sender: m.sender, text: m.text })),
+        }),
+      });
+      const data = await res.json();
+      const replyText =
+        data?.reply ||
+        'Bluefin Omega 3 Fish Oil is available in 1000 mg and 500 mg strengths, third-party tested for purity with zero fishy aftertaste.';
+      setMessages((prev) => [...prev, { sender: 'bot', text: replyText, showActions: true }]);
+    } catch {
+      setMessages((prev) => [
+        ...prev,
+        {
+          sender: 'bot',
+          text: 'Bluefin Omega 3 Fish Oil is available in 1000 mg (EPA 180 mg / DHA 120 mg) and 500 mg (EPA 90 mg / DHA 60 mg), molecularly purified for zero fishy aftertaste.',
+          showActions: true,
+        },
+      ]);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleFormSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    sendQuestion(input);
   };
 
   return (
-    <div style={{ position: 'fixed', bottom: '1.5rem', right: '1.5rem', zIndex: 1200 }}>
+    <div style={{ position: 'fixed', bottom: '1.25rem', right: '1.25rem', zIndex: 1200 }}>
       {open && (
         <div
           style={{
-            width: '340px',
-            maxWidth: 'calc(100vw - 2rem)',
+            width: '365px',
+            maxWidth: 'calc(100vw - 1.5rem)',
             background: '#ffffff',
             borderRadius: '20px',
-            boxShadow: '0 20px 50px rgba(7, 33, 54, 0.25)',
+            boxShadow: '0 22px 55px rgba(7, 33, 54, 0.28)',
             border: '1px solid #e2e8f0',
             overflow: 'hidden',
-            marginBottom: '0.85rem',
+            marginBottom: '0.75rem',
             display: 'flex',
             flexDirection: 'column',
-            maxHeight: '500px'
+            height: '530px',
+            maxHeight: 'calc(100vh - 6.5rem)',
           }}
         >
           {/* Header */}
@@ -89,17 +126,18 @@ export default function BluefinChatbot() {
             style={{
               background: 'linear-gradient(135deg, #072136, #0b2d49)',
               color: '#ffffff',
-              padding: '1rem 1.25rem',
+              padding: '0.95rem 1.15rem',
               display: 'flex',
               alignItems: 'center',
-              justifyContent: 'space-between'
+              justifyContent: 'space-between',
+              flexShrink: 0,
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
               <BluefinMascot size={36} />
               <div>
-                <div style={{ fontWeight: 700, fontSize: '0.95rem' }}>Fin · Bluefin Assistant</div>
-                <div style={{ fontSize: '0.72rem', color: '#38bdf8' }}>Online · Product & Dosage Guide</div>
+                <div style={{ fontWeight: 700, fontSize: '0.95rem' }}>Fin · BlueFin Assistant</div>
+                <div style={{ fontSize: '0.72rem', color: '#38bdf8' }}>Ask anything about BlueFin Omega-3</div>
               </div>
             </div>
             <button
@@ -107,14 +145,15 @@ export default function BluefinChatbot() {
               onClick={() => setOpen(false)}
               aria-label="Close chat"
               style={{
-                background: 'rgba(255,255,255,0.1)',
+                background: 'rgba(255,255,255,0.12)',
                 border: 'none',
                 color: '#ffffff',
-                width: '28px',
-                height: '28px',
+                width: '30px',
+                height: '30px',
                 borderRadius: '50%',
                 cursor: 'pointer',
-                fontWeight: 700
+                fontWeight: 700,
+                fontSize: '1rem',
               }}
             >
               ×
@@ -122,79 +161,201 @@ export default function BluefinChatbot() {
           </div>
 
           {/* Messages */}
-          <div style={{ padding: '1rem', overflowY: 'auto', flex: 1, display: 'flex', flexDirection: 'column', gap: '0.75rem', background: '#f8fafc' }}>
+          <div
+            ref={scrollRef}
+            style={{
+              padding: '1rem',
+              overflowY: 'auto',
+              flex: 1,
+              display: 'flex',
+              flexDirection: 'column',
+              gap: '0.8rem',
+              background: '#f8fafc',
+            }}
+          >
             {messages.map((m, idx) => (
               <div
                 key={idx}
                 style={{
                   alignSelf: m.sender === 'user' ? 'flex-end' : 'flex-start',
-                  maxWidth: '88%',
+                  maxWidth: '90%',
                   background: m.sender === 'user' ? '#072136' : '#ffffff',
                   color: m.sender === 'user' ? '#ffffff' : '#334155',
-                  padding: '0.7rem 0.9rem',
+                  padding: '0.75rem 0.95rem',
                   borderRadius: '14px',
-                  fontSize: '0.83rem',
-                  lineHeight: 1.5,
+                  fontSize: '0.84rem',
+                  lineHeight: 1.55,
                   border: m.sender === 'bot' ? '1px solid #e2e8f0' : 'none',
-                  boxShadow: '0 2px 6px rgba(0,0,0,0.03)'
+                  boxShadow: '0 2px 6px rgba(0,0,0,0.03)',
                 }}
               >
-                <div>{m.text}</div>
-                {m.link && (
-                  <Link
-                    href={m.link.href}
-                    onClick={() => setOpen(false)}
+                <div style={{ whiteSpace: 'pre-wrap' }}>{m.text}</div>
+
+                {/* Customer Care & Shop Link right after every bot answer */}
+                {m.sender === 'bot' && m.showActions && (
+                  <div
                     style={{
-                      display: 'inline-block',
-                      marginTop: '0.45rem',
-                      fontSize: '0.78rem',
-                      fontWeight: 700,
-                      color: '#0284c7',
-                      textDecoration: 'none'
+                      marginTop: '0.7rem',
+                      paddingTop: '0.65rem',
+                      borderTop: '1px solid #e2e8f0',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      gap: '0.45rem',
+                      fontSize: '0.77rem',
                     }}
                   >
-                    {m.link.label}
-                  </Link>
+                    <div style={{ color: '#475569' }}>
+                      Contact Customer Care for more info:{' '}
+                      {careNumber ? (
+                        <a
+                          href={`tel:${cleanPhone(careNumber)}`}
+                          style={{ color: '#0284c7', fontWeight: 700, textDecoration: 'none' }}
+                        >
+                          {careNumber}
+                        </a>
+                      ) : (
+                        <Link
+                          href="/contact"
+                          onClick={() => setOpen(false)}
+                          style={{ color: '#0284c7', fontWeight: 700, textDecoration: 'none' }}
+                        >
+                          {contact.support_email || 'Customer Care'}
+                        </Link>
+                      )}
+                    </div>
+                    <Link
+                      href="/shop"
+                      onClick={() => setOpen(false)}
+                      style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: '0.35rem',
+                        alignSelf: 'flex-start',
+                        background: '#072136',
+                        color: '#ffffff',
+                        padding: '0.4rem 0.85rem',
+                        borderRadius: '999px',
+                        fontSize: '0.74rem',
+                        fontWeight: 700,
+                        textDecoration: 'none',
+                      }}
+                    >
+                      You can also shop from this link →
+                    </Link>
+                  </div>
                 )}
               </div>
             ))}
+
+            {loading && (
+              <div
+                style={{
+                  alignSelf: 'flex-start',
+                  background: '#ffffff',
+                  color: '#64748b',
+                  padding: '0.65rem 0.9rem',
+                  borderRadius: '14px',
+                  fontSize: '0.82rem',
+                  border: '1px solid #e2e8f0',
+                }}
+              >
+                Fin is typing...
+              </div>
+            )}
           </div>
 
-          {/* Quick FAQ Chips */}
-          <div style={{ padding: '0.75rem 1rem', background: '#ffffff', borderTop: '1px solid #e2e8f0' }}>
-            <div style={{ fontSize: '0.7rem', fontWeight: 700, color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '0.5rem' }}>
-              Quick Questions
-            </div>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem' }}>
-              {FAQ_ANSWERS.map((item, i) => (
-                <button
-                  key={i}
-                  type="button"
-                  onClick={() => handleSelectQuestion(item)}
-                  style={{
-                    background: '#f0f9ff',
-                    color: '#0369a1',
-                    border: '1px solid rgba(2, 132, 199, 0.25)',
-                    borderRadius: '999px',
-                    padding: '0.35rem 0.7rem',
-                    fontSize: '0.73rem',
-                    fontWeight: 600,
-                    cursor: 'pointer',
-                    textAlign: 'left'
-                  }}
-                >
-                  {item.q}
-                </button>
-              ))}
-            </div>
+          {/* Quick Questions */}
+          <div
+            style={{
+              padding: '0.6rem 0.85rem',
+              background: '#ffffff',
+              borderTop: '1px solid #e2e8f0',
+              display: 'flex',
+              gap: '0.4rem',
+              overflowX: 'auto',
+              flexShrink: 0,
+            }}
+          >
+            {QUICK_QUESTIONS.map((q, i) => (
+              <button
+                key={i}
+                type="button"
+                disabled={loading}
+                onClick={() => sendQuestion(q)}
+                style={{
+                  background: '#f0f9ff',
+                  color: '#0369a1',
+                  border: '1px solid rgba(2, 132, 199, 0.25)',
+                  borderRadius: '999px',
+                  padding: '0.32rem 0.7rem',
+                  fontSize: '0.72rem',
+                  fontWeight: 600,
+                  cursor: 'pointer',
+                  whiteSpace: 'nowrap',
+                  flexShrink: 0,
+                }}
+              >
+                {q}
+              </button>
+            ))}
           </div>
+
+          {/* Input Form */}
+          <form
+            onSubmit={handleFormSubmit}
+            style={{
+              padding: '0.65rem 0.85rem',
+              background: '#ffffff',
+              borderTop: '1px solid #e2e8f0',
+              display: 'flex',
+              gap: '0.5rem',
+              alignItems: 'center',
+              flexShrink: 0,
+            }}
+          >
+            <input
+              type="text"
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
+              placeholder="Ask about 1000 mg, 500 mg, dosage..."
+              disabled={loading}
+              style={{
+                flex: 1,
+                padding: '0.6rem 0.85rem',
+                borderRadius: '999px',
+                border: '1px solid #cbd5e1',
+                fontSize: '0.84rem',
+                color: '#072136',
+                background: '#f8fafc',
+                outline: 'none',
+              }}
+            />
+            <button
+              type="submit"
+              disabled={loading || !input.trim()}
+              aria-label="Send message"
+              style={{
+                background: '#0284c7',
+                color: '#ffffff',
+                border: 'none',
+                borderRadius: '999px',
+                padding: '0.6rem 0.95rem',
+                fontSize: '0.8rem',
+                fontWeight: 700,
+                cursor: 'pointer',
+                opacity: loading || !input.trim() ? 0.55 : 1,
+              }}
+            >
+              Send
+            </button>
+          </form>
         </div>
       )}
 
       {/* Floating Mascot Trigger */}
       <button
         type="button"
-        onClick={() => setOpen(o => !o)}
+        onClick={() => setOpen((o) => !o)}
         aria-label="Open Bluefin Assistant"
         style={{
           display: 'flex',
@@ -207,7 +368,7 @@ export default function BluefinChatbot() {
           padding: '0.45rem 1rem 0.45rem 0.45rem',
           boxShadow: '0 10px 28px rgba(7, 33, 54, 0.35)',
           cursor: 'pointer',
-          marginLeft: 'auto'
+          marginLeft: 'auto',
         }}
       >
         <BluefinMascot size={38} />

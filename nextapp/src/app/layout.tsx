@@ -89,6 +89,7 @@ export const metadata: Metadata = {
 import { CartProvider } from '@/context/CartContext';
 import CartDrawer from '@/components/CartDrawer';
 import PostPurchaseReviewPrompt from '@/components/PostPurchaseReviewPrompt';
+import BluefinChatbot from '@/components/BluefinChatbot';
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -98,6 +99,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           {children}
           <CartDrawer />
           <PostPurchaseReviewPrompt />
+          <BluefinChatbot />
         </CartProvider>
       </body>
     </html>
