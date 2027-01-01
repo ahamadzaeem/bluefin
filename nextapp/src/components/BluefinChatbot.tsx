@@ -74,10 +74,16 @@ export default function BluefinChatbot() {
     const trimmed = questionText.trim();
     if (!trimmed || loading) return;
 
-    const nextMessages: Message[] = [...messages, { sender: 'user', text: trimmed }];
-    setMessages(nextMessages);
+    const priorHistory = messages.slice(1).slice(-6).map((m) => ({
+      sender: m.sender,
+      text: m.text,
+    }));
+    setMessages((prev) => [...prev, { sender: 'user', text: trimmed }]);
     setInput('');
     setLoading(true);
+
+    const controller = new AbortController();
+    const clientTimeout = setTimeout(() => controller.abort(), 10000);
 
     try {
       const res = await fetch('/api/chat', {
@@ -85,15 +91,19 @@ export default function BluefinChatbot() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           message: trimmed,
-          history: nextMessages.slice(-6).map((m) => ({ sender: m.sender, text: m.text })),
+          history: priorHistory,
         }),
+        signal: controller.signal,
       });
+      clearTimeout(clientTimeout);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
       const replyText =
         data?.reply ||
         'Bluefin Omega 3 Fish Oil is available in 1000 mg and 500 mg strengths, third-party tested for purity with zero fishy aftertaste.';
       setMessages((prev) => [...prev, { sender: 'bot', text: replyText, showActions: true }]);
     } catch {
+      clearTimeout(clientTimeout);
       setMessages((prev) => [
         ...prev,
         {

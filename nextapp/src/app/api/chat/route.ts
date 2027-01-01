@@ -72,6 +72,71 @@ STRICT RESPONSE RULES:
 let cachedLiveContext = '';
 let cachedAt = 0;
 
+async function fetchLiveContextInner(): Promise<string> {
+  const [products, studies, reports, pharmacies, contact] = await Promise.all([
+    getShopifyProducts().catch(() => null),
+    fetchStudies().catch(() => []),
+    fetchQualityReports().catch(() => []),
+    fetchPharmacies().catch(() => []),
+    fetchContactSettings().catch(() => null),
+  ]);
+
+  const parts: string[] = ['=== LIVE STORE & CMS DATA ==='];
+
+  if (products && products.length > 0) {
+    parts.push('Live Shopify Products & Pricing:');
+    for (const p of products) {
+      const priceStr = typeof p.price === 'number' ? `₹${p.price}` : 'See /shop';
+      const mrpStr =
+        typeof p.compareAtPrice === 'number' && typeof p.price === 'number' && p.compareAtPrice > p.price
+          ? ` (MRP ₹${p.compareAtPrice}, ${Math.round(((p.compareAtPrice - p.price) / p.compareAtPrice) * 100)}% OFF)`
+          : '';
+      const stockStr = p.availableForSale === false ? 'Out of Stock' : 'In Stock';
+      parts.push(`• ${p.title}: ${priceStr}${mrpStr} — ${stockStr}${p.description ? ` | ${p.description}` : ''}`);
+    }
+  }
+
+  if (contact) {
+    parts.push(
+      `Live Contact Info: Primary Email: ${contact.email || 'care@bluefin.in'}, Support Email: ${contact.support_email || 'support@bluefinwellness.com'}${contact.phone ? `, Phone: ${contact.phone}` : ''}${contact.whatsapp ? `, WhatsApp: ${contact.whatsapp}` : ''}${contact.address ? `, Address: ${contact.address}` : ''}`
+    );
+  }
+
+  if (pharmacies.length > 0) {
+    parts.push(
+      `Registered Pharmacies in Locator (${pharmacies.length} listed): ` +
+        pharmacies
+          .slice(0, 25)
+          .map((ph) => `${ph.name} (${ph.district}, ${ph.state} — Stock: ${ph.stock}${ph.phone ? `, Tel: ${ph.phone}` : ''})`)
+          .join('; ')
+    );
+  }
+
+  if (studies.length > 0) {
+    parts.push(
+      `Published Clinical Studies on /wellness (${studies.length}): ` +
+        studies
+          .slice(0, 10)
+          .map((s) => `"${s.title}" (${s.abstract})`)
+          .join('; ')
+    );
+  }
+
+  if (reports.length > 0) {
+    parts.push(
+      `Published Quality Check Lab Reports on /quality-check (${reports.length}): ` +
+        reports
+          .slice(0, 10)
+          .map((r) => `"${r.name}"${r.batch_number ? ` [${r.batch_number}]` : ''} (${r.abstract})`)
+          .join('; ')
+    );
+  }
+
+  cachedLiveContext = parts.join('\n');
+  cachedAt = Date.now();
+  return cachedLiveContext;
+}
+
 async function getLiveWebsiteContext(): Promise<string> {
   const now = Date.now();
   if (cachedLiveContext && now - cachedAt < 60_000) {
@@ -79,70 +144,13 @@ async function getLiveWebsiteContext(): Promise<string> {
   }
 
   try {
-    const [products, studies, reports, pharmacies, contact] = await Promise.all([
-      getShopifyProducts().catch(() => null),
-      fetchStudies().catch(() => []),
-      fetchQualityReports().catch(() => []),
-      fetchPharmacies().catch(() => []),
-      fetchContactSettings().catch(() => null),
-    ]);
-
-    const parts: string[] = ['=== LIVE STORE & CMS DATA ==='];
-
-    if (products && products.length > 0) {
-      parts.push('Live Shopify Products & Pricing:');
-      for (const p of products) {
-        const priceStr = typeof p.price === 'number' ? `₹${p.price}` : 'See /shop';
-        const mrpStr =
-          typeof p.compareAtPrice === 'number' && typeof p.price === 'number' && p.compareAtPrice > p.price
-            ? ` (MRP ₹${p.compareAtPrice}, ${Math.round(((p.compareAtPrice - p.price) / p.compareAtPrice) * 100)}% OFF)`
-            : '';
-        const stockStr = p.availableForSale === false ? 'Out of Stock' : 'In Stock';
-        parts.push(`• ${p.title}: ${priceStr}${mrpStr} — ${stockStr}${p.description ? ` | ${p.description}` : ''}`);
-      }
-    }
-
-    if (contact) {
-      parts.push(
-        `Live Contact Info: Primary Email: ${contact.email || 'care@bluefin.in'}, Support Email: ${contact.support_email || 'support@bluefinwellness.com'}${contact.phone ? `, Phone: ${contact.phone}` : ''}${contact.whatsapp ? `, WhatsApp: ${contact.whatsapp}` : ''}${contact.address ? `, Address: ${contact.address}` : ''}`
-      );
-    }
-
-    if (pharmacies.length > 0) {
-      parts.push(
-        `Registered Pharmacies in Locator (${pharmacies.length} listed): ` +
-          pharmacies
-            .slice(0, 25)
-            .map((ph) => `${ph.name} (${ph.district}, ${ph.state} — Stock: ${ph.stock}${ph.phone ? `, Tel: ${ph.phone}` : ''})`)
-            .join('; ')
-      );
-    }
-
-    if (studies.length > 0) {
-      parts.push(
-        `Published Clinical Studies on /wellness (${studies.length}): ` +
-          studies
-            .slice(0, 10)
-            .map((s) => `"${s.title}" (${s.abstract})`)
-            .join('; ')
-      );
-    }
-
-    if (reports.length > 0) {
-      parts.push(
-        `Published Quality Check Lab Reports on /quality-check (${reports.length}): ` +
-          reports
-            .slice(0, 10)
-            .map((r) => `"${r.name}"${r.batch_number ? ` [${r.batch_number}]` : ''} (${r.abstract})`)
-            .join('; ')
-      );
-    }
-
-    cachedLiveContext = parts.join('\n');
-    cachedAt = now;
-    return cachedLiveContext;
+    // Hard 2s cap so a slow Shopify/Supabase cold start never stalls the chatbot
+    const timeoutPromise = new Promise<string>((resolve) =>
+      setTimeout(() => resolve(cachedLiveContext || ''), 2000)
+    );
+    return await Promise.race([fetchLiveContextInner(), timeoutPromise]);
   } catch {
-    return '';
+    return cachedLiveContext || '';
   }
 }
 
@@ -202,6 +210,16 @@ const GROQ_MODELS = [
   { id: 'allam-2-7b', reasoning: false },
 ];
 
+const CORS_HEADERS = {
+  'Access-Control-Allow-Origin': '*',
+  'Access-Control-Allow-Methods': 'POST, OPTIONS',
+  'Access-Control-Allow-Headers': 'Content-Type',
+};
+
+export async function OPTIONS() {
+  return new NextResponse(null, { status: 204, headers: CORS_HEADERS });
+}
+
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
@@ -248,24 +266,33 @@ export async function POST(req: NextRequest) {
         payload.reasoning_effort = 'low';
       }
 
-      const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${apiKey}`,
-        },
-        body: JSON.stringify(payload),
-      });
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 6500);
+      try {
+        const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${apiKey}`,
+          },
+          body: JSON.stringify(payload),
+          signal: controller.signal,
+        });
+        clearTimeout(timer);
 
-      if (res.ok) {
-        const data = await res.json();
-        const rawReply = data?.choices?.[0]?.message?.content?.trim();
-        if (rawReply && rawReply.length > 8) {
-          return NextResponse.json({ reply: rawReply });
+        if (res.ok) {
+          const data = await res.json();
+          const rawReply = data?.choices?.[0]?.message?.content?.trim();
+          if (rawReply && rawReply.length > 4) {
+            return NextResponse.json({ reply: rawReply });
+          }
+        } else {
+          const errText = await res.text();
+          console.error(`Groq API error (${modelCfg.id}):`, res.status, errText);
         }
-      } else {
-        const errText = await res.text();
-        console.error(`Groq API error (${modelCfg.id}):`, res.status, errText);
+      } catch (fetchErr) {
+        clearTimeout(timer);
+        console.error(`Groq fetch timeout/error (${modelCfg.id}):`, fetchErr);
       }
     }
 
