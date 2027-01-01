@@ -62,12 +62,16 @@ export default function HomePage() {
                 ? Math.round(((compareAtPrice - livePrice) / compareAtPrice) * 100)
                 : 0;
               const isAvailable = live?.availableForSale ?? true;
-              const liveImg = live?.imageUrl || p.image;
+              const liveImg = live?.imageUrl || '';
               const liveDesc = live?.description || p.desc;
               return (
                 <div className="modal-content-grid" id="modalContentGrid">
-                  <div className="modal-img-col" style={{ background: '#f8fafc', borderRadius: '16px' }}>
-                    <img src={liveImg} alt={liveTitle} style={{ mixBlendMode: 'multiply' }} />
+                  <div className="modal-img-col" style={{ background: '#ffffff', borderRadius: '16px', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    {liveImg ? (
+                      <img src={liveImg} alt={liveTitle} style={{ mixBlendMode: 'multiply' }} />
+                    ) : (
+                      <div style={{ width: '200px', height: '260px', borderRadius: '16px', background: 'linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%)', backgroundSize: '200% 100%', animation: 'shimmerPulse 1.4s ease-in-out infinite' }} />
+                    )}
                   </div>
                   <div className="modal-info-col">
                     <span className={`product-badge ${modalProduct === '500' ? 'coral-badge' : ''}`}>{p.tag}</span>

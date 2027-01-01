@@ -46,11 +46,7 @@ const CLINICAL_SPECS: Record<string, {
       'Swallow whole with a full glass of water. Do not chew or crush the softgel.',
       'Store in a cool, dry place away from direct sunlight.'
     ],
-    fallbackImages: [
-      '/assets/bottle_1_transparent.png',
-      '/assets/bottle_uploaded_1.png',
-      '/assets/product_1000mg_fullview.png'
-    ]
+    fallbackImages: []
   },
   '500': {
     name: 'Bluefin Omega 3 Fish Oil – 500 mg',
@@ -78,18 +74,14 @@ const CLINICAL_SPECS: Record<string, {
       'Swallow with water or milk. Suitable for adults, elderly, and teenagers aged 12+.',
       'Store tightly sealed in a cool, dry environment.'
     ],
-    fallbackImages: [
-      '/assets/bottle_2_transparent.png',
-      '/assets/bottle_uploaded_2.png',
-      '/assets/product_1000mg_fullview.png'
-    ]
+    fallbackImages: []
   }
 };
 
 export default function ProductDetailPage() {
   const params = useParams();
   const slug = (params?.slug as string) || '';
-  const { addToCart } = useCart();
+  const { addToCart, shopifyImages, shopifyProducts } = useCart();
 
   // Determine which product variant (1000 or 500)
   const is1000 = slug.includes('1000');
@@ -158,10 +150,16 @@ export default function ProductDetailPage() {
     loadShopifyMedia();
   }, [productKey, is500]);
 
-  // Combine images: Shopify uploaded photos first, followed by fallbacks if needed
-  const displayImages = shopifyData?.images && shopifyData.images.length > 0
-    ? shopifyData.images
-    : info.fallbackImages;
+  // Only show Shopify-uploaded images (hydrated from cache immediately if available)
+  const cachedProduct = shopifyProducts[productKey];
+  const displayImages =
+    shopifyData?.images && shopifyData.images.length > 0
+      ? shopifyData.images
+      : cachedProduct?.images && cachedProduct.images.length > 0
+        ? cachedProduct.images
+        : shopifyImages[productKey]
+          ? [shopifyImages[productKey]]
+          : [];
 
   const displayName = shopifyData?.title || info.name;
   const displayDesc = shopifyData?.description || info.shortDesc;
@@ -180,7 +178,7 @@ export default function ProductDetailPage() {
       name: displayName,
       price: currentPrice,
       strength: info.strength,
-      img: displayImages[0] || info.fallbackImages[0],
+      img: displayImages[0] || '',
       qty
     });
   };
@@ -250,17 +248,31 @@ export default function ProductDetailPage() {
                   {productKey === '1000' ? 'BESTSELLER' : 'FAMILY FAVORITE'}
                 </span>
 
-                <img
-                  src={displayImages[activeImgIndex] || displayImages[0]}
-                  alt={`${info.name} - View ${activeImgIndex + 1}`}
-                  style={{
-                    maxHeight: '380px',
-                    maxWidth: '100%',
-                    objectFit: 'contain',
-                    filter: 'drop-shadow(0 15px 30px rgba(7, 33, 54, 0.12))',
-                    transition: 'all 0.3s ease'
-                  }}
-                />
+                {displayImages[activeImgIndex] || displayImages[0] ? (
+                  <img
+                    src={displayImages[activeImgIndex] || displayImages[0]}
+                    alt={`${info.name} - View ${activeImgIndex + 1}`}
+                    style={{
+                      maxHeight: '380px',
+                      maxWidth: '100%',
+                      objectFit: 'contain',
+                      mixBlendMode: 'multiply',
+                      transition: 'all 0.3s ease'
+                    }}
+                  />
+                ) : (
+                  <div
+                    aria-label={`Loading ${displayName}`}
+                    style={{
+                      width: '260px',
+                      height: '340px',
+                      borderRadius: '18px',
+                      background: 'linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%)',
+                      backgroundSize: '200% 100%',
+                      animation: 'shimmerPulse 1.4s ease-in-out infinite'
+                    }}
+                  />
+                )}
               </div>
 
               {/* Thumbnail Strip for Multi-Image PDP Browsing */}

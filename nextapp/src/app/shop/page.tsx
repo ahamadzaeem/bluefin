@@ -521,15 +521,24 @@ export default function ShopPage() {
             {(() => {
               const p = productData[modalProduct];
               if (!p) return null;
+              const live = shopifyProducts[modalProduct];
+              const liveTitle = live?.title || p.title;
+              const livePrice = typeof live?.price === 'number' ? live.price : p.price;
+              const liveDesc = live?.description || p.desc;
+              const liveImg = shopifyImages[modalProduct] || live?.imageUrl || '';
               return (
                 <div className="modal-content-grid">
-                  <div className="modal-img-col">
-                    <img src={p.image} alt={p.title} className="modal-bottle-img" />
+                  <div className="modal-img-col" style={{ background: '#ffffff', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                    {liveImg ? (
+                      <img src={liveImg} alt={liveTitle} className="modal-bottle-img" style={{ mixBlendMode: 'multiply' }} />
+                    ) : (
+                      <div style={{ width: '200px', height: '260px', borderRadius: '16px', background: 'linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%)', backgroundSize: '200% 100%', animation: 'shimmerPulse 1.4s ease-in-out infinite' }} />
+                    )}
                   </div>
                   <div className="modal-info-col">
                     <div className="card-badge" style={{ display: 'inline-block', marginBottom: '0.5rem' }}>{p.tag}</div>
-                    <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.6rem', color: 'var(--color-navy-deep)' }}>{p.title}</h3>
-                    <p style={{ fontSize: '0.88rem', color: '#64748b', margin: '0.75rem 0 1.25rem' }}>{p.desc}</p>
+                    <h3 style={{ fontFamily: 'var(--font-serif)', fontSize: '1.6rem', color: 'var(--color-navy-deep)' }}>{liveTitle}</h3>
+                    <p style={{ fontSize: '0.88rem', color: '#64748b', margin: '0.75rem 0 1.25rem' }}>{liveDesc}</p>
                     <div className="supp-facts-box">
                       <div className="supp-facts-title">Supplement Facts (60 Softgels / Bottle)</div>
                       {p.specs.map((s: { label: string; val: string }) => (
@@ -542,7 +551,7 @@ export default function ShopPage() {
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: '1.5rem' }}>
                       <div className="price-wrap">
                         <span className="currency">₹</span>
-                        <span className="amount">{p.price}</span>
+                        <span className="amount">{livePrice}</span>
                         <span className="unit">/ 60 Softgels</span>
                       </div>
                       <button
@@ -550,9 +559,10 @@ export default function ShopPage() {
                         onClick={() => {
                           addToCart({
                             id: `bf-${modalProduct}`,
-                            name: p.title,
-                            price: p.price,
-                            img: p.image,
+                            variantId: live?.variantId,
+                            name: liveTitle,
+                            price: livePrice,
+                            img: liveImg,
                             strength: p.potency,
                             qty: selectedQty[modalProduct] || 1
                           });

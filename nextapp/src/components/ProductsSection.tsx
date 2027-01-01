@@ -14,7 +14,7 @@ export interface CartItem {
 export const productData: Record<string, any> = {
   '1000': {
     title: 'Bluefin Omega 3 Fish Oil 1000 mg', tag: 'HIGH POTENCY FORMULA', potency: 'EPA 180 mg | DHA 120 mg per Softgel', price: 990,
-    image: '/assets/bottle_uploaded_1.png',
+    image: '',
     desc: 'Expertly capsulated high-potency fish oil derived from cold-water pelagic fish. Molecularly distilled to eliminate all heavy metals, mercury, and environmental toxins.',
     specs: [
       { label: 'Total Fish Oil', val: '1000 mg' }, { label: 'EPA', val: '180 mg' },
@@ -25,7 +25,7 @@ export const productData: Record<string, any> = {
   },
   '500': {
     title: 'Bluefin Omega 3 Fish Oil 500 mg', tag: 'GENTLE EVERYDAY FORMULA', potency: 'EPA 90 mg | DHA 60 mg per Softgel', price: 590,
-    image: '/assets/bottle_uploaded_2.png',
+    image: '',
     desc: 'Formulated specifically for teenagers, elderly family members, and everyday gentle maintenance.',
     specs: [
       { label: 'Total Fish Oil', val: '500 mg' }, { label: 'EPA', val: '90 mg' },
