@@ -48,9 +48,18 @@ Never invent unsupported medical claims, never mention "MAC", "MAAC", or "enteri
 `;
 
 function getSmartFallbackAnswer(question: string): string {
-  const q = question.toLowerCase();
+  const q = question.toLowerCase().trim();
+  if (/^(hi|hello|hey|hii|helo|good morning|good afternoon|good evening|namaste)[!.?\s]*$/.test(q)) {
+    return 'Hello! Welcome to BlueFin Wellness. I can help you with Bluefin Omega 3 Fish Oil 1000 mg or 500 mg, dosage, purity reports, or finding a nearby pharmacy. What would you like to know?';
+  }
   if (q.includes('difference') || (q.includes('1000') && q.includes('500')) || q.includes('compare')) {
     return 'Bluefin Omega 3 Fish Oil 1000 mg (Blue Label) delivers 180 mg EPA and 120 mg DHA per softgel (1 softgel daily, 60 softgels / 1-month supply) for adults. Bluefin Omega 3 Fish Oil 500 mg (Orange Label) delivers 90 mg EPA and 60 mg DHA per compact mini softgel (2 softgels daily, 60 mini softgels) ideal for teenagers (12+) and seniors.';
+  }
+  if (q.includes('1000')) {
+    return 'Bluefin Omega 3 Fish Oil 1000 mg (Blue Label) is our high-potency cardio & cognitive formula with 180 mg EPA, 120 mg DHA, 60 mg other Omega-3 fatty acids, and 1.5 IU Natural Vitamin E (1 softgel daily, 60 softgels per bottle).';
+  }
+  if (q.includes('500')) {
+    return 'Bluefin Omega 3 Fish Oil 500 mg (Orange Label) is our gentle everyday mini softgel formula with 90 mg EPA, 60 mg DHA, 30 mg other Omega-3 fatty acids, and 1.0 IU Natural Vitamin E (2 mini softgels daily, 60 mini softgels per bottle).';
   }
   if (q.includes('epa') || q.includes('dha')) {
     return 'EPA (Eicosapentaenoic Acid) supports cardiovascular arterial elasticity and healthy cellular inflammation response, while DHA (Docosahexaenoic Acid) supports brain neuroplasticity, memory recall, and eye comfort. Bluefin 1000 mg contains 180 mg EPA + 120 mg DHA, and Bluefin 500 mg contains 90 mg EPA + 60 mg DHA.';
@@ -63,6 +72,9 @@ function getSmartFallbackAnswer(question: string): string {
   }
   if (q.includes('burp') || q.includes('smell') || q.includes('taste') || q.includes('fishy') || q.includes('reflux')) {
     return 'Bluefin is molecularly distilled and deodorized with Natural Vitamin E (d-alpha tocopherol) to prevent oxidation, giving you zero fishy burps, zero reflux, and a neutral taste.';
+  }
+  if (q.includes('benefit') || q.includes('heart') || q.includes('brain') || q.includes('joint') || q.includes('eye') || q.includes('skin') || q.includes('hair')) {
+    return 'Bluefin Omega-3 supports cardiovascular health, brain focus and memory, retinal comfort, joint mobility, and skin & daily immunity—powered by high-bioavailability rTG EPA and DHA.';
   }
   if (q.includes('source') || q.includes('fish') || q.includes('catch') || q.includes('where do you')) {
     return 'Bluefin is sustainably sourced from wild tropical pelagic fish (anchovies, sardines, and mackerels) in Indian coastal waters. Because these small pelagic fish sit low on the food chain, they do not bio-accumulate heavy metals like large predator fish.';
