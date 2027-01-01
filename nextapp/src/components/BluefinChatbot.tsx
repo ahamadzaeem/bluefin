@@ -19,41 +19,43 @@ const QUICK_QUESTIONS = [
 
 function BluefinMascot({ size = 36 }: { size?: number }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <svg width={size} height={size} viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" className="fin-mascot-svg">
       <defs>
         <linearGradient id="bluefinFishGrad" x1="12" y1="20" x2="54" y2="44" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#7dd3fc" />
-          <stop offset="55%" stopColor="#38bdf8" />
+          <stop offset="0%" stopColor="#bae6fd" />
+          <stop offset="50%" stopColor="#38bdf8" />
           <stop offset="100%" stopColor="#0284c7" />
         </linearGradient>
       </defs>
-      <circle cx="32" cy="32" r="30" fill="#061d31" stroke="#38bdf8" strokeWidth="2.4" />
-      {/* Forked Tail Fin */}
-      <path d="M22 32L10 21.5L14.8 32L10 42.5L22 32Z" fill="#0ea5e9" />
-      {/* Dorsal & Ventral Fins */}
-      <path d="M29 25L25 17.5L38.5 23.8L29 25Z" fill="#38bdf8" />
-      <path d="M31 39.2L27.5 45.5L38 40.2L31 39.2Z" fill="#0284c7" />
-      {/* Streamlined Fish Body */}
-      <path
-        d="M20.5 32C25.5 22.2 41.5 21.2 53.5 32C41.5 42.8 25.5 41.8 20.5 32Z"
-        fill="url(#bluefinFishGrad)"
-      />
-      {/* Subtle Belly Highlight */}
-      <path
-        d="M23 33.8C28.5 39.8 40.5 40.2 50.5 33.5"
-        stroke="#bae6fd"
-        strokeWidth="1.3"
-        strokeLinecap="round"
-        opacity="0.65"
-      />
-      {/* Gill Curve */}
-      <path d="M42.5 27.2C40.5 30.2 40.5 33.8 42.5 36.8" stroke="#061d31" strokeWidth="1.7" strokeLinecap="round" opacity="0.65" />
-      {/* Eye */}
-      <circle cx="46.8" cy="30.2" r="2.1" fill="#061d31" />
-      <circle cx="47.4" cy="29.6" r="0.75" fill="#ffffff" />
-      {/* Tiny Ocean Bubbles */}
-      <circle cx="53.5" cy="22.5" r="1.5" fill="#7dd3fc" opacity="0.85" />
-      <circle cx="50" cy="18.5" r="1" fill="#bae6fd" opacity="0.65" />
+      <circle cx="32" cy="32" r="30" fill="#041829" stroke="#7dd3fc" strokeWidth="2.4" />
+      <g className="fin-fish-group">
+        {/* Animated Forked Tail Fin */}
+        <path className="fin-tail" d="M22 32L9.5 21.5L14.8 32L9.5 42.5L22 32Z" fill="#38bdf8" />
+        {/* Dorsal & Ventral Fins */}
+        <path d="M29 25L25 17.5L38.5 23.8L29 25Z" fill="#7dd3fc" />
+        <path d="M31 39.2L27.5 45.5L38 40.2L31 39.2Z" fill="#0ea5e9" />
+        {/* Streamlined Fish Body */}
+        <path
+          d="M20.5 32C25.5 22.2 41.5 21.2 53.5 32C41.5 42.8 25.5 41.8 20.5 32Z"
+          fill="url(#bluefinFishGrad)"
+        />
+        {/* Subtle Belly Highlight */}
+        <path
+          d="M23 33.8C28.5 39.8 40.5 40.2 50.5 33.5"
+          stroke="#e0f2fe"
+          strokeWidth="1.4"
+          strokeLinecap="round"
+          opacity="0.75"
+        />
+        {/* Gill Curve */}
+        <path d="M42.5 27.2C40.5 30.2 40.5 33.8 42.5 36.8" stroke="#041829" strokeWidth="1.7" strokeLinecap="round" opacity="0.7" />
+        {/* Eye */}
+        <circle cx="46.8" cy="30.2" r="2.2" fill="#041829" />
+        <circle cx="47.4" cy="29.6" r="0.8" fill="#ffffff" />
+      </g>
+      {/* Rising Ocean Bubbles */}
+      <circle className="fin-bubble fin-bubble-1" cx="53.5" cy="23.5" r="1.7" fill="#bae6fd" />
+      <circle className="fin-bubble fin-bubble-2" cx="49.5" cy="19.5" r="1.2" fill="#e0f2fe" />
     </svg>
   );
 }
@@ -407,22 +409,16 @@ export default function BluefinChatbot() {
         type="button"
         onClick={() => setOpen((o) => !o)}
         aria-label="Open Bluefin Assistant"
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          gap: '0.6rem',
-          background: '#072136',
-          color: '#ffffff',
-          border: '2px solid #38bdf8',
-          borderRadius: '999px',
-          padding: '0.45rem 1rem 0.45rem 0.45rem',
-          boxShadow: '0 10px 28px rgba(7, 33, 54, 0.35)',
-          cursor: 'pointer',
-          marginLeft: 'auto',
-        }}
+        className={`ask-fin-trigger ${open ? 'is-open' : ''}`}
       >
-        <BluefinMascot size={38} />
-        <span style={{ fontSize: '0.82rem', fontWeight: 700 }}>Ask Fin</span>
+        <span className="ask-fin-shimmer-clip" aria-hidden="true">
+          <span className="ask-fin-shimmer-bar" />
+        </span>
+        <span className="ask-fin-avatar-wrap">
+          <BluefinMascot size={40} />
+          <span className="ask-fin-live-dot" aria-hidden="true" />
+        </span>
+        <span className="ask-fin-label">Ask Fin</span>
       </button>
     </div>
   );

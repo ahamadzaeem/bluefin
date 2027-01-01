@@ -1372,3 +1372,200 @@ ul { list-style: none; }
     animation-duration: 28s;
   }
 }
+
+/* ===== ASK FIN FLOATING CHATBOT ANIMATIONS ===== */
+@keyframes finTriggerFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+@keyframes finSonarPulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.72;
+  }
+  75% {
+    transform: scale(1.22, 1.38);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.22, 1.38);
+    opacity: 0;
+  }
+}
+
+@keyframes finShimmer {
+  0%, 62% {
+    transform: translateX(-160%) skewX(-22deg);
+  }
+  100% {
+    transform: translateX(260%) skewX(-22deg);
+  }
+}
+
+@keyframes finSwimBob {
+  0%, 100% {
+    transform: translate(0px, 0px) rotate(0deg);
+  }
+  25% {
+    transform: translate(1.2px, -1.6px) rotate(-2deg);
+  }
+  75% {
+    transform: translate(-0.8px, 1.4px) rotate(2deg);
+  }
+}
+
+@keyframes finTailWag {
+  0%, 100% {
+    transform: scaleX(1) rotate(0deg);
+  }
+  50% {
+    transform: scaleX(0.82) rotate(5deg);
+  }
+}
+
+@keyframes finBubbleRise {
+  0% {
+    transform: translateY(3px) scale(0.75);
+    opacity: 0;
+  }
+  35% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translateY(-6px) scale(1.1);
+    opacity: 0;
+  }
+}
+
+@keyframes finLiveDotPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.75);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(52, 211, 153, 0);
+  }
+}
+
+.ask-fin-trigger {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-left: auto;
+  padding: 0.42rem 1.18rem 0.42rem 0.45rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #0284c7 0%, #0ea5e9 52%, #0369a1 100%);
+  color: #ffffff;
+  border: 2px solid #bae6fd;
+  box-shadow:
+    0 0 24px rgba(56, 189, 248, 0.62),
+    0 12px 28px rgba(3, 18, 34, 0.48),
+    inset 0 1px 1px rgba(255, 255, 255, 0.35);
+  cursor: pointer;
+  animation: finTriggerFloat 3.1s ease-in-out infinite;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.ask-fin-trigger::before {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 999px;
+  border: 2px solid #38bdf8;
+  pointer-events: none;
+  animation: finSonarPulse 2.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.ask-fin-trigger.is-open {
+  animation: none;
+}
+.ask-fin-trigger.is-open::before {
+  animation: none;
+  opacity: 0;
+}
+
+.ask-fin-trigger:hover {
+  animation-play-state: paused;
+  transform: translateY(-3px) scale(1.04);
+  box-shadow:
+    0 0 32px rgba(56, 189, 248, 0.88),
+    0 16px 34px rgba(3, 18, 34, 0.55),
+    inset 0 1px 2px rgba(255, 255, 255, 0.5);
+}
+
+.ask-fin-shimmer-clip {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.ask-fin-shimmer-bar {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 42%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.34) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  animation: finShimmer 4s ease-in-out infinite;
+}
+
+.ask-fin-avatar-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  z-index: 1;
+}
+
+.ask-fin-live-dot {
+  position: absolute;
+  bottom: 1px;
+  right: 1px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #34d399;
+  border: 2px solid #041829;
+  animation: finLiveDotPulse 2s ease-in-out infinite;
+}
+
+.ask-fin-label {
+  position: relative;
+  z-index: 1;
+  font-size: 0.88rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: #ffffff;
+  text-shadow: 0 1px 4px rgba(4, 24, 41, 0.45);
+}
+
+.fin-fish-group {
+  transform-origin: 34px 32px;
+  animation: finSwimBob 2.6s ease-in-out infinite;
+}
+
+.fin-tail {
+  transform-origin: 22px 32px;
+  animation: finTailWag 0.95s ease-in-out infinite;
+}
+
+.fin-bubble-1 {
+  animation: finBubbleRise 2.2s ease-in-out infinite;
+}
+
+.fin-bubble-2 {
+  animation: finBubbleRise 2.2s ease-in-out 0.9s infinite;
+}
