@@ -30,6 +30,16 @@ function BluefinMascot({ size = 36 }: { size?: number }) {
   );
 }
 
+function renderFormattedText(text: string) {
+  const parts = text.split(/(\*\*[^*]+\*\*)/g);
+  return parts.map((part, i) => {
+    if (part.startsWith('**') && part.endsWith('**')) {
+      return <strong key={i}>{part.slice(2, -2)}</strong>;
+    }
+    return <span key={i}>{part}</span>;
+  });
+}
+
 export default function BluefinChatbot() {
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState('');
@@ -189,7 +199,9 @@ export default function BluefinChatbot() {
                   boxShadow: '0 2px 6px rgba(0,0,0,0.03)',
                 }}
               >
-                <div style={{ whiteSpace: 'pre-wrap' }}>{m.text}</div>
+                <div style={{ whiteSpace: 'pre-wrap' }}>
+                  {m.sender === 'bot' ? renderFormattedText(m.text) : m.text}
+                </div>
 
                 {/* Customer Care & Shop Link right after every bot answer */}
                 {m.sender === 'bot' && m.showActions && (
