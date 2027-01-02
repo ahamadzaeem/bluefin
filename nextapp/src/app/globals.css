@@ -713,7 +713,7 @@ ul { list-style: none; }
 .map-info-tooltip span { font-size: 0.75rem; color: rgba(255,255,255,0.7); }
 
 /* FOOTER */
-.site-footer { background-color: var(--color-navy-darkest); padding: 6rem 2rem 0; }
+.site-footer { background-color: var(--color-navy-darkest); padding: 5.5rem 2rem 5.5rem; }
 .footer-container { max-width: 1320px; margin: 0 auto; }
 .footer-main-row { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1.3fr; gap: 3rem; padding-bottom: 4rem; border-bottom: 1px solid rgba(255,255,255,0.06); }
 .footer-brand-logo { display: flex; align-items: center; gap: 0.65rem; margin-bottom: 1.25rem; }
@@ -868,23 +868,23 @@ ul { list-style: none; }
 
   /* HERO MOBILE */
   .hero-section {
-    min-height: 280vh;
+    min-height: 300vh;
   }
   .hero-sticky-wrap {
     align-items: flex-end;
     justify-content: center;
-    padding-top: 4.25rem;
-    padding-bottom: 4.75rem;
+    padding-top: 5rem;
+    padding-bottom: 5.25rem;
   }
   .hero-bg-overlay {
-    background: linear-gradient(180deg, rgba(1, 18, 33, 0.15) 0%, rgba(1, 18, 33, 0.5) 48%, rgba(1, 18, 33, 0.92) 100%) !important;
+    background: linear-gradient(180deg, rgba(1, 18, 33, 0.14) 0%, rgba(1, 18, 33, 0.5) 45%, rgba(1, 18, 33, 0.92) 100%) !important;
   }
   .hero-container {
     margin-left: auto !important;
     margin-right: auto !important;
-    padding: 0 1.15rem;
+    padding: 0 1.35rem;
     max-width: 100%;
-    min-height: 290px;
+    min-height: 320px;
     text-align: center;
   }
   .hero-step {
@@ -893,54 +893,55 @@ ul { list-style: none; }
   }
   .hero-eyebrow {
     justify-content: center;
-    margin-bottom: 0.65rem;
-    font-size: 0.64rem;
+    margin-bottom: 0.75rem;
+    font-size: 0.68rem;
     letter-spacing: 0.14em;
   }
   .hero-title {
-    font-size: clamp(1.65rem, 6.6vw, 2.2rem);
-    margin-bottom: 0.75rem;
+    font-size: clamp(1.75rem, 7vw, 2.3rem);
+    margin-bottom: 0.85rem;
     max-width: 100%;
+    line-height: 1.18;
   }
   .hero-subtitle {
-    font-size: 0.88rem;
-    line-height: 1.5;
-    margin-bottom: 1.15rem;
+    font-size: 0.94rem;
+    line-height: 1.6;
+    margin-bottom: 1.35rem;
     max-width: 100%;
   }
   .hero-step-tags,
   .hero-cta-group {
     justify-content: center;
-    gap: 0.65rem;
+    gap: 0.75rem;
   }
   .hero-cta-group {
-    margin-bottom: 1rem;
+    margin-bottom: 1.25rem;
   }
   .hero-cta-group .btn {
-    padding: 0.72rem 1.25rem;
-    font-size: 0.76rem;
+    padding: 0.8rem 1.4rem;
+    font-size: 0.78rem;
   }
   .hero-features-row {
     justify-content: center;
-    gap: 1.15rem;
-    padding-top: 0.95rem;
+    gap: 1.35rem;
+    padding-top: 1.15rem;
     max-width: 100%;
     width: 100%;
   }
   .feature-icon-box {
-    width: 36px;
-    height: 36px;
+    width: 38px;
+    height: 38px;
   }
   .feature-label {
-    font-size: 0.68rem;
+    font-size: 0.7rem;
   }
   .hero-stepper-nav {
-    left: 50%;
-    transform: translateX(-50%);
-    bottom: 0.85rem;
+    left: 1rem;
+    transform: none;
+    bottom: 1.1rem;
     gap: 0.55rem;
-    padding: 0.4rem 0.85rem;
-    max-width: calc(100vw - 1.5rem);
+    padding: 0.42rem 0.85rem;
+    max-width: calc(100vw - 10rem);
     white-space: nowrap;
   }
   .hero-stepper-btn {
@@ -948,7 +949,7 @@ ul { list-style: none; }
     gap: 0.35rem;
   }
   .hero-stepper-btn .stepper-track {
-    width: 14px;
+    display: none;
   }
   .hero-step-indicator {
     display: none;
@@ -960,22 +961,63 @@ ul { list-style: none; }
   .routine-section,
   .find-us-section,
   .faq-section {
-    padding: 4rem 1.15rem !important;
+    padding: 4.25rem 1.35rem !important;
+  }
+  .product-cards-grid {
+    gap: 1.75rem !important;
+  }
+  .product-card {
+    border-radius: 22px !important;
   }
   .product-card-inner {
-    grid-template-columns: 1fr !important;
-    text-align: center;
-    padding: 1.75rem 1.25rem !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+    padding: 2rem 1.5rem 2.25rem !important;
+    gap: 1.25rem !important;
   }
   .product-image-pane {
-    padding: 0.75rem 0.5rem 0.25rem !important;
+    padding: 0.5rem 0 0.25rem !important;
+    width: 100% !important;
+    align-items: center !important;
+    justify-content: center !important;
     transform: none !important;
   }
+  .bottle-large,
+  .bottle-small {
+    width: 100% !important;
+    max-width: 215px !important;
+  }
   .product-bottle-img {
-    max-height: 200px !important;
+    max-height: 235px !important;
+    width: auto !important;
+    margin: 0 auto !important;
+  }
+  .product-info-pane {
+    width: 100% !important;
+    align-items: center !important;
+    padding-bottom: 0 !important;
+  }
+  .product-name {
+    font-size: 1.5rem !important;
+    margin-bottom: 1rem !important;
+  }
+  .product-specs {
+    margin-bottom: 1.25rem !important;
+  }
+  .product-benefits {
+    align-items: center !important;
+    margin-bottom: 1.5rem !important;
   }
   .product-benefits li {
-    justify-content: center;
+    justify-content: center !important;
+  }
+  .product-info-pane > div:last-child {
+    justify-content: center !important;
+    width: 100% !important;
+  }
+  .btn-view-product {
+    align-self: center !important;
   }
 
   /* FAMILY MOBILE */
@@ -1073,12 +1115,12 @@ ul { list-style: none; }
 
   /* FOOTER MOBILE */
   .site-footer {
-    padding: 4rem 1.25rem 0;
+    padding: 4rem 1.35rem 6.5rem;
   }
   .footer-main-row {
     grid-template-columns: 1fr;
-    gap: 2rem;
-    padding-bottom: 2.5rem;
+    gap: 2.25rem;
+    padding-bottom: 2.75rem;
     text-align: center;
   }
   .footer-brand-logo,
@@ -1091,9 +1133,18 @@ ul { list-style: none; }
   .footer-bottom-bar {
     flex-direction: column;
     justify-content: center;
+    align-items: center;
     text-align: center;
-    gap: 1rem;
-    padding: 1.5rem 0;
+    gap: 1.2rem;
+    padding: 1.75rem 0 0;
+  }
+  .legal-links {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .social-links {
+    justify-content: center;
+    flex-wrap: wrap;
   }
 
   /* MODALS & DRAWER MOBILE */
@@ -1101,25 +1152,58 @@ ul { list-style: none; }
     width: 100vw !important;
     max-width: 100vw !important;
   }
-  .modal-content-grid { grid-template-columns: 1fr; }
+  .product-modal,
+  .pharmacy-modal {
+    width: calc(100% - 1.5rem) !important;
+    max-height: 88vh !important;
+    border-radius: 18px !important;
+  }
+  .modal-header {
+    padding: 1rem 1.25rem !important;
+  }
+  .modal-content-grid {
+    grid-template-columns: 1fr !important;
+    gap: 1.5rem !important;
+    padding: 1.25rem !important;
+  }
+  .pharmacy-modal-body {
+    padding: 1.25rem !important;
+  }
+
+  /* ASK FIN COMPACT ON MOBILE */
+  .ask-fin-trigger {
+    min-width: 126px;
+    height: 44px;
+    padding: 0 1.05rem;
+  }
+  .ask-fin-label {
+    font-size: 0.82rem;
+  }
+
+  /* REVIEWS MOBILE */
+  .review-marquee-card {
+    width: min(82vw, 310px) !important;
+    padding: 1.4rem !important;
+  }
 
   /* SUBPAGES MOBILE */
   .subpage-hero-wrapper {
-    min-height: 320px !important;
-    padding-top: 5.75rem !important;
-    padding-bottom: 2.75rem !important;
+    min-height: 330px !important;
+    padding-top: 6rem !important;
+    padding-bottom: 3rem !important;
   }
   .subpage-hero-content {
-    padding: 0 1.15rem;
+    padding: 0 1.35rem;
   }
   .subpage-title {
     font-size: clamp(1.85rem, 7vw, 2.5rem);
   }
   .subpage-subtitle {
-    font-size: 0.94rem;
+    font-size: 0.96rem;
+    line-height: 1.6;
   }
   .subpage-content {
-    padding: 3rem 1.15rem !important;
+    padding: 3.5rem 1.35rem !important;
   }
   .shop-hero-preview-card {
     padding: 1.25rem;

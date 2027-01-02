@@ -53,6 +53,7 @@ export default function ReviewsSection() {
           {trackItems.map((rev, idx) => (
             <article
               key={`${rev.id}-${idx}`}
+              className="review-marquee-card"
               style={{
                 width: '340px',
                 flexShrink: 0,
