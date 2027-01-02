@@ -145,7 +145,7 @@ export default function OurStoryPage() {
                 }}
               >
                 <img
-                  src="/assets/family_lifestyle.jpg"
+                  src="/assets/family_wellness.jpg"
                   alt="Family wellness in India"
                   style={{ width: '100%', height: '480px', objectFit: 'cover', opacity: 0.85 }}
                 />
